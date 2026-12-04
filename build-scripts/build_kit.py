@@ -147,6 +147,7 @@ css_b = css + '''
 '''
 bumpA = block(css_b, partA, name='Order bump page, PART 1 (goes ABOVE the Order Form)')
 bumpB = block('', partB, with_assets=False, name='Order bump page, PART 2 (goes BELOW the Order Form)')
+bumpB = bumpB + open(SP + '/prefill.js').read()
 
 # ---------- Confirmation ----------
 css, body = page_parts(SRC + '/confirmation.html')
@@ -161,6 +162,9 @@ body2 = body2.replace('id="gcal"', 'id="is-gcal"').replace('id="ical"', 'id="is-
 body2 = must(body2, '<div class="vframe sr" role="img" aria-label="Welcome video placeholder">',
             '<!-- ===== VIDEO: this frame gets swapped for your video embed ===== -->\n    <div class="vframe sr" role="img" aria-label="Welcome video placeholder">')
 confB = block(css2, body2, name='Confirmation page, for people who said NO THANKS')
+CLEAR = "<script>try{localStorage.removeItem('is_reg')}catch(e){}</script>\n"
+confA = confA + CLEAR
+confB = confB + CLEAR
 
 GHLFORM = open(SP + '/ghlform.css').read()
 def add_form_css(b):

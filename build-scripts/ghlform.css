@@ -8,3 +8,8 @@ form:not(.is-page *) button[type="submit"],form:not(.is-page *) input[type="subm
 form:not(.is-page *) button,form:not(.is-page *) input[type="submit"]{font-family:'Poppins',sans-serif!important;font-weight:600!important;font-size:17px!important;letter-spacing:0!important;color:#0C090D!important;background:#F3BE53!important;border:0!important;border-radius:999px!important;padding:17px 20px!important;box-shadow:0 10px 24px -12px rgba(243,190,83,.7)!important;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s,background .2s!important}
 form:not(.is-page *) button *{font-family:'Poppins',sans-serif!important;font-weight:600!important;color:#0C090D!important}
 form:not(.is-page *) button:hover,form:not(.is-page *) input[type="submit"]:hover{background:#E5A930!important;transform:translateY(-2px)!important;box-shadow:0 16px 30px -12px rgba(243,190,83,.8)!important}
+/* GoHighLevel Order Form fields (they sit outside a <form> tag) */
+.order-form__input{font-family:'Poppins',sans-serif!important;font-size:16px!important;color:#0C090D!important;background:#fff!important;border:1px solid #D6D3D6!important;border-radius:16px!important;padding-left:18px!important;padding-right:18px!important;box-shadow:none!important;box-sizing:border-box!important}
+.order-form__label{font-family:'Poppins',sans-serif!important;padding-left:4px!important}
+.order-form__input:focus{outline:none!important;border-color:#F3BE53!important;box-shadow:0 0 0 3px rgba(243,190,83,.35)!important}
+.order-form__input::placeholder{color:#9B9597!important}

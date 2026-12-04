@@ -45,6 +45,8 @@
 (function(){
   var f=document.getElementById('is-aev-form'); if(!f) return;
   f.addEventListener('submit',function(){
+    // remember who registered (this browser only, 2 hours) so the $17 order form can fill itself in
+    try{ localStorage.setItem('is_reg',JSON.stringify({n:f.elements['name'].value||'',e:f.elements['email'].value||'',p:f.elements['phone'].value||'',t:Date.now()})); }catch(e){}
     var b=document.getElementById('registernow');
     setTimeout(function(){ if(b){ b.disabled=true; b.textContent='Saving Your Seat...'; setTimeout(function(){ b.disabled=false; b.textContent='Save My Free Seat'; },8000); } },0);
   });
