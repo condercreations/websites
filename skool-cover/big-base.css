@@ -1,0 +1,11 @@
+:root{--gold:#F3BE53;--ink:#0C090D;--page:#EBEAEB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1084px;height:576px;overflow:hidden}
+body{font-family:'Barlow',sans-serif;-webkit-font-smoothing:antialiased}
+.cover{width:1084px;height:576px;display:grid;grid-template-columns:400px 1fr;gap:56px;align-items:center;padding:48px 56px}
+.photo{width:400px;height:480px;border-radius:28px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.logo{height:34px;width:auto;display:block}
+h1{font-weight:700;letter-spacing:-.025em;margin-top:30px;width:100%}
+h1 em{font-style:italic}

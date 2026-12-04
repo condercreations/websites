@@ -1,0 +1,18 @@
+# raw scraped copies of other websites and bulky screenshots
+wall/page.html
+wall/cards*.json
+wall/text.txt
+wall/shot.png
+wall/img/
+clients-src/
+funnel-refs/
+reg-sections/
+page-screenshots/
+webinar-screenshots/
+cover-variations/
+*.img
+*.zip
+# secrets (none exist today; keep it that way)
+.env
+*.key
+*credentials*

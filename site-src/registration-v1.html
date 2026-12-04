@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Live Training Registration</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,500;0,600;0,700;0,800;1,700&family=Poppins:wght@400;500;600&display=swap">
+<style>
+/* VOICE occasion, but quiet-premium: a registration page for a one-day live training
+   IDEA an event pass: the offer is a ticket (stub, perforation, big date block) on a calm gallery-gray wall
+   PICTURE the host photo in a warm-gray panel up top; the ticket-shaped seat card mid and end of page
+   COLOUR ground #EBEAEB, ink #0C090D, gold #F3BE53 for action, warm gray #635D5C for the ticket and callouts
+   TYPE Barlow (headings, numbers) + Poppins (text)
+   LAYOUT laptop: dark bar, then text left / photo right; sections left-aligned; phone: bar, text, button, photo, stacked cards */
+:root{color-scheme:light;--bg:#EBEAEB;--card:#F8F7F8;--ink:#0C090D;--gray:#635D5C;--gray-d:#4E4948;--gold:#F3BE53;--gold-ink:#8C6210;--line:rgba(12,9,13,.1);--soft:rgba(12,9,13,.62)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,.num,.big{font-family:Barlow,system-ui,sans-serif;letter-spacing:-.015em;line-height:1.08;margin:0}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+section{padding-block:clamp(64px,8vw,104px)}
+.h2{font-size:clamp(32px,4.2vw,48px);font-weight:700;max-width:18ch}
+.sub{color:var(--soft);font-size:17px;max-width:56ch;margin-top:14px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:40px}
+.sample{background:var(--gold);color:var(--ink);font-size:13px;text-align:center;padding:6px 16px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:14px;background:var(--gold);color:var(--ink);font:600 16px Poppins,sans-serif;border:0;border-radius:12px;padding:8px 8px 8px 22px;min-height:56px;cursor:pointer;text-decoration:none;box-shadow:inset 0 -2px 0 rgba(12,9,13,.14);transition:transform .25s cubic-bezier(.22,1,.36,1),background .2s}
+.btn .ar{display:grid;place-items:center;width:40px;height:40px;border-radius:9px;background:var(--ink);color:var(--gold)}
+.btn:hover{transform:translateY(-2px);background:#F6C968}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn.sm{font-size:14px;min-height:42px;padding:5px 5px 5px 16px;gap:10px}
+.btn.sm .ar{width:32px;height:32px;border-radius:7px}
+.note{font-size:13.5px;color:var(--soft);margin-top:12px}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:40;background:var(--ink);color:#fff}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
+.logo{font:700 20px Barlow,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.logo span{color:var(--gold)}
+.bar-mid{display:flex;align-items:center;gap:14px}
+.bar-mid small{font-size:13px;color:#BDB7B6}
+.cd{display:flex;gap:4px;font:700 22px Barlow,sans-serif;font-variant-numeric:tabular-nums;color:var(--gold)}
+.cd span{display:flex;align-items:baseline;gap:2px}
+.cd i{font:500 11px Poppins,sans-serif;font-style:normal;color:#8E8786;margin-right:8px}
+
+/* hero */
+.hero{padding-block:clamp(40px,6vw,80px) clamp(64px,8vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,72px);align-items:center}
+.chip{display:inline-flex;align-items:center;gap:10px;background:var(--card);border-radius:999px;padding:6px 14px 6px 6px;font-size:14px;font-weight:500}
+.chip b{background:var(--ink);color:var(--gold);font-weight:600;font-size:12.5px;border-radius:999px;padding:4px 11px}
+h1{font-size:clamp(40px,5.2vw,64px);font-weight:700;margin-top:22px;letter-spacing:-.025em}
+mark{background:linear-gradient(transparent 58%,var(--gold) 58%,var(--gold) 92%,transparent 92%);color:inherit;padding:0 .06em}
+.lede{font-size:18.5px;color:var(--soft);margin-top:22px;max-width:52ch}
+.facts{display:flex;flex-wrap:wrap;margin:28px 0 30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:14px 22px 14px 0;margin-right:22px;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0;margin-right:0}
+.facts small{display:block;font-size:12.5px;color:var(--soft)}
+.facts b{font:600 17px Barlow,sans-serif;white-space:nowrap}
+.portrait{position:relative;background:var(--gray);border-radius:24px;padding:18px 18px 0;overflow:hidden}
+.portrait::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(243,190,83,.45)}
+.portrait img{display:block;width:100%;aspect-ratio:4/4.6;object-fit:cover;border-radius:16px 16px 0 0;position:relative}
+.nameplate{position:absolute;left:34px;bottom:22px;background:var(--card);border-radius:12px;padding:10px 16px;box-shadow:0 12px 30px -14px rgba(12,9,13,.45)}
+.nameplate b{display:block;font:700 18px Barlow,sans-serif}
+.nameplate span{font-size:13px;color:var(--soft)}
+
+/* agenda */
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;position:relative}
+.part{background:var(--card);border-radius:20px;padding:28px 26px 24px;display:flex;flex-direction:column}
+.part .num{font-size:64px;font-weight:800;line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--gray)}
+.part .tag{font-size:12.5px;font-weight:600;color:var(--gold-ink);margin-top:18px}
+.part h3{font-size:24px;font-weight:700;margin-top:6px}
+.part p{color:var(--soft);font-size:15px;margin-top:10px}
+.ticks{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:10px;font-size:14.5px}
+.ticks li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px}
+.ticks li::before{content:"";width:18px;height:18px;margin-top:3px;border-radius:6px;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230C090D' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/11px no-repeat}
+.leave{margin-top:auto;border-top:1px dashed rgba(12,9,13,.2);padding-top:14px;font-size:14px}
+.leave small{display:block;font-size:12.5px;color:var(--soft)}
+.leave b{font-weight:600}
+
+/* bonus */
+.bonus{margin-top:18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;background:var(--ink);color:#fff;border-radius:20px;padding:24px 28px}
+.bonus .ic{width:56px;height:56px;border-radius:14px;background:var(--gold);color:var(--ink);display:grid;place-items:center}
+.bonus h3{font-size:22px;font-weight:700}
+.bonus p{color:#C9C3C2;font-size:15px;margin-top:4px}
+.pill{font-size:12.5px;font-weight:600;color:var(--gold);border:1px solid rgba(243,190,83,.5);border-radius:999px;padding:6px 12px;white-space:nowrap}
+
+/* ticket */
+.ticket{--cut:64%;display:grid;grid-template-columns:minmax(0,64fr) minmax(0,36fr);background:var(--gray);color:#fff;border-radius:24px;
+  -webkit-mask:radial-gradient(circle 16px at var(--cut) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 16px at var(--cut) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(circle 16px at var(--cut) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 16px at var(--cut) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.t-main{padding:clamp(28px,4vw,48px)}
+.t-main .kick{font-size:14px;color:var(--gold)}
+.t-main h2{font-size:clamp(32px,4vw,46px);font-weight:700;margin-top:8px}
+.tcd{display:flex;gap:10px;margin-top:24px}
+.tcd div{min-width:68px;text-align:center;background:rgba(255,255,255,.08);border-radius:12px;padding:10px 6px 8px}
+.tcd b{display:block;font:700 30px Barlow,sans-serif;font-variant-numeric:tabular-nums;line-height:1}
+.tcd small{font-size:11.5px;color:#D9D4D3}
+.get{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px;font-size:15.5px}
+.get li{display:flex;gap:12px;align-items:center}
+.get li::before{content:"";flex:0 0 20px;height:20px;border-radius:6px;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230C090D' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/12px no-repeat}
+.t-stub{padding:clamp(28px,4vw,48px);border-left:2px dashed rgba(255,255,255,.28);background:var(--gray-d);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px}
+.t-stub .mon{font:700 18px Barlow,sans-serif;color:var(--gold);letter-spacing:.04em}
+.t-stub .day{font:800 96px Barlow,sans-serif;line-height:.85}
+.t-stub .when{font-size:15px;color:#E4E0DF;margin-bottom:20px}
+.t-stub .note{color:#D9D4D3}
+
+/* for / not */
+.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fit > div{border-radius:20px;padding:30px}
+.fit .yes{background:var(--card)}
+.fit .no{background:var(--gray);color:#fff}
+.fit h3{font-size:24px;font-weight:700}
+.fit ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
+.fit li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;font-size:15.5px}
+.fit li::before{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:2px}
+.fit .yes li::before{content:"\2713";background:var(--gold);color:var(--ink)}
+.fit .no li::before{content:"\2715";background:rgba(255,255,255,.14);color:#fff}
+.fit .no li{color:#ECE8E7}
+
+/* proof */
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pcard{background:var(--card);border-radius:18px;padding:14px}
+.pshot{aspect-ratio:4/3;border-radius:12px;border:1.5px dashed rgba(12,9,13,.22);display:grid;place-items:center;color:var(--soft);font-size:13.5px;text-align:center;padding:12px}
+.pcard b{display:block;font:700 18px Barlow,sans-serif;margin:14px 4px 2px}
+.pcard span{font-size:13.5px;color:var(--soft);margin:0 4px}
+
+/* host */
+.host .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,72px);align-items:center}
+.host img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:24px}
+.role{font-size:15px;color:var(--gold-ink);font-weight:600;margin-top:10px}
+.host p.bio{color:var(--soft);font-size:17px;margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:30px;border-top:1px solid var(--line)}
+.stats div{padding:18px 18px 0 0;margin-right:18px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats .big{font-size:38px;font-weight:700}
+.stats span{display:block;font-size:13.5px;color:var(--soft);margin-top:4px}
+
+/* details strip */
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border-radius:20px}
+.strip > div{padding:28px 30px}
+.strip > div + div{border-left:2px dashed rgba(12,9,13,.14)}
+.strip .ic{width:40px;height:40px;border-radius:10px;background:var(--bg);display:grid;place-items:center;color:var(--gray)}
+.strip h3{font-size:20px;font-weight:700;margin-top:16px}
+.strip p{color:var(--soft);font-size:15px;margin-top:6px}
+
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.faq-side{position:sticky;top:96px}
+details{background:var(--card);border-radius:14px;margin-bottom:10px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;font-weight:500;font-size:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:0 0 28px;height:28px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font:600 18px Poppins,sans-serif;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg);background:var(--gold)}
+details p{padding:0 22px 20px;color:var(--soft);font-size:15px}
+summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:14px}
+
+/* footer */
+footer{background:var(--ink);color:#BDB7B6;padding-block:40px 48px;font-size:13px}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;color:#fff}
+footer nav{display:flex;gap:18px;font-size:14px}
+footer nav a{color:#D9D4D3}
+footer p{margin-top:20px;max-width:90ch;line-height:1.6}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(12,9,13,.55);display:grid;place-items:center;padding:16px}
+.mbox{background:var(--card);border-radius:20px;width:min(460px,100%);padding:28px;position:relative}
+.mbox h3{font-size:28px;font-weight:700}
+.mbox .sub{font-size:15px;margin-top:6px}
+.x{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:10px;border:0;background:var(--bg);cursor:pointer;font-size:18px}
+.mbox label{display:block;font-size:13.5px;font-weight:500;margin-top:14px}
+.mbox input[type=text],.mbox input[type=email],.mbox input[type=tel]{width:100%;margin-top:6px;font:16px Poppins,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid rgba(12,9,13,.2);background:#fff}
+.mbox input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.consent{display:flex!important;gap:10px;align-items:flex-start;font-size:12.5px!important;font-weight:400!important;color:var(--soft)}
+.consent input{margin-top:3px}
+.mbox .btn{width:100%;justify-content:space-between;margin-top:20px}
+.done{text-align:center;padding:20px 0 6px}
+.done .ok{width:56px;height:56px;border-radius:16px;background:var(--gold);display:grid;place-items:center;margin:0 auto 14px}
+
+@media(max-width:900px){
+  .hero .wrap,.host .wrap,.faq .wrap{grid-template-columns:minmax(0,1fr)}
+  .portrait{max-width:440px}
+  .portrait img{aspect-ratio:4/3.6}
+  .parts,.proof{grid-template-columns:minmax(0,1fr)}
+  .strip{grid-template-columns:minmax(0,1fr)}
+  .strip > div + div{border-left:0;border-top:2px dashed rgba(12,9,13,.14)}
+  .faq-side{position:static}
+  .host img{max-width:420px;aspect-ratio:4/3.4}
+  .bar-mid small{display:none}
+}
+@media(max-width:720px){
+  .ticket{grid-template-columns:minmax(0,1fr);-webkit-mask:none;mask:none}
+  .t-stub{border-left:0;border-top:2px dashed rgba(255,255,255,.28)}
+  .t-stub .day{font-size:72px}
+  .fit{grid-template-columns:minmax(0,1fr)}
+  .bonus{grid-template-columns:auto minmax(0,1fr)}
+  .bonus .pill{grid-column:1/-1;justify-self:start}
+}
+@media(max-width:560px){
+  .logo{font-size:17px}
+  .bar .btn.sm .lbl{display:none}
+  .cd{font-size:19px}.cd i{margin-right:5px}
+  .facts div{padding-right:12px;margin-right:12px}.facts b{font-size:15.5px}
+  .hero .btn{width:100%;justify-content:space-between}
+  .tcd div{min-width:0;flex:1}
+  .stats .big{font-size:30px}
+  .ticket .btn{width:100%;justify-content:space-between}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+[hidden]{display:none!important}
+img{max-width:100%}
+</style>
+</head><body>
+
+<div class="sample">Design preview with sample copy. All wording, dates and numbers get replaced.</div>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="logo">Chris Conder<span>.</span></div>
+    <div class="bar-mid"><small>Live training starts in</small>
+      <div class="cd" aria-label="Countdown"><span><b data-cd="d">07</b><i>d</i></span><span><b data-cd="h">00</b><i>h</i></span><span><b data-cd="m">00</b><i>m</i></span><span><b data-cd="s">00</b><i>s</i></span></div>
+    </div>
+    <button class="btn sm" data-open><span class="lbl">Save my seat</span><span class="ar" aria-hidden="true">&rarr;</span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="chip"><b>Free live training</b><span data-date="short">Tuesday</span></span>
+      <h1>Find the identity behind your income and <mark>break the ceiling</mark> you keep hitting</h1>
+      <p class="lede">A 90-minute live training on why your income keeps returning to the same number, and the exact process to shift the identity that sets it.</p>
+      <div class="facts">
+        <div><small>Date</small><b data-date="med">Tue, Dec 8</b></div>
+        <div><small>Time</small><b>7:00 PM EST</b></div>
+        <div><small>Where</small><b>Live on Zoom</b></div>
+      </div>
+      <button class="btn" data-open>Save my free seat <span class="ar" aria-hidden="true">&rarr;</span></button>
+      <p class="note">Free to attend &middot; Seats are limited by Zoom capacity</p>
+    </div>
+    <div class="portrait">
+      <img src="assets/chris.jpg" alt="Chris Conder">
+      <div class="nameplate"><b>Chris Conder</b><span>Your host</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div><h2 class="h2">What we'll cover in 90 minutes</h2><p class="sub">Three parts, one live session. You'll do the work as we go, not just take notes.</p></div></div>
+    <div class="parts">
+      <article class="part"><div class="num">1</div><div class="tag">Part one</div><h3>Find the identity running your income</h3><p>Your income has a set point, and it's set by who you believe you are.</p>
+        <ul class="ticks"><li>Why you keep returning to the same number</li><li>The exact moment you pull back</li><li>Naming the identity making your decisions</li></ul>
+        <div class="leave"><small>You leave with</small><b>Your current identity, named</b></div></article>
+      <article class="part"><div class="num">2</div><div class="tag">Part two</div><h3>Choose the new self-image</h3><p>You can't outwork an identity you never chose. Write the one you're stepping into.</p>
+        <ul class="ticks"><li>Choosing a self-image on purpose</li><li>Visualization as the daily inner action</li><li>Acting as if before you feel ready</li></ul>
+        <div class="leave"><small>You leave with</small><b>Your new identity, written</b></div></article>
+      <article class="part"><div class="num">3</div><div class="tag">Part three</div><h3>Act as that person for 30 days</h3><p>A new identity becomes real through repeated action. Plan it and start live.</p>
+        <ul class="ticks"><li>What to do when resistance shows up</li><li>Daily actions that make it stick</li><li>Your first act-as-if move, made live</li></ul>
+        <div class="leave"><small>You leave with</small><b>Your 30-day plan</b></div></article>
+    </div>
+    <div class="bonus">
+      <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M7.5 8a2.5 2.5 0 1 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 1 1 0 5"/></svg></div>
+      <div><h3>Show up live and get the Identity Worksheet</h3><p>Everyone who stays to the end gets the one-page worksheet we fill in during the training.</p></div>
+      <span class="pill">Live attendees only</span>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" id="seat">
+  <div class="wrap">
+    <div class="ticket">
+      <div class="t-main">
+        <div class="kick">Your free seat</div>
+        <h2>Save your seat</h2>
+        <div class="tcd"><div><b data-cd="d">07</b><small>days</small></div><div><b data-cd="h">00</b><small>hours</small></div><div><b data-cd="m">00</b><small>min</small></div><div><b data-cd="s">00</b><small>sec</small></div></div>
+        <ul class="get"><li>The full 90-minute live training</li><li>Live Q&amp;A with Chris</li><li>The Identity Worksheet (live attendees)</li></ul>
+      </div>
+      <div class="t-stub">
+        <div class="mon" data-date="mon">DEC</div>
+        <div class="day" data-date="day">08</div>
+        <div class="when"><span data-date="wd">Tuesday</span> &middot; 7:00 PM EST</div>
+        <button class="btn" data-open>Save my free seat <span class="ar" aria-hidden="true">&rarr;</span></button>
+        <p class="note">Free &middot; Live on Zoom</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2 class="h2">Is this training for you?</h2></div>
+    <div class="fit">
+      <div class="yes"><h3>This is for you if&hellip;</h3><ul><li>Your income stalls at the same number year after year</li><li>You pull back right after your best month</li><li>You know what to do and still don't do it</li><li>You're ready to do the work live, not just watch</li></ul></div>
+      <div class="no"><h3>This isn't for you if&hellip;</h3><ul><li>You want a new tactic, not a new way of seeing yourself</li><li>You're looking for something passive</li><li>You won't show up live and take part</li><li>You aren't willing to be honest about your patterns</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div><h2 class="h2">What happens after the shift</h2><p class="sub">Results from clients who went through this process.</p></div></div>
+    <div class="proof" id="proof"></div>
+  </div>
+</section>
+
+<section class="host" style="padding-top:0">
+  <div class="wrap">
+    <img src="assets/chris.jpg" alt="Chris Conder">
+    <div>
+      <h2 class="h2">Meet your host</h2>
+      <div class="role">Chris Conder &middot; Founder</div>
+      <p class="bio">At 18 I was facing drug charges, struggling in a new sales job and needing $10,000 in 30 days. Old audio tapes taught me identity shifting, and it changed everything. By 25 I'd collected over $1,000,000 as an entrepreneur. Now I help business owners and salespeople break the ceiling they keep hitting.</p>
+      <div class="stats"><div><div class="big">27K+</div><span>Followers on Instagram &amp; YouTube</span></div><div><div class="big">100+</div><span>Business owners &amp; salespeople helped</span></div><div><div class="big">758</div><span>YouTube videos published</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2 class="h2">The details</h2></div>
+    <div class="strip">
+      <div><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><h3>What</h3><p>A free 90-minute live training with Q&amp;A at the end.</p></div>
+      <div><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>When</h3><p><span data-date="long">Tuesday</span> at 7:00 PM EST.</p></div>
+      <div><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10l5-3v10l-5-3"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></div><h3>Where</h3><p>Live on Zoom. Your link arrives by email and text after you register.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="faq-side"><h2 class="h2">Questions, answered</h2><p class="sub">Anything else? Reply to your confirmation email and my team will help.</p></div>
+    <div>
+      <details><summary>Is it really free?</summary><p>Yes. The live training costs nothing to attend.</p></details>
+      <details><summary>Will there be a replay?</summary><p>The training is built to be watched live so you can do the exercises with us. Plan to be there.</p></details>
+      <details><summary>How long is it?</summary><p>About 90 minutes, including live Q&amp;A.</p></details>
+      <details><summary>Do I need to prepare anything?</summary><p>Just a pen and paper, or a notes app, and a quiet place for the session.</p></details>
+      <details><summary>Will I be pitched something?</summary><p>At the end I'll share how to keep working with me, for anyone who wants it. The training stands on its own.</p></details>
+      <details><summary>What if I can't make it live?</summary><p>Register anyway and we'll let you know about the next session.</p></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="ticket">
+      <div class="t-main">
+        <div class="kick">Last call</div>
+        <h2>Your seat is waiting</h2>
+        <div class="tcd"><div><b data-cd="d">07</b><small>days</small></div><div><b data-cd="h">00</b><small>hours</small></div><div><b data-cd="m">00</b><small>min</small></div><div><b data-cd="s">00</b><small>sec</small></div></div>
+        <ul class="get"><li>The full 90-minute live training</li><li>Live Q&amp;A with Chris</li><li>The Identity Worksheet (live attendees)</li></ul>
+      </div>
+      <div class="t-stub">
+        <div class="mon" data-date="mon">DEC</div>
+        <div class="day" data-date="day">08</div>
+        <div class="when"><span data-date="wd">Tuesday</span> &middot; 7:00 PM EST</div>
+        <button class="btn" data-open>Save my free seat <span class="ar" aria-hidden="true">&rarr;</span></button>
+        <p class="note">Free &middot; Live on Zoom</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row"><div class="logo">Chris Conder<span>.</span></div><nav><a href="#">Privacy policy</a><a href="#">Terms</a><a href="#">Contact</a></nav></div>
+    <p>This site is not a part of the Facebook website or Meta Platforms, Inc. Additionally, this site is not endorsed by Facebook in any way. FACEBOOK is a trademark of Meta Platforms, Inc.</p>
+    <p>Earnings disclaimer: results shared are not typical and are not a guarantee of your results. Your results depend on your effort, experience and circumstances.</p>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mtitle">
+  <div class="mbox">
+    <button class="x" id="mclose" aria-label="Close">&times;</button>
+    <form id="form">
+      <h3 id="mtitle">Save your free seat</h3>
+      <p class="sub"><span data-date="long">Tuesday</span> &middot; 7:00 PM EST &middot; Zoom</p>
+      <label for="f-name">First name<input type="text" id="f-name" autocomplete="given-name" required></label>
+      <label for="f-email">Email<input type="email" id="f-email" autocomplete="email" required></label>
+      <label for="f-phone">Phone, for text reminders<input type="tel" id="f-phone" autocomplete="tel"></label>
+      <label class="consent" for="f-sms"><input type="checkbox" id="f-sms">Yes, text me reminders about the training. Msg &amp; data rates may apply. Reply STOP to opt out.</label>
+      <button class="btn" type="submit">Save my free seat <span class="ar" aria-hidden="true">&rarr;</span></button>
+    </form>
+    <div class="done" id="done" hidden>
+      <div class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0C090D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h3>Preview only</h3>
+      <p class="sub" style="margin-inline:auto">Nothing was sent. In GoHighLevel this form adds the contact and moves them to the order bump page.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+  const DAY=864e5; let start;
+  try{start=parseInt(localStorage.getItem('reg-start'),10)}catch(e){}
+  if(!start||start<=Date.now()){const d=new Date(Date.now()+7*DAY);d.setHours(19,0,0,0);start=d.getTime();try{localStorage.setItem('reg-start',String(start))}catch(e){}}
+  const ev=new Date(start);
+  const fmt=o=>ev.toLocaleDateString('en-US',o);
+  const vals={long:fmt({weekday:'long',month:'long',day:'numeric'}),short:fmt({weekday:'long',month:'short',day:'numeric'}),mon:fmt({month:'short'}).toUpperCase(),day:String(ev.getDate()).padStart(2,'0'),wd:fmt({weekday:'long'}),med:fmt({weekday:'short',month:'short',day:'numeric'})};
+  document.querySelectorAll('[data-date]').forEach(el=>{const v=vals[el.dataset.date];if(v)el.textContent=v});
+  const cds=[...document.querySelectorAll('[data-cd]')];
+  const pad=n=>String(n).padStart(2,'0');
+  function tick(){const s=Math.max(0,Math.floor((start-Date.now())/1000));const v={d:pad(Math.floor(s/86400)),h:pad(Math.floor(s%86400/3600)),m:pad(Math.floor(s%3600/60)),s:pad(s%60)};cds.forEach(el=>el.textContent=v[el.dataset.cd])}
+  tick();setInterval(tick,1000);
+
+  const proof=[['Client name','Result headline goes here'],['Client name','Result headline goes here'],['Client name','Result headline goes here'],['Client name','Result headline goes here'],['Client name','Result headline goes here'],['Client name','Result headline goes here']];
+  document.getElementById('proof').innerHTML=proof.map(p=>`<div class="pcard"><div class="pshot">Client result screenshot</div><b>${p[0]}</b><span>${p[1]}</span></div>`).join('');
+
+  const modal=document.getElementById('modal'),form=document.getElementById('form'),done=document.getElementById('done');
+  let last=null;
+  const open=e=>{last=e.currentTarget;form.hidden=false;done.hidden=true;modal.hidden=false;document.getElementById('f-name').focus()};
+  const close=()=>{modal.hidden=true;if(last)last.focus()};
+  document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',open));
+  document.getElementById('mclose').onclick=close;
+  modal.addEventListener('click',e=>{if(e.target===modal)close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close()});
+  form.addEventListener('submit',e=>{e.preventDefault();form.hidden=true;done.hidden=false});
+}
+</script>
+</body></html>

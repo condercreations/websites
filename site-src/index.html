@@ -1,0 +1,110 @@
+<title>Identity Shift Funnel Preview</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work: a review tool, quiet chrome so the two pages carry everything
+   IDEA a design-review light table: two proofs laid side by side
+   PICTURE the two live pages themselves, scaled to the same device width
+   COLOUR neutral ground and ink, the new gold as the single accent on active controls
+   TYPE system sans for chrome only
+   LAYOUT slim toolbar on top, two equal panes below; stacked one-at-a-time under 700px */
+:root{color-scheme:light dark;--bg:light-dark(#F4F4F5,#141416);--panel:light-dark(#FFFFFF,#1E1E21);--ink:light-dark(#0C090D,#EDEDEE);--muted:light-dark(#635D5C,#A9A3A2);--line:light-dark(#DAD8DA,#323236);--acc:#F3BE53}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line);background:var(--panel)}
+.top h1{font-size:15px;font-weight:650;margin:0;margin-right:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg)}
+.seg button{font:inherit;font-size:13px;border:0;background:none;color:var(--muted);padding:6px 12px;border-radius:999px;cursor:pointer;min-height:32px}
+.seg button[aria-pressed=true]{background:var(--acc);color:#0C090D;font-weight:600}
+label.chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer}
+.panes{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:12px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));min-height:0}
+.pane{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-height:0}
+.pane-h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:13px}
+.pane-h b{font-weight:650}
+.pane-h a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.stage{position:relative;flex:1;overflow:hidden;display:flex;justify-content:center;background:var(--bg)}
+.stage iframe{border:0;transform-origin:top center;background:#fff;position:absolute;top:0;left:50%}
+.only{display:none}
+@media(max-width:700px){.panes{grid-template-columns:minmax(0,1fr)}.only{display:inline-flex}.pane[data-hide]{display:none}}
+</style>
+
+<div class="top">
+  <h1>Identity Shift funnel</h1>
+  <div class="seg" role="group" aria-label="Page" id="pages"><button data-p="registration" aria-pressed="true">Registration</button><button data-p="orderbump" aria-pressed="false">Order bump</button><button data-p="confirmation" aria-pressed="false">Confirmation</button></div>
+  <div class="seg only" role="group" aria-label="Which pane">
+    <button id="showA" aria-pressed="true">Left</button><button id="showB" aria-pressed="false">Right</button>
+  </div>
+  <div class="seg" role="group" aria-label="Device width" id="devSeg">
+    <button id="dDesk" aria-pressed="true">Desktop</button><button id="dPhone" aria-pressed="false">Phone</button>
+  </div>
+  <label class="chk"><input type="checkbox" id="sync" checked> Sync scroll</label>
+</div>
+
+<div class="panes">
+  <div class="pane" id="paneA"><div class="pane-h"><b id="lA"></b><a id="oA" href="#" target="_blank" rel="noopener">Open full page</a></div><div class="stage"><iframe id="fA" title="Left page"></iframe></div></div>
+  <div class="pane" id="paneB" data-hide><div class="pane-h"><b id="lB"></b><a id="oB" href="#" target="_blank" rel="noopener">Open full page</a></div><div class="stage"><iframe id="fB" title="Right page"></iframe></div></div>
+</div>
+
+<script>
+{
+  const PAGES={
+    registration:{a:{src:'rebrand.html',label:'Agency (rebranded)',tab:'Agency'},b:{src:'registration.html',label:'New registration',tab:'New'}},
+    orderbump:{a:{src:'orderbump.html',label:'Order bump \u00b7 desktop',tab:'Desktop',w:1280},b:{src:'orderbump.html',label:'Order bump \u00b7 phone',tab:'Phone',w:390}},
+    confirmation:{a:{src:'confirmation.html',label:'Confirmation \u00b7 desktop',tab:'Desktop',w:1280},b:{src:'confirmation.html',label:'Confirmation \u00b7 phone',tab:'Phone',w:390}}
+  };
+  const frames=[document.getElementById('fA'),document.getElementById('fB')];
+  let devW=1280, lock=false, cur='registration';
+  const widthFor=i=>{const c=PAGES[cur][i?'b':'a'];return c.w||devW};
+  function fit(){
+    frames.forEach((f,i)=>{
+      const st=f.parentElement, W=st.clientWidth, H=st.clientHeight;
+      if(!W) return;
+      const w=widthFor(i), k=Math.min(1,W/w);
+      f.style.width=w+'px'; f.style.height=(H/k)+'px';
+      f.style.transform='translateX(-50%) scale('+k+')';
+    });
+  }
+  const ro=new ResizeObserver(fit); document.querySelectorAll('.stage').forEach(s=>ro.observe(s));
+  function press(a,b){a.setAttribute('aria-pressed','true');b.setAttribute('aria-pressed','false')}
+  const dD=document.getElementById('dDesk'), dP=document.getElementById('dPhone'), devSeg=document.getElementById('devSeg');
+  dD.onclick=()=>{devW=1280;press(dD,dP);fit()};
+  dP.onclick=()=>{devW=390;press(dP,dD);fit()};
+  const sA=document.getElementById('showA'), sB=document.getElementById('showB'), pA=document.getElementById('paneA'), pB=document.getElementById('paneB');
+  sA.onclick=()=>{press(sA,sB);pA.removeAttribute('data-hide');pB.setAttribute('data-hide','')};
+  sB.onclick=()=>{press(sB,sA);pB.removeAttribute('data-hide');pA.setAttribute('data-hide','')};
+  const sync=document.getElementById('sync');
+  function hook(src,dst){
+    try{
+      const w=src.contentWindow;
+      w.addEventListener('scroll',()=>{
+        if(!sync.checked||lock) return;
+        const d=dst.contentWindow; if(!d) return;
+        const a=w.document.documentElement, b=d.document.documentElement;
+        const r=a.scrollTop/Math.max(1,a.scrollHeight-a.clientHeight);
+        lock=true; d.scrollTo(0,r*(b.scrollHeight-b.clientHeight));
+        requestAnimationFrame(()=>{lock=false});
+      },{passive:true});
+    }catch(e){}
+  }
+  frames[0].addEventListener('load',()=>hook(frames[0],frames[1]));
+  frames[1].addEventListener('load',()=>hook(frames[1],frames[0]));
+  const pagesEl=document.getElementById('pages');
+  function show(id){
+    if(!PAGES[id]) id='registration';
+    cur=id; const P=PAGES[id];
+    pagesEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===id));
+    [['A',P.a],['B',P.b]].forEach(([k,c],i)=>{
+      document.getElementById('l'+k).textContent=c.label;
+      document.getElementById('o'+k).href=c.src;
+      if(!frames[i].src.endsWith(c.src)) frames[i].src=c.src;
+    });
+    sA.textContent=P.a.tab; sB.textContent=P.b.tab;
+    devSeg.hidden=!!P.a.w;
+    fit();
+  }
+  pagesEl.onclick=e=>{const b=e.target.closest('button');if(!b)return;history.replaceState(null,'','#'+b.dataset.p);show(b.dataset.p)};
+  window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+  show(location.hash.slice(1));
+}
+</script>

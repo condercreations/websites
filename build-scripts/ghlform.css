@@ -1,0 +1,10 @@
+
+/* ===== Styles GoHighLevel's own Form and Order Form on this page to match the design ===== */
+form:not(.is-page *) input[type="text"],form:not(.is-page *) input[type="email"],form:not(.is-page *) input[type="tel"],form:not(.is-page *) input[type="number"],form:not(.is-page *) select{font-family:'Poppins',sans-serif!important;font-size:16px!important;color:#0C090D!important;background:#fff!important;border:1px solid #D6D3D6!important;border-radius:999px!important;padding:14px 20px!important;box-shadow:none!important;height:auto!important;width:100%!important;box-sizing:border-box!important}
+form:not(.is-page *) textarea{font-family:'Poppins',sans-serif!important;font-size:16px!important;background:#fff!important;border:1px solid #D6D3D6!important;border-radius:18px!important;padding:14px 20px!important}
+form:not(.is-page *) input:focus,form:not(.is-page *) select:focus,form:not(.is-page *) textarea:focus{outline:2px solid #F3BE53!important;border-color:#F3BE53!important}
+form:not(.is-page *) label,form:not(.is-page *) p,form:not(.is-page *) span{font-family:'Poppins',sans-serif!important}
+form:not(.is-page *) button[type="submit"],form:not(.is-page *) input[type="submit"]{width:100%!important;box-sizing:border-box!important}
+form:not(.is-page *) button,form:not(.is-page *) input[type="submit"]{font-family:'Poppins',sans-serif!important;font-weight:600!important;font-size:17px!important;letter-spacing:0!important;color:#0C090D!important;background:#F3BE53!important;border:0!important;border-radius:999px!important;padding:17px 20px!important;box-shadow:0 10px 24px -12px rgba(243,190,83,.7)!important;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s,background .2s!important}
+form:not(.is-page *) button *{font-family:'Poppins',sans-serif!important;font-weight:600!important;color:#0C090D!important}
+form:not(.is-page *) button:hover,form:not(.is-page *) input[type="submit"]:hover{background:#E5A930!important;transform:translateY(-2px)!important;box-shadow:0 16px 30px -12px rgba(243,190,83,.8)!important}

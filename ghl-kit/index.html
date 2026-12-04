@@ -1,0 +1,219 @@
+<title>Identity Shift GHL Kit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: an install kit for a non-technical owner, calm and step by step
+   IDEA a printed install sheet that ships in the box: numbered steps, the parts to copy, and a picture of the finished thing
+   PICTURE the live preview of each page beside its copy buttons
+   COLOUR #EBEAEB ground, #0C090D ink, #F3BE53 gold for actions and done states, #635D5C secondary
+   TYPE Barlow display + Poppins text
+   LAYOUT laptop: title row, tabs, then steps left and preview right; phone: tabs scroll, steps above preview */
+:root{color-scheme:light dark;--bg:light-dark(#EBEAEB,#141214);--panel:light-dark(#F7F6F7,#1F1C1F);--ink:light-dark(#0C090D,#EFEDEF);--muted:light-dark(#635D5C,#B3ACAB);--line:light-dark(#D6D3D6,#373337);--gold:#F3BE53;--well:light-dark(#DCDADC,#0E0C0E)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Barlow,system-ui,sans-serif;letter-spacing:-.01em;line-height:1.1;margin:0}
+.band{padding-block:18px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.head{padding-top:30px}
+.head h1{font-size:clamp(30px,4vw,44px);font-weight:800}
+.head p{color:var(--muted);margin:8px 0 0;max-width:70ch}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.tabs button{font:500 14px Poppins,sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;min-height:40px}
+.tabs button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#0C090D;font-weight:600}
+.tabs .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--line);font-size:11.5px;margin-right:7px}
+.tabs button[aria-selected=true] .n{background:#0C090D;color:var(--gold)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.card h2{font-size:26px;font-weight:700}
+.card .lead{color:var(--muted);margin:6px 0 0}
+ol.steps{list-style:none;counter-reset:s;margin:18px 0 0;padding:0;display:grid;gap:14px}
+ol.steps>li{counter-increment:s;position:relative;padding-left:42px;min-height:28px}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:#0C090D;color:var(--gold);display:grid;place-items:center;font:700 13px Poppins,sans-serif}
+ol.steps b{font-weight:600}
+.path{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;background:var(--well);padding:1px 7px;border-radius:6px;white-space:nowrap}
+.copy{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 14.5px Poppins,sans-serif;border:0;border-radius:999px;padding:11px 18px;cursor:pointer;background:var(--gold);color:#0C090D;min-height:44px}
+.btn:hover{filter:brightness(1.05)}
+.btn.done{background:#0C090D;color:var(--gold)}
+.btn.sec{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.note{margin-top:16px;padding:12px 14px;border-radius:12px;background:light-dark(#F3E7CB,#2A2416);font-size:14px}
+.fallback{width:100%;height:120px;margin-top:10px;font:12px ui-monospace,Menlo,monospace;border-radius:10px;border:1px solid var(--line);background:var(--well);color:var(--ink);padding:10px}
+.prev{position:sticky;top:12px;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.prev-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{font:500 13px Poppins,sans-serif;border:0;background:none;color:var(--muted);padding:6px 12px;border-radius:999px;cursor:pointer;min-height:32px}
+.seg button[aria-pressed=true]{background:var(--gold);color:#0C090D}
+.stage{position:relative;height:min(78vh,860px);overflow:hidden;background:var(--well)}
+.stage iframe{position:absolute;top:0;left:50%;border:0;transform-origin:top center;background:#EBEAEB}
+.prev-f{padding:8px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+.prev-f a{color:var(--ink)}
+.check{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.check label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:#0C090D}
+.check small{display:block;color:var(--muted);font-size:13.5px}
+.sec-h{font:700 19px Barlow,sans-serif;margin-top:24px}
+.send{margin-top:8px;padding-left:18px}
+.send li{margin:4px 0}
+.foot{color:var(--muted);font-size:13px;padding-bottom:36px}
+@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}.prev{position:static}.stage{height:70vh}}
+</style>
+
+<div class="band head">
+  <h1>Chris Conder GoHighLevel Kit</h1>
+  <p>Everything to put your funnel pages, website and legal pages into GoHighLevel. Forms and checkout are GoHighLevel's own elements, so all tracking works normally. Each page is ready-to-paste code with your photo, logo and signature built in. The countdown always runs to the next Tuesday, 7:00 PM Central, and rolls over on its own.</p>
+</div>
+<div class="band" style="padding-block:6px 14px"><div class="tabs" role="tablist" id="tabs"></div></div>
+<div class="band" id="panel" style="padding-top:0"></div>
+<div class="band foot">Menu names in GoHighLevel change from time to time; if a label below doesn't match what you see, look for the closest one or ask me. All copy, proof cards and the video are still placeholders.</div>
+
+<script>
+{
+const PAGES={
+  registration:{prev:'blocks/p-registration.html',files:[['Copy Part 1 (above the form)','blocks/1-registration-part1.html'],['Copy Part 2 (below the form)','blocks/1-registration-part2.html']]},
+  bump:{prev:'blocks/p-orderbump.html',files:[['Copy Part 1 (above order form)','blocks/2-orderbump-part1.html'],['Copy Part 2 (below order form)','blocks/3-orderbump-part2.html']]},
+  bought:{prev:'blocks/p-confirmation-bought.html',files:[['Copy confirmation code (bought)','blocks/4-confirmation-bought.html']]},
+  nothanks:{prev:'blocks/p-confirmation-nothanks.html',files:[['Copy confirmation code (no thanks)','blocks/5-confirmation-nothanks.html']]},
+  website:{prev:'blocks/p-website.html',files:[['Copy website code','blocks/8-website.html']]},
+  privacy:{prev:'blocks/p-legal-privacy.html',files:[['Copy privacy policy code','blocks/9-privacy.html']]},
+  terms:{prev:'blocks/p-legal-terms.html',files:[['Copy terms code','blocks/10-terms.html']]},
+  client:{prev:'blocks/p-client.html',files:[['Copy Part 1 (above the form)','blocks/11-client-part1.html'],['Copy Part 2 (below the form)','blocks/12-client-part2.html'],['Copy form CSS (form builder)','blocks/13-client-form.css']]}
+};
+const TABS=[
+ {id:'setup',label:'Setup checklist'},
+ {id:'registration',label:'Registration page',path:'/masterclass'},
+ {id:'bump',label:'Order bump page',path:'/challenge'},
+ {id:'bought',label:'Confirmation (bought)',path:'/welcome'},
+ {id:'nothanks',label:'Confirmation (no thanks)',path:'/registered'},
+ {id:'website',label:'Website',path:'chrisconder.com'},
+ {id:'privacy',label:'Privacy',path:'chrisconder.com/privacy'},
+ {id:'terms',label:'Terms',path:'chrisconder.com/terms'},
+ {id:'client',label:'Client Profile',path:'chrisconder.com/clients'}
+];
+const PASTE=`<li><b>Open the page in the funnel editor.</b> Delete any starter content so the page is empty.</li>
+<li><b>Set the page background</b> to <span class="path">#EBEAEB</span> and add one full-width section with its padding set to 0.</li>`;
+const GUIDE={
+ registration:`<h2>Registration page</h2><p class="lead">Funnel step path: <span class="path">/masterclass</span></p>
+  <ol class="steps">${PASTE}
+  <li><b>Add a Code element</b> (it may be called "Custom JS/HTML") and paste <b>Part 1</b>.</li>
+  <li><b>Under it, add GoHighLevel's Form element</b> and pick your registration form. Center it and keep it about 460px wide.</li>
+  <li><b>Under the form, add another Code element</b> and paste <b>Part 2</b>.</li>
+  <li><b>Preview on desktop and phone.</b> Every "Save My Free Seat" button scrolls to the form.</li></ol>
+  <div class="note">Because the form is GoHighLevel's own element, opt-ins, contacts, workflows and funnel stats all track normally.</div>`,
+ bump:`<h2>Order bump page</h2><p class="lead">Funnel step path: <span class="path">/challenge</span></p>
+  <ol class="steps">${PASTE}
+  <li><b>Add a Code element</b> and paste <b>Part 1</b>.</li>
+  <li><b>Under it, add GoHighLevel's Order Form element</b> (2-step). Pick the $17 Identity Shift&trade; Challenge product, and set "after purchase" to go to <span class="path">/welcome</span>.</li>
+  <li><b>Under the order form, add another Code element</b> and paste <b>Part 2</b>.</li>
+  <li><b>Style the order form</b> to match: rounded fields, button color <span class="path">#F3BE53</span>, button text <span class="path">#0C090D</span>.</li></ol>
+  <div class="note">The "No thanks" links already point to <span class="path">/registered</span>, so name that step's path exactly that.</div>`,
+ bought:`<h2>Confirmation, bought</h2><p class="lead">Funnel step path: <span class="path">/welcome</span>. Buyers land here after paying.</p>
+  <ol class="steps">${PASTE}
+  <li><b>Add a Code element</b> and paste the code below. Save.</li>
+  <li><b>Send me your welcome video link</b> (Vimeo, YouTube or GoHighLevel) and I'll swap it into the video frame.</li></ol>`,
+ nothanks:`<h2>Confirmation, no thanks</h2><p class="lead">Funnel step path: <span class="path">/registered</span>. Same page without the challenge section.</p>
+  <ol class="steps">${PASTE}
+  <li><b>Add a Code element</b> and paste the code below. Save.</li></ol>`,
+ website:`<h2>Personal website</h2><p class="lead">Page: <span class="path">chrisconder.com</span> (home page). Your one-page site, with photo, signature and testimonials built in.</p>
+  <ol class="steps">
+  <li><b>In GoHighLevel, open your website</b> (Sites → Websites) and the home page for <span class="path">chrisconder.com</span>. Delete any starter content.</li>
+  <li><b>Set the page background</b> to <span class="path">#EBEAEB</span> and add one full-width section with its padding set to 0.</li>
+  <li><b>Add a Code element</b>, click the button below and paste. Save.</li></ol>
+  <div class="note">Before launch: the "Free Masterclass" buttons point to <span class="path">go.chrisconder.com/masterclass</span>. Send me the real registration URL and I'll update it. Upload the CC favicon in the website's settings.</div>`,
+ privacy:`<h2>Privacy Policy</h2><p class="lead">Page: <span class="path">chrisconder.com/privacy</span>. One unbranded policy, linked from the funnel and the website.</p>
+  <ol class="steps">
+  <li><b>In GoHighLevel, open your website</b> (Sites → Websites) and the <span class="path">/privacy</span> page. Delete any starter content.</li>
+  <li><b>Set the page background</b> to <span class="path">#EBEAEB</span> and add one full-width section with its padding set to 0.</li>
+  <li><b>Add a Code element</b>, click the button below and paste. Save.</li></ol>`,
+ terms:`<h2>Terms &amp; Conditions</h2><p class="lead">Page: <span class="path">chrisconder.com/terms</span>. One unbranded set of terms, linked from the funnel and the website.</p>
+  <ol class="steps">
+  <li><b>In GoHighLevel, open your website</b> (Sites → Websites) and the <span class="path">/terms</span> page. Delete any starter content.</li>
+  <li><b>Set the page background</b> to <span class="path">#EBEAEB</span> and add one full-width section with its padding set to 0.</li>
+  <li><b>Add a Code element</b>, click the button below and paste. Save.</li></ol>`,
+ client:`<h2>Client Profile</h2><p class="lead">Page: <span class="path">chrisconder.com/clients</span>. Your Identity Shift&trade; client onboarding form, restyled.</p>
+  <ol class="steps">
+  <li><b>Open the <span class="path">/clients</span> page</b> in Sites &rarr; Websites. Remove the old design but <b>keep your form</b>.</li>
+  <li><b>Set the page background</b> to <span class="path">#EBEAEB</span>, one full-width section with padding 0.</li>
+  <li><b>Code element</b> with <b>Part 1</b> at the top, then your <b>Form element</b> (the Client Profile form), then a <b>Code element</b> with <b>Part 2</b>.</li>
+  <li><b>Open the form in Sites &rarr; Forms &rarr; Builder.</b> Delete the logo image at the top of the form (the page header already shows it).</li>
+  <li><b>Paste the form CSS</b> (third button below) into the form's <b>Custom CSS</b> box, usually under Styles &amp; Options. Save, then refresh the page.</li></ol>
+  <div class="note">GoHighLevel draws forms inside their own frame, so the page's code can't reach them. The form CSS styles them from the inside: white rounded card, soft gray rounded fields, Barlow section headings and the gold Submit button. If a field (country dropdown, phone flag, date picker) still looks off, send me a screenshot.</div>`
+};
+const CHECK=[
+ ['Accounts',[
+  ['Connect Stripe','Payments → Integrations. Use test mode first.'],
+  ['Create the product','Payments → Products: "Identity Shift™ Challenge", $17, one-time.'],
+  ['Set up the Zoom webinar or meeting','A recurring Zoom session for every Tuesday, 7:00 PM Central, 75 minutes, connected to AEvent.'],
+  ['Connect AEvent to GoHighLevel','Use AEvent\u2019s GoHighLevel integration so each form submission registers the person in AEvent, which creates their unique Zoom join link. Map the join link into a GoHighLevel custom field. Test with your own email.'],
+  ['Decide who sends reminders','AEvent can send its own reminder emails and texts, and so can GoHighLevel. Pick one so people don\u2019t get doubles (or split them on purpose, e.g. AEvent emails + GoHighLevel texts).'],
+  ['Attendance tags back to GoHighLevel','Have AEvent tag contacts as attended / did-not-attend after each session, so GoHighLevel can send replay and follow-up messages to the right people.'],
+  ['Start texting registration (A2P 10DLC)','Required before reminder texts send in the US. Approval can take days to weeks, so do this first.']]],
+ ['Form',[
+  ['Build the registration form','Sites → Forms → Builder. Fields: first name, email, phone, and a text-reminder consent checkbox. Rounded fields, button #F3BE53 with #0C090D text.'],
+  ['Set what happens after submit','Redirect to your domain + /challenge.'],
+  ['That’s it for the form','You’ll drop it onto the registration page with GoHighLevel’s Form element. No embed code needed.']]],
+ ['Funnel',[
+  ['Create the funnel','Sites → Funnels → New: "Identity Shift Masterclass".'],
+  ['Add 4 steps with these exact paths','/masterclass, /challenge, /welcome, /registered. The footer links to Privacy and Terms on chrisconder.com, so the funnel needs no legal pages of its own.'],
+  ['Paste each page','Follow tabs 2 to 5 in this kit.'],
+  ['Connect your domain and add the Meta pixel','Funnel settings: domain, and the pixel in the head tracking code.']]],
+ ['Automations',[
+  ['Workflow: registered','Trigger: form submitted. Add tag "masterclass-registered". Hand the contact to AEvent, then send the confirmation email + text with their join link (from the custom field).'],
+  ['Weekly reminders','In the same workflow, use Wait steps that hold until Tuesday at set times: 6:00 PM (1 hour), 6:50 PM (10 minutes), 7:00 PM ("we’re live"). I can walk you through these live.'],
+  ['Workflow: challenge bought','Trigger: order submitted for the $17 product. Tag "challenge-buyer", send the "check your email for your Skool invite" email, and send a webhook to Zapier.'],
+  ['Zapier → Skool invite','Zap: webhook in → Skool "invite member". Check this works on your Skool plan.'],
+  ['Replay email','After the session, send buyers the replay (or post it in Skool).']]],
+ ['Test',[
+  ['Register yourself','Check the redirect to /challenge, the email and the text.'],
+  ['Buy with a Stripe test card','Check the redirect to /welcome, the buyer tag and the Skool invite.'],
+  ['Click "No thanks"','Check it lands on /registered.'],
+  ['Check every page on your phone','']]]
+];
+const tabsEl=document.getElementById('tabs'), panel=document.getElementById('panel');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+tabsEl.innerHTML=TABS.map((t,i)=>`<button role="tab" data-id="${t.id}" aria-selected="false"><span class="n">${i+1}</span>${esc(t.label)}</button>`).join('');
+let saved={};try{saved=JSON.parse(localStorage.getItem('ghl-kit-checks')||'{}')}catch(e){}
+function renderSetup(){
+  let k=0;
+  panel.innerHTML=`<div class="grid"><div class="card"><h2>Setup checklist</h2><p class="lead">Work top to bottom. Ticks are saved in this browser only.</p>
+   ${CHECK.map(([h,items])=>`<div class="sec-h">${esc(h)}</div><ul class="check">${items.map(([t,d])=>{const id='c'+(k++);return `<li><label for="${id}"><input type="checkbox" id="${id}" ${saved[id]?'checked':''}><span><b>${esc(t)}</b><small>${esc(d)}</small></span></label></li>`}).join('')}</ul>`).join('')}
+  </div><div class="card"><h2>What to send me</h2><p class="lead">Nothing is needed to go live. These just replace placeholders when you have them.</p>
+   <ul class="send"><li><b>Welcome video link</b> for the confirmation page</li><li><b>Real copy and client results</b> whenever they're ready</li><li><b>A guarantee</b>, if you offer one, for the order bump</li></ul>
+   <div class="sec-h">Funnel map</div>
+   <ol class="steps"><li><b>Registration</b> <span class="path">/masterclass</span><br>Form submit → order bump</li><li><b>Order bump</b> <span class="path">/challenge</span><br>Buy → /welcome · No thanks → /registered</li><li><b>Confirmation, bought</b> <span class="path">/welcome</span></li><li><b>Confirmation, no thanks</b> <span class="path">/registered</span></li></ol>
+   <div class="note">The countdown and "Live This Tuesday" labels update themselves every week. Only change them if you skip a week or move the time; that's one line in the code, so just ask me.</div>
+  </div></div>`;
+  panel.querySelectorAll('.check input').forEach(c=>c.addEventListener('change',()=>{saved[c.id]=c.checked;try{localStorage.setItem('ghl-kit-checks',JSON.stringify(saved))}catch(e){}}));
+}
+let devW=1280;
+function renderPage(id){
+  const P=PAGES[id];
+  panel.innerHTML=`<div class="grid"><div class="card">${GUIDE[id]}
+   <div class="sec-h">Copy the code</div><div class="copy">${P.files.map(([l,f])=>`<button class="btn" data-f="${f}">${esc(l)}</button>`).join('')}</div><div id="fb"></div></div>
+   <div class="prev"><div class="prev-h"><b>Preview</b><div class="seg"><button id="vD" aria-pressed="${devW===1280}">Desktop</button><button id="vM" aria-pressed="${devW===390}">Phone</button></div></div>
+   <div class="stage"><iframe id="pf" src="${P.prev}" title="Page preview"></iframe></div>
+   <div class="prev-f">This is how the pasted code will look. <a href="${P.prev}" target="_blank" rel="noopener">Open full size</a> (opens in a new tab)</div></div></div>`;
+  const f=document.getElementById('pf');
+  const fit=()=>{const st=f.parentElement,W=st.clientWidth,H=st.clientHeight;if(!W)return;const k=Math.min(1,W/devW);f.style.width=devW+'px';f.style.height=(H/k)+'px';f.style.transform='translateX(-50%) scale('+k+')'};
+  new ResizeObserver(fit).observe(f.parentElement);fit();
+  const vD=document.getElementById('vD'),vM=document.getElementById('vM');
+  vD.onclick=()=>{devW=1280;vD.setAttribute('aria-pressed','true');vM.setAttribute('aria-pressed','false');fit()};
+  vM.onclick=()=>{devW=390;vM.setAttribute('aria-pressed','true');vD.setAttribute('aria-pressed','false');fit()};
+  panel.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',async()=>{
+    const label=b.textContent;
+    try{
+      const txt=await (await fetch(b.dataset.f)).text();
+      try{await navigator.clipboard.writeText(txt);b.textContent='Copied ✓';b.classList.add('done');setTimeout(()=>{b.textContent=label;b.classList.remove('done')},2200)}
+      catch(e){const fb=document.getElementById('fb');fb.innerHTML='<p class="note">Your browser blocked the copy button. Click inside the box, press Ctrl+A (Cmd+A on Mac), then Ctrl+C (Cmd+C).</p><textarea class="fallback" readonly></textarea>';const ta=fb.querySelector('textarea');ta.value=txt;ta.focus();ta.select()}
+    }catch(e){b.textContent='Could not load, try again'}
+  }));
+}
+function show(id){
+  if(!TABS.some(t=>t.id===id)) id='setup';
+  tabsEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===id));
+  id==='setup'?renderSetup():renderPage(id);
+}
+tabsEl.onclick=e=>{const b=e.target.closest('button');if(!b)return;history.replaceState(null,'','#'+b.dataset.id);show(b.dataset.id)};
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+}
+</script>
