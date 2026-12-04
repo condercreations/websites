@@ -20,7 +20,12 @@ This repository holds all web work for Chris Conder (Conder Creations LLC): the 
 
 ## Funnel facts
 
-- Live every **Tuesday 7:00 PM CT, 75 min, on Zoom**, run through **AEvent**. Countdown rolls over weekly (`SESSION` in `kit.js`). Labels read "Live Tuesday" / "Live Today".
+- Live every **Tuesday 7:00 PM CT, 75 min, on Zoom**, run through **AEvent** (campaign wtl `jHpHZt8EWLcl7Iy`). Countdown rolls over weekly (`SESSION` in `kit.js`). Labels read "Live Tuesday" / "Live Today"; confirmation calendar line shows just the day.
+- **Launched Dec 2026.** Registration uses the branded **AEvent form** (`1b-registration-aevent-form.html`), not a GHL form. AEvent redirects to `/masterclass-upgrade`, tags `webinar_registered` in GHL, fills join link/time/UTM fields, and sends Meta **CompleteRegistration via AEvent CAPI** (server-side). GHL CAPI handles Purchase/Schedule. No browser Meta event snippets on any page; pixel PageView only (funnel Head).
+- Page headers: `/masterclass` = AEvent registration script (+ GHL External Tracking in Footer, form Track switch OFF). `/masterclass-upgrade`, `/congrats-upgraded`, `/congrats-registered` = AEvent confirmation + audience tracking scripts.
+- Order form pre-fill: AEvent form saves name/email/phone to localStorage `is_reg` (2h); order bump Part 2 fills the GHL Order Form; confirmation pages clear it.
+- Opt-in reporting: Funnel Stats `/masterclass-upgrade` unique views ÷ `/masterclass` unique views; exact count = `webinar_registered` tag.
+- 7-day 100% money-back guarantee on the order bump (refunds via chris@chrisconder.com, no questions asked).
 - Steps: `/masterclass` → `/masterclass-upgrade` ($17 Identity Shift™ Challenge: 3-day mini course, private Skool community, replay, bonuses Reality Design Masterclass + Money Magnet Meditations™) → `/congrats-upgraded` (bought) or `/congrats-registered` (no thanks).
 - Hero pill: "Free Live Masterclass For High-Achievers Earning $5K+/Mo" (two set lines on phones).
 - Legal: one unbranded set at https://chrisconder.com/privacy and /terms (`legal-final/`), linked from every footer.
@@ -28,12 +33,12 @@ This repository holds all web work for Chris Conder (Conder Creations LLC): the 
 ## Personal site (chrisconder.com)
 
 - `personal-site/site.html` is the source; `chrisconder-site-ghl.html` the paste file; versions v1–v10 in `personal-site/versions/`. Logo = Chris's signature; favicon = gold CC initials on black. No Identity Shift bolt on the personal site.
-- Masterclass button URL is a placeholder (`go.chrisconder.com/masterclass`) until the funnel is live.
+- Masterclass buttons link to https://chrisconder.com/masterclass.
 
 ## Open items
 
-- Real masterclass URL; Skool group link; welcome video; challenge hero graphic; higher-res timeline photos.
-- AEvent form + header script on `/masterclass`; GoHighLevel workflows; end-to-end test.
+- Welcome videos for both confirmation pages (currently hidden: remove the `.vframe,.vnote{display:none}` line in `site-src/confirmation*.html` and rebuild). Higher-res timeline photos.
+- Optional: add `fbclid` Query field in AEvent registration settings for better Meta match quality.
 - Call booking flow: survey, disqualification page, booking page, call confirmation page.
 - **Reminder for Chris:** when the booking flow is built, offer custom CSS styling for the GoHighLevel **calendar** (booking widget) and the **calendar form**, matching the brand (rounded fields, gold `#F3BE53` buttons, Barlow/Poppins). Same approach as `clients/client-form-custom.css`.
 
