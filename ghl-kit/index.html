@@ -69,7 +69,7 @@ ol.steps b{font-weight:600}
 <script>
 {
 const PAGES={
-  registration:{prev:'blocks/p-registration.html',files:[['Copy Part 1 (above the form)','blocks/1-registration-part1.html'],['Copy AEvent form (middle)','blocks/1b-registration-aevent-form.html'],['Copy Part 2 (below the form)','blocks/1-registration-part2.html'],['Copy AEvent header script','blocks/0a-aevent-registration-header.html']]},
+  registration:{prev:'blocks/p-registration.html',files:[['Copy Part 1 (above the form)','blocks/1-registration-part1.html'],['Copy AEvent form (middle)','blocks/1b-registration-aevent-form.html'],['Copy Part 2 (below the form)','blocks/1-registration-part2.html'],['Copy AEvent header script','blocks/0a-aevent-registration-header.html'],['Copy GoHighLevel External Tracking','blocks/0f-ghl-external-tracking.html']]},
   bump:{prev:'blocks/p-orderbump.html',files:[['Copy Part 1 (above order form)','blocks/2-orderbump-part1.html'],['Copy Part 2 (below order form)','blocks/3-orderbump-part2.html'],['Copy AEvent confirmation header','blocks/0b-aevent-confirmation-header.html'],['Copy AEvent audience tracking','blocks/0c-aevent-audience-tracking.html'],['Copy Meta CompleteRegistration','blocks/0d-meta-completeregistration.html']]},
   bought:{prev:'blocks/p-confirmation-bought.html',files:[['Copy confirmation code (bought)','blocks/4-confirmation-bought.html'],['Copy AEvent confirmation header','blocks/0b-aevent-confirmation-header.html'],['Copy AEvent audience tracking','blocks/0c-aevent-audience-tracking.html'],['Copy Meta Purchase event','blocks/0e-meta-purchase.html']]},
   nothanks:{prev:'blocks/p-confirmation-nothanks.html',files:[['Copy confirmation code (no thanks)','blocks/5-confirmation-nothanks.html'],['Copy AEvent confirmation header','blocks/0b-aevent-confirmation-header.html'],['Copy AEvent audience tracking','blocks/0c-aevent-audience-tracking.html']]},
@@ -98,6 +98,8 @@ const GUIDE={
   <li><b>Under it, add another Code element</b> and paste the <b>AEvent form</b>. (If a GoHighLevel Form element is there from before, delete it.)</li>
   <li><b>Under the form, add another Code element</b> and paste <b>Part 2</b>.</li>
   <li><b>Page Settings &rarr; Tracking Code &rarr; Header:</b> paste the <b>AEvent header script</b>. Save.</li>
+  <li><b>Tracking Code &rarr; Footer (Body):</b> paste <b>GoHighLevel External Tracking</b>. Save and publish.</li>
+  <li><b>Open the live page once without submitting.</b> Then in Settings &rarr; External Tracking &rarr; Settings, open <span class="path">chrisconder.com</span>, find the form and turn its <b>Track</b> switch <b>off</b> (Form analytics stays on). AEvent creates the contacts; External Tracking only counts.</li>
   <li><b>Preview on desktop and phone.</b> Every "Save My Free Seat" button scrolls to the form.</li></ol>
   <div class="note">The form posts straight to AEvent, which registers the person, creates their Zoom link, pushes the contact and tag into GoHighLevel, captures the UTM values from the link, and sends them on to <span class="path">/masterclass-upgrade</span>. GoHighLevel's opt-in counter for this step won't count these sign-ups; use the views on /masterclass-upgrade instead.</div>`,
  bump:`<h2>Order bump page</h2><p class="lead">Funnel step path: <span class="path">/masterclass-upgrade</span>. AEvent sends every new registrant here.</p>
@@ -151,7 +153,8 @@ const CHECK=[
   ['UTM capture','utm_source, utm_medium, utm_campaign, utm_term, utm_content are set as Query fields. Nothing to add to the page.']]],
  ['Registration /masterclass',[
   ['Paste Part 1, the AEvent form, Part 2','Three Code elements, top to bottom. Remove any GoHighLevel Form element.'],
-  ['Paste the AEvent header script','Page Settings > Tracking Code > Header.']]],
+  ['Paste the AEvent header script','Page Settings > Tracking Code > Header.'],
+  ['Paste GoHighLevel External Tracking','Tracking Code > Footer. Load the page once, then turn that form\u2019s Track switch OFF in External Tracking > Settings (keep Form analytics ON).']]],
  ['Order bump /masterclass-upgrade',[
   ['Paste Part 1, the Order Form, Part 2','$17 Identity Shift™ Challenge product, 2-step order form.'],
   ['After purchase go to /congrats-upgraded',''],
