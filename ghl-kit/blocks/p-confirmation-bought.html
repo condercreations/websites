@@ -651,6 +651,38 @@
   var s = nextSession();
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
 
+  // ---- show the day and time in the VIEWER's own time zone (Sydney sees Wednesday 12:00 PM AEDT, Chicago sees Tuesday 7:00 PM CT)
+  function zoneName(t) {
+    var n = '';
+    try { (new Intl.DateTimeFormat(navigator.language || 'en-US', { timeZoneName: 'short' })).formatToParts(new Date(t)).forEach(function (p) { if (p.type === 'timeZoneName') n = p.value; }); } catch (x) {}
+    if (/^[ECMP][SD]T$/.test(n)) n = n.charAt(0) + 'T'; // US zones: CST/CDT -> CT, EST/EDT -> ET ...
+    if (/^(AK|H)[SD]T$/.test(n)) n = n.replace(/[SD]T$/, 'T');
+    return n;
+  }
+  function local(t) {
+    var d = new Date(t);
+    var time = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    var day = d.toLocaleDateString('en-US', { weekday: 'long' });
+    var today = d.toDateString() === new Date().toDateString();
+    return { time: time + ' ' + zoneName(t), day: day, today: today };
+  }
+  // wrap the fixed "Tuesday at 7:00 PM CT" / "7:00 PM CT" text so it can be localized
+  function markTimes() {
+    var root = document.querySelectorAll('.is-page');
+    for (var r = 0; r < root.length; r++) {
+      var w = document.createTreeWalker(root[r], NodeFilter.SHOW_TEXT, null), nodes = [], n;
+      while ((n = w.nextNode())) if (/7:00 PM CT/.test(n.nodeValue) && !(n.parentNode && n.parentNode.getAttribute && n.parentNode.getAttribute('data-when'))) nodes.push(n);
+      nodes.forEach(function (node) {
+        var html = node.nodeValue.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/Tuesday at 7:00 PM CT/g, '<span data-when="day">Tuesday</span> at <span data-when="time">7:00 PM CT</span>')
+          .replace(/(^|[^>])7:00 PM CT/g, '$1<span data-when="time">7:00 PM CT</span>');
+        var tmp = document.createElement('span'); tmp.innerHTML = html;
+        var frag = document.createDocumentFragment(); while (tmp.firstChild) frag.appendChild(tmp.firstChild);
+        node.parentNode.replaceChild(frag, node);
+      });
+    }
+  }
+
   function calendar() {
     var g = document.getElementById('is-gcal'); if (!g) return;
     var end = s.start + SESSION.minutes * 60000, det = 'Live online. Your access link arrives by email.';
@@ -668,9 +700,12 @@
     var x = Math.max(0, Math.floor((s.start - Date.now()) / 1000));
     var v = { d: pad(Math.floor(x / 86400)), h: pad(Math.floor(x % 86400 / 3600)), m: pad(Math.floor(x % 3600 / 60)), s: pad(x % 60) };
     Q('[data-cd]').forEach(function (e) { var t = v[e.getAttribute('data-cd')]; if (e.textContent !== t) e.textContent = t; });
-    var label = s.today ? 'Live Today' : 'Live ' + DAYNAME, day = s.today ? 'Today' : DAYNAME;
+    markTimes();
+    var L = local(s.start);
+    var label = L.today ? 'Live Today' : 'Live ' + L.day, day = L.today ? 'Today' : L.day;
     Q('[data-when="label"]').forEach(function (e) { if (e.textContent !== label) e.textContent = label; });
     Q('[data-when="day"]').forEach(function (e) { if (e.textContent !== day) e.textContent = day; });
+    Q('[data-when="time"]').forEach(function (e) { if (e.textContent !== L.time) e.textContent = L.time; });
     calendar();
   }
 

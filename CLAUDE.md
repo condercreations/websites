@@ -20,7 +20,7 @@ This repository holds all web work for Chris Conder (Conder Creations LLC): the 
 
 ## Funnel facts
 
-- Live every **Tuesday 7:00 PM CT, 75 min, on Zoom**, run through **AEvent** (campaign wtl `jHpHZt8EWLcl7Iy`). Countdown rolls over weekly (`SESSION` in `kit.js`). Labels read "Live Tuesday" / "Live Today"; confirmation calendar line shows just the day.
+- Live every **Tuesday 7:00 PM CT, 75 min, on Zoom**, run through **AEvent** (campaign wtl `jHpHZt8EWLcl7Iy`). Countdown rolls over weekly (`SESSION` in `kit.js`). Day/time labels are shown in the VIEWER's own time zone by kit.js (e.g. Sydney sees "Wednesday 12:00 PM AEDT"); countdown and calendar links are absolute times, correct everywhere.
 - **Launched Dec 2026.** Registration uses the branded **AEvent form** (`1b-registration-aevent-form.html`), not a GHL form. AEvent redirects to `/masterclass-upgrade`, tags `webinar_registered` in GHL, fills join link/time/UTM fields, and sends Meta **CompleteRegistration via AEvent CAPI** (server-side). GHL CAPI handles Purchase/Schedule. No browser Meta event snippets on any page; pixel PageView only (funnel Head).
 - Page headers: `/masterclass` = AEvent registration script (+ GHL External Tracking in Footer, form Track switch OFF). `/masterclass-upgrade`, `/congrats-upgraded`, `/congrats-registered` = AEvent confirmation + audience tracking scripts.
 - Order form pre-fill: AEvent form saves name/email/phone to localStorage `is_reg` (2h); order bump Part 2 fills the GHL Order Form; confirmation pages clear it.
