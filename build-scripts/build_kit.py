@@ -142,9 +142,10 @@ rest = rest.replace(' sr"', '"').replace('class="sr"', '')
 partB = '<section class="after-order"><div class="wrap"><div class="guar"><div class="guar-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><div class="guar-txt"><b>7-Day 100% Money-Back Guarantee</b><p>Try the challenge. If it\'s not for you, email <a href="mailto:chris@chrisconder.com">chris@chrisconder.com</a> within 7 days of purchase and we\'ll refund every penny. No questions asked.</p></div></div><p class="onote2">One-time payment. No subscription.</p><a class="nothanks" href="/congrats-registered"><b>No thanks, take me to my confirmation.</b></a></div></section>\n' + rest
 css_b = css + '''
 .order-top{padding-bottom:28px!important}
-.after-order{padding:20px 0 8px!important;text-align:center}
+.after-order{padding:0 0 72px!important;text-align:center}
+@media(max-width:900px){.after-order{padding-bottom:56px!important}}
 .onote2{font-size:13.5px;color:var(--muted);margin-bottom:10px}
-.guar{max-width:460px;margin:4px auto 18px;display:flex;gap:14px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.guar{max-width:460px;margin:-46px auto 18px;display:flex;gap:14px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 18px}
 .guar-ic{flex:0 0 46px;height:46px;border-radius:50%;background:var(--acc);color:#0C090D;display:grid;place-items:center}
 .guar-txt b{display:block;font-family:'Barlow',sans-serif!important;font-size:18px;font-weight:700;color:var(--ink);line-height:1.2}
 .guar-txt p{margin:4px 0 0;font-size:13.5px;line-height:1.55;color:var(--muted)}
