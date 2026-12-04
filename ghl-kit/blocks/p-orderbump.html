@@ -233,6 +233,16 @@
 .is-page .part-side{display:flex;flex-direction:column;justify-content:flex-start}
 .is-page .part-lab{margin-top:0;font-size:12.5px;letter-spacing:.14em;color:var(--ink);word-break:normal;overflow-wrap:normal;hyphens:none}
 .is-page .part-time{margin-top:6px}
+.is-page .guar-wide.bonus-wide{margin-top:28px}
+.is-page .guar-wide.bonus-wide .bonus{padding:28px 30px;border-color:rgba(243,190,83,.55);box-shadow:0 26px 70px -30px rgba(201,168,76,.45),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(243,190,83,.25)}
+.is-page .guar-wide.bonus-wide .bonus::before{height:3px}
+.is-page .guar-wide.bonus-wide .bonus-ic{width:56px;height:56px;border-radius:16px}
+.is-page .guar-wide.bonus-wide .bonus h3{font-size:23px;line-height:1.2}
+.is-page .guar-wide.bonus-wide .bonus p{font-size:15px}
+.is-page .guar-wide.bonus-wide .bonus p b{color:#0C090D}
+.is-page .guar-wide.bonus-wide .bonus p a{color:#0C090D;font-weight:600;text-decoration:underline}
+@media(max-width:620px){.is-page .guar-wide.bonus-wide .bonus{padding:24px 20px}
+.is-page .guar-wide.bonus-wide .bonus h3{font-size:20px}}
 .is-page .bonus-wide{max-width:980px;margin:22px auto 0;padding-left:90px}
 .is-page .bonus-wide .bonus{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center}
 .is-page .bonus-wide .bonus h3{margin-top:0;font-size:19px}
@@ -538,6 +548,13 @@ form:not(.is-page *) button:hover,form:not(.is-page *) input[type="submit"]:hove
       <div class="part sr"><div class="part-node">5</div><div class="part-card">
         <div class="part-side"><div class="part-lab">Bonus</div></div>
         <div class="part-body"><h3>Money Magnet Meditations™</h3><p>Designed to remove subconscious blocks limiting your income and performance.</p></div></div></div>
+    </div>
+    <div class="bonus-wide guar-wide sr">
+      <div class="bonus">
+        <div class="bonus-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <div><h3>7-Day 100% Money-Back Guarantee</h3><p>Go through the challenge. If it's not for you, email <a href="mailto:chris@chrisconder.com">chris@chrisconder.com</a> within 7 days and get <b>every penny back</b>. No questions asked. The only risk is staying where you are.</p></div>
+        <span class="bonus-chip">Zero Risk</span>
+      </div>
     </div>
   </div>
 </section>
