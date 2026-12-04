@@ -35,6 +35,7 @@ This repository holds all web work for Chris Conder (Conder Creations LLC): the 
 - Real masterclass URL; Skool group link; welcome video; challenge hero graphic; higher-res timeline photos.
 - AEvent form + header script on `/masterclass`; GoHighLevel workflows; end-to-end test.
 - Call booking flow: survey, disqualification page, booking page, call confirmation page.
+- **Reminder for Chris:** when the booking flow is built, offer custom CSS styling for the GoHighLevel **calendar** (booking widget) and the **calendar form**, matching the brand (rounded fields, gold `#F3BE53` buttons, Barlow/Poppins). Same approach as `clients/client-form-custom.css`.
 
 ## Saving work
 
