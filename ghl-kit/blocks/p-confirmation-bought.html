@@ -712,7 +712,10 @@
         var id = a.getAttribute('href').slice(1), t = id && document.getElementById(id);
         if (!t) return;
         e.preventDefault();
-        window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 90, behavior: still ? 'auto' : 'smooth' });
+        var card = t.querySelector('.seat'); if (card) t = card; // land on the offer card itself, not the space above it
+        var bar = document.querySelector('.is-page .bar'), pin = bar && /fixed|sticky/.test(getComputedStyle(bar).position), off = (pin ? bar.getBoundingClientRect().height : 0) + 20;
+        var shift = 0; try { var m = new DOMMatrix(getComputedStyle(t).transform); shift = m.m42 || 0; } catch (x) {} // ignore the fade-in slide
+        window.scrollTo({ top: t.getBoundingClientRect().top - shift + window.scrollY - off, behavior: still ? 'auto' : 'smooth' });
       });
     });
     onScroll();
