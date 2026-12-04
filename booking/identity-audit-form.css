@@ -231,3 +231,17 @@
 #_builder-form#_builder-form a { color: #0C090D !important; font-weight: 600 !important; }
 
 
+
+/* custom radio dot in brand ink (replaces the default blue) */
+#_builder-form#_builder-form input[type=radio], .standard-radio-container input[type=radio] {
+  appearance: none !important; -webkit-appearance: none !important;
+  width: 18px !important; height: 18px !important; flex: 0 0 18px !important; margin: 0 !important;
+  border: 1.5px solid #BDB8BB !important; border-radius: 50% !important; background: #FFFFFF !important;
+  cursor: pointer !important; transition: border .15s !important;
+}
+#_builder-form#_builder-form input[type=radio]:checked, .standard-radio-container input[type=radio]:checked {
+  border: 5.5px solid #0C090D !important;
+  background: #FFFFFF !important; background-color: #FFFFFF !important; background-image: none !important; box-shadow: none !important; outline: none !important; color: #0C090D !important; accent-color: #0C090D !important;
+}
+.standard-radio-container input[type=radio]::before, .standard-radio-container input[type=radio]::after,
+#_builder-form#_builder-form input[type=radio]::before, #_builder-form#_builder-form input[type=radio]::after { display: none !important; content: none !important; }
