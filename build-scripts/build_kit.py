@@ -128,7 +128,7 @@ regB_block = block('', regB, with_assets=False, name='Registration page, PART 2 
 # ---------- Order bump ----------
 css, body = page_parts(SRC + '/orderbump.html')
 body = common(body)
-body = body.replace('<a class="nothanks" href="#">', '<a class="nothanks" href="/registered">')
+body = body.replace('<a class="nothanks" href="#">', '<a class="nothanks" href="/congrats-registered">')
 i = body.index('<section class="seat-sec" id="order">')
 j = body.index('</section>', i) + len('</section>')
 order = body[i:j]
@@ -139,7 +139,7 @@ order = order.replace('<section class="seat-sec" id="order">', '<section class="
 partA = body[:i] + order
 rest = body[j:]
 rest = rest.replace(' sr"', '"').replace('class="sr"', '')
-partB = '<section class="after-order"><div class="wrap"><p class="onote2">One-time payment. No subscription.</p><a class="nothanks" href="/registered"><b>No thanks, take me to my confirmation.</b></a></div></section>\n' + rest
+partB = '<section class="after-order"><div class="wrap"><p class="onote2">One-time payment. No subscription.</p><a class="nothanks" href="/congrats-registered"><b>No thanks, take me to my confirmation.</b></a></div></section>\n' + rest
 css_b = css + '''
 .order-top{padding-bottom:28px!important}
 .after-order{padding:20px 0 8px!important;text-align:center}
@@ -169,7 +169,7 @@ def add_form_css(b):
 regA_block = add_form_css(regA_block)
 bumpA = add_form_css(bumpA)
 files = {'1-registration-part1.html': regA_block, '1-registration-part2.html': regB_block, '2-orderbump-part1.html': bumpA, '3-orderbump-part2.html': bumpB,
-         '4-confirmation-bought.html': confA, '5-confirmation-nothanks.html': confB}
+         '4-confirmation-bought.html': confA, '5-confirmation-nothanks.html': confB, '1b-registration-aevent-form.html': open(SP + '/aevent_form.html').read()}
 for k, v in files.items():
     open(OUT + '/blocks/' + k, 'w').write(v)
     print(k, len(v) // 1024, 'KB')
@@ -179,7 +179,7 @@ def preview(inner, title):
     return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><style>html,body{margin:0;padding:0;background:#EBEAEB}#kit-back{position:fixed;left:16px;bottom:16px;z-index:100000;display:none;font:600 14px Poppins,system-ui,sans-serif;background:#0C090D;color:#F3BE53;text-decoration:none;border-radius:999px;padding:11px 18px;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}</style></head><body>\n%s\n<a id="kit-back" href="../">&larr; Back to kit</a><script>(function(){var b=document.getElementById("kit-back");if(window.top===window){b.style.display="inline-block";b.onclick=function(e){if(history.length>1){e.preventDefault();history.back();}};}})();</script>\n</body></html>\n' % (title, inner)
 mock_form = '''<div class="is-page"><section style="padding:0"><div class="wrap"><div style="max-width:460px;margin:0 auto" aria-label="Stand-in for your GoHighLevel form"><label style="display:block;font:500 13.5px Poppins,sans-serif;color:#0C090D;margin-top:14px;text-align:left;margin-top:0">First Name<div style="width:100%;font:15px Poppins,sans-serif;padding:14px 20px;border-radius:999px;border:1px solid #D6D3D6;background:#fff;color:#9B9597;margin-top:6px">First Name</div></label><label style="display:block;font:500 13.5px Poppins,sans-serif;color:#0C090D;margin-top:14px;text-align:left">Email Address<div style="width:100%;font:15px Poppins,sans-serif;padding:14px 20px;border-radius:999px;border:1px solid #D6D3D6;background:#fff;color:#9B9597;margin-top:6px">Email Address</div></label><label style="display:block;font:500 13.5px Poppins,sans-serif;color:#0C090D;margin-top:14px;text-align:left">Phone Number<div style="width:100%;font:15px Poppins,sans-serif;padding:14px 20px;border-radius:999px;border:1px solid #D6D3D6;background:#fff;color:#9B9597;margin-top:6px">Phone Number</div></label><div style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;text-align:left;font:12.5px/1.5 Poppins,sans-serif;color:#635D5C"><span style="flex:0 0 16px;height:16px;border:1.5px solid #BDB8BB;border-radius:4px;background:#fff;margin-top:2px"></span>Yes, text me reminders about the masterclass. Msg &amp; data rates may apply. Reply STOP to opt out.</div><div style="margin-top:18px;background:#F3BE53;color:#0C090D;font:600 17px Poppins,sans-serif;border-radius:999px;padding:17px 20px;text-align:center;box-shadow:0 10px 24px -12px rgba(243,190,83,.7)">Save My Free Seat</div><p style="margin:10px 0 0;font:12px Poppins,sans-serif;color:#9B9597;text-align:center">Preview stand-in. In GoHighLevel this is your Webinar Form.</p></div></div></section></div>'''
 mock_order = '''<div class="is-page"><section style="padding:0 0 8px"><div class="wrap"><div style="max-width:460px;margin:0 auto;background:#F5F4F5;border:2px dashed #BDB8BB;border-radius:22px;padding:28px 24px;text-align:center;font-size:14px;color:#635D5C"><b style="display:block;color:#0C090D;font-size:16px;margin-bottom:6px">GoHighLevel Order Form goes here</b>Name, email, card details and the "Yes! Add the Challenge" button come from GoHighLevel's Order Form element.</div></div></section></div>'''
-prev = {'p-registration.html': preview(regA_block + mock_form + regB_block, 'Registration'),
+prev = {'p-registration.html': preview(regA_block + open(SP + '/aevent_form.html').read() + regB_block, 'Registration'),
         'p-orderbump.html': preview(bumpA + mock_order + bumpB, 'Order bump'),
         'p-confirmation-bought.html': preview(confA, 'Confirmation (bought)'),
         'p-confirmation-nothanks.html': preview(confB, 'Confirmation (no thanks)')}

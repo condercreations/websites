@@ -1,0 +1,5 @@
+<!-- Meta Pixel event: Purchase ($17). Paste into: /congrats-upgraded > Settings > Tracking Code > Body.
+     Needs your Meta Pixel base code in Funnel Settings > Head Tracking Code first. -->
+<script>
+  (function fire(n){ if (window.fbq) { fbq('track', 'Purchase', { value: 17.00, currency: 'USD', content_name: 'Identity Shift Challenge' }); } else if (n < 40) { setTimeout(function(){ fire(n + 1); }, 250); } })(0);
+</script>

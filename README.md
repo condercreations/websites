@@ -38,7 +38,7 @@ Everything built for the Identity Shift™ masterclass funnel, the chrisconder.c
 ## Funnel facts
 
 - Live every **Tuesday, 7:00 PM CT, 75 minutes, on Zoom** (via AEvent). Countdown rolls over weekly (`build-scripts/kit.js`, `SESSION` settings).
-- Steps: `/masterclass` → `/challenge` ($17 Identity Shift™ Challenge order bump) → `/welcome` (bought) or `/registered` (no thanks).
+- Steps: `/masterclass` → `/masterclass-upgrade` ($17 Identity Shift™ Challenge order bump) → `/congrats-upgraded` (bought) or `/congrats-registered` (no thanks).
 - Footers link to https://chrisconder.com/privacy and /terms.
 - Pages are hybrid: Code element (design) + GoHighLevel Form / Order Form + Code element.
 

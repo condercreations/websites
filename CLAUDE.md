@@ -21,7 +21,7 @@ This repository holds all web work for Chris Conder (Conder Creations LLC): the 
 ## Funnel facts
 
 - Live every **Tuesday 7:00 PM CT, 75 min, on Zoom**, run through **AEvent**. Countdown rolls over weekly (`SESSION` in `kit.js`). Labels read "Live Tuesday" / "Live Today".
-- Steps: `/masterclass` → `/challenge` ($17 Identity Shift™ Challenge: 3-day mini course, private Skool community, replay, bonuses Reality Design Masterclass + Money Magnet Meditations™) → `/welcome` (bought) or `/registered` (no thanks).
+- Steps: `/masterclass` → `/masterclass-upgrade` ($17 Identity Shift™ Challenge: 3-day mini course, private Skool community, replay, bonuses Reality Design Masterclass + Money Magnet Meditations™) → `/congrats-upgraded` (bought) or `/congrats-registered` (no thanks).
 - Hero pill: "Free Live Masterclass For High-Achievers Earning $5K+/Mo" (two set lines on phones).
 - Legal: one unbranded set at https://chrisconder.com/privacy and /terms (`legal-final/`), linked from every footer.
 

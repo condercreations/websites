@@ -60,7 +60,7 @@ ol.steps b{font-weight:600}
 
 <div class="band head">
   <h1>Chris Conder GoHighLevel Kit</h1>
-  <p>Everything to put your funnel pages, website and legal pages into GoHighLevel. Forms and checkout are GoHighLevel's own elements, so all tracking works normally. Each page is ready-to-paste code with your photo, logo and signature built in. The countdown always runs to the next Tuesday, 7:00 PM Central, and rolls over on its own.</p>
+  <p>Everything to put your funnel pages, website and legal pages into GoHighLevel. Registration runs through AEvent's form; checkout is GoHighLevel's own Order Form. Each page is ready-to-paste code with your photo, logo and signature built in. The countdown always runs to the next Tuesday, 7:00 PM Central, and rolls over on its own.</p>
 </div>
 <div class="band" style="padding-block:6px 14px"><div class="tabs" role="tablist" id="tabs"></div></div>
 <div class="band" id="panel" style="padding-top:0"></div>
@@ -69,10 +69,10 @@ ol.steps b{font-weight:600}
 <script>
 {
 const PAGES={
-  registration:{prev:'blocks/p-registration.html',files:[['Copy Part 1 (above the form)','blocks/1-registration-part1.html'],['Copy Part 2 (below the form)','blocks/1-registration-part2.html']]},
-  bump:{prev:'blocks/p-orderbump.html',files:[['Copy Part 1 (above order form)','blocks/2-orderbump-part1.html'],['Copy Part 2 (below order form)','blocks/3-orderbump-part2.html']]},
-  bought:{prev:'blocks/p-confirmation-bought.html',files:[['Copy confirmation code (bought)','blocks/4-confirmation-bought.html']]},
-  nothanks:{prev:'blocks/p-confirmation-nothanks.html',files:[['Copy confirmation code (no thanks)','blocks/5-confirmation-nothanks.html']]},
+  registration:{prev:'blocks/p-registration.html',files:[['Copy Part 1 (above the form)','blocks/1-registration-part1.html'],['Copy AEvent form (middle)','blocks/1b-registration-aevent-form.html'],['Copy Part 2 (below the form)','blocks/1-registration-part2.html'],['Copy AEvent header script','blocks/0a-aevent-registration-header.html']]},
+  bump:{prev:'blocks/p-orderbump.html',files:[['Copy Part 1 (above order form)','blocks/2-orderbump-part1.html'],['Copy Part 2 (below order form)','blocks/3-orderbump-part2.html'],['Copy AEvent confirmation header','blocks/0b-aevent-confirmation-header.html'],['Copy AEvent audience tracking','blocks/0c-aevent-audience-tracking.html'],['Copy Meta CompleteRegistration','blocks/0d-meta-completeregistration.html']]},
+  bought:{prev:'blocks/p-confirmation-bought.html',files:[['Copy confirmation code (bought)','blocks/4-confirmation-bought.html'],['Copy AEvent confirmation header','blocks/0b-aevent-confirmation-header.html'],['Copy AEvent audience tracking','blocks/0c-aevent-audience-tracking.html'],['Copy Meta Purchase event','blocks/0e-meta-purchase.html']]},
+  nothanks:{prev:'blocks/p-confirmation-nothanks.html',files:[['Copy confirmation code (no thanks)','blocks/5-confirmation-nothanks.html'],['Copy AEvent confirmation header','blocks/0b-aevent-confirmation-header.html'],['Copy AEvent audience tracking','blocks/0c-aevent-audience-tracking.html']]},
   website:{prev:'blocks/p-website.html',files:[['Copy website code','blocks/8-website.html']]},
   privacy:{prev:'blocks/p-legal-privacy.html',files:[['Copy privacy policy code','blocks/9-privacy.html']]},
   terms:{prev:'blocks/p-legal-terms.html',files:[['Copy terms code','blocks/10-terms.html']]},
@@ -81,9 +81,9 @@ const PAGES={
 const TABS=[
  {id:'setup',label:'Setup checklist'},
  {id:'registration',label:'Registration page',path:'/masterclass'},
- {id:'bump',label:'Order bump page',path:'/challenge'},
- {id:'bought',label:'Confirmation (bought)',path:'/welcome'},
- {id:'nothanks',label:'Confirmation (no thanks)',path:'/registered'},
+ {id:'bump',label:'Order bump page',path:'/masterclass-upgrade'},
+ {id:'bought',label:'Confirmation (bought)',path:'/congrats-upgraded'},
+ {id:'nothanks',label:'Confirmation (no thanks)',path:'/congrats-registered'},
  {id:'website',label:'Website',path:'chrisconder.com'},
  {id:'privacy',label:'Privacy',path:'chrisconder.com/privacy'},
  {id:'terms',label:'Terms',path:'chrisconder.com/terms'},
@@ -95,30 +95,35 @@ const GUIDE={
  registration:`<h2>Registration page</h2><p class="lead">Funnel step path: <span class="path">/masterclass</span></p>
   <ol class="steps">${PASTE}
   <li><b>Add a Code element</b> (it may be called "Custom JS/HTML") and paste <b>Part 1</b>.</li>
-  <li><b>Under it, add GoHighLevel's Form element</b> and pick your registration form. Center it and keep it about 460px wide.</li>
+  <li><b>Under it, add another Code element</b> and paste the <b>AEvent form</b>. (If a GoHighLevel Form element is there from before, delete it.)</li>
   <li><b>Under the form, add another Code element</b> and paste <b>Part 2</b>.</li>
+  <li><b>Page Settings &rarr; Tracking Code &rarr; Header:</b> paste the <b>AEvent header script</b>. Save.</li>
   <li><b>Preview on desktop and phone.</b> Every "Save My Free Seat" button scrolls to the form.</li></ol>
-  <div class="note">Because the form is GoHighLevel's own element, opt-ins, contacts, workflows and funnel stats all track normally.</div>`,
- bump:`<h2>Order bump page</h2><p class="lead">Funnel step path: <span class="path">/challenge</span></p>
+  <div class="note">The form posts straight to AEvent, which registers the person, creates their Zoom link, pushes the contact and tag into GoHighLevel, captures the UTM values from the link, and sends them on to <span class="path">/masterclass-upgrade</span>. GoHighLevel's opt-in counter for this step won't count these sign-ups; use the views on /masterclass-upgrade instead.</div>`,
+ bump:`<h2>Order bump page</h2><p class="lead">Funnel step path: <span class="path">/masterclass-upgrade</span>. AEvent sends every new registrant here.</p>
   <ol class="steps">${PASTE}
   <li><b>Add a Code element</b> and paste <b>Part 1</b>.</li>
-  <li><b>Under it, add GoHighLevel's Order Form element</b> (2-step). Pick the $17 Identity Shift&trade; Challenge product, and set "after purchase" to go to <span class="path">/welcome</span>.</li>
+  <li><b>Under it, add GoHighLevel's Order Form element</b> (2-step). Pick the $17 Identity Shift&trade; Challenge product, and set "after purchase" to go to <span class="path">/congrats-upgraded</span>.</li>
   <li><b>Under the order form, add another Code element</b> and paste <b>Part 2</b>.</li>
-  <li><b>Style the order form</b> to match: rounded fields, button color <span class="path">#F3BE53</span>, button text <span class="path">#0C090D</span>.</li></ol>
-  <div class="note">The "No thanks" links already point to <span class="path">/registered</span>, so name that step's path exactly that.</div>`,
- bought:`<h2>Confirmation, bought</h2><p class="lead">Funnel step path: <span class="path">/welcome</span>. Buyers land here after paying.</p>
+  <li><b>Style the order form</b> to match: rounded fields, button color <span class="path">#F3BE53</span>, button text <span class="path">#0C090D</span>.</li>
+  <li><b>Page Settings &rarr; Tracking Code &rarr; Header:</b> paste the <b>AEvent confirmation header</b>, then the <b>AEvent audience tracking</b> script under it.</li>
+  <li><b>Tracking Code &rarr; Body:</b> paste the <b>Meta CompleteRegistration</b> event.</li></ol>
+  <div class="note">The "No thanks" links already point to <span class="path">/congrats-registered</span>.</div>`,
+ bought:`<h2>Confirmation, bought</h2><p class="lead">Funnel step path: <span class="path">/congrats-upgraded</span>. Buyers land here after paying.</p>
   <ol class="steps">${PASTE}
   <li><b>Add a Code element</b> and paste the code below. Save.</li>
-  <li><b>Send me your welcome video link</b> (Vimeo, YouTube or GoHighLevel) and I'll swap it into the video frame.</li></ol>`,
- nothanks:`<h2>Confirmation, no thanks</h2><p class="lead">Funnel step path: <span class="path">/registered</span>. Same page without the challenge section.</p>
+  <li><b>Tracking Code &rarr; Header:</b> AEvent confirmation header, then AEvent audience tracking. <b>Body:</b> the Meta Purchase event.</li>
+  <li><b>Send me your welcome video link</b> (Vimeo, YouTube or GoHighLevel) and the Skool link, and I'll swap them in.</li></ol>`,
+ nothanks:`<h2>Confirmation, no thanks</h2><p class="lead">Funnel step path: <span class="path">/congrats-registered</span>. Same page without the challenge section.</p>
   <ol class="steps">${PASTE}
-  <li><b>Add a Code element</b> and paste the code below. Save.</li></ol>`,
+  <li><b>Add a Code element</b> and paste the code below. Save.</li>
+  <li><b>Tracking Code &rarr; Header:</b> AEvent confirmation header, then AEvent audience tracking.</li></ol>`,
  website:`<h2>Personal website</h2><p class="lead">Page: <span class="path">chrisconder.com</span> (home page). Your one-page site, with photo, signature and testimonials built in.</p>
   <ol class="steps">
   <li><b>In GoHighLevel, open your website</b> (Sites → Websites) and the home page for <span class="path">chrisconder.com</span>. Delete any starter content.</li>
   <li><b>Set the page background</b> to <span class="path">#EBEAEB</span> and add one full-width section with its padding set to 0.</li>
   <li><b>Add a Code element</b>, click the button below and paste. Save.</li></ol>
-  <div class="note">Before launch: the "Free Masterclass" buttons point to <span class="path">go.chrisconder.com/masterclass</span>. Send me the real registration URL and I'll update it. Upload the CC favicon in the website's settings.</div>`,
+  <div class="note">The "Free Masterclass" buttons point to <span class="path">chrisconder.com/masterclass</span>. Upload the CC favicon in the website's settings.</div>`,
  privacy:`<h2>Privacy Policy</h2><p class="lead">Page: <span class="path">chrisconder.com/privacy</span>. One unbranded policy, linked from the funnel and the website.</p>
   <ol class="steps">
   <li><b>In GoHighLevel, open your website</b> (Sites → Websites) and the <span class="path">/privacy</span> page. Delete any starter content.</li>
@@ -139,39 +144,37 @@ const GUIDE={
   <div class="note">GoHighLevel draws forms inside their own frame, so the page's code can't reach them. The form CSS styles them from the inside: white rounded card, soft gray rounded fields, Barlow section headings and the gold Submit button. If a field (country dropdown, phone flag, date picker) still looks off, send me a screenshot.</div>`
 };
 const CHECK=[
- ['Accounts',[
-  ['Connect Stripe','Payments → Integrations. Use test mode first.'],
-  ['Create the product','Payments → Products: "Identity Shift™ Challenge", $17, one-time.'],
-  ['Set up the Zoom webinar or meeting','A recurring Zoom session for every Tuesday, 7:00 PM Central, 75 minutes, connected to AEvent.'],
-  ['Connect AEvent to GoHighLevel','Use AEvent\u2019s GoHighLevel integration so each form submission registers the person in AEvent, which creates their unique Zoom join link. Map the join link into a GoHighLevel custom field. Test with your own email.'],
-  ['Decide who sends reminders','AEvent can send its own reminder emails and texts, and so can GoHighLevel. Pick one so people don\u2019t get doubles (or split them on purpose, e.g. AEvent emails + GoHighLevel texts).'],
-  ['Attendance tags back to GoHighLevel','Have AEvent tag contacts as attended / did-not-attend after each session, so GoHighLevel can send replay and follow-up messages to the right people.'],
-  ['Start texting registration (A2P 10DLC)','Required before reminder texts send in the US. Approval can take days to weeks, so do this first.']]],
- ['Form',[
-  ['Build the registration form','Sites → Forms → Builder. Fields: first name, email, phone, and a text-reminder consent checkbox. Rounded fields, button #F3BE53 with #0C090D text.'],
-  ['Set what happens after submit','Redirect to your domain + /challenge.'],
-  ['That’s it for the form','You’ll drop it onto the registration page with GoHighLevel’s Form element. No embed code needed.']]],
- ['Funnel',[
-  ['Create the funnel','Sites → Funnels → New: "Identity Shift Masterclass".'],
-  ['Add 4 steps with these exact paths','/masterclass, /challenge, /welcome, /registered. The footer links to Privacy and Terms on chrisconder.com, so the funnel needs no legal pages of its own.'],
-  ['Paste each page','Follow tabs 2 to 5 in this kit.'],
-  ['Connect your domain and add the Meta pixel','Funnel settings: domain, and the pixel in the head tracking code.']]],
- ['Automations',[
-  ['Workflow: registered','Trigger: form submitted. Add tag "masterclass-registered". Hand the contact to AEvent, then send the confirmation email + text with their join link (from the custom field).'],
-  ['Weekly reminders','In the same workflow, use Wait steps that hold until Tuesday at set times: 6:00 PM (1 hour), 6:50 PM (10 minutes), 7:00 PM ("we’re live"). I can walk you through these live.'],
-  ['Workflow: challenge bought','Trigger: order submitted for the $17 product. Tag "challenge-buyer", send the "check your email for your Skool invite" email, and send a webhook to Zapier.'],
-  ['Zapier → Skool invite','Zap: webhook in → Skool "invite member". Check this works on your Skool plan.'],
-  ['Replay email','After the session, send buyers the replay (or post it in Skool).']]],
+ ['AEvent (already done)',[
+  ['Zoom, Google Calendar and GoHighLevel connected','Checked live: all three connected, all 15 timeline actions complete.'],
+  ['Weekly schedule','Every Tuesday, 7:00 PM Central, starting Dec 8. Matches the page countdowns.'],
+  ['Redirect after registering','AEvent sends registrants to /masterclass-upgrade.'],
+  ['UTM capture','utm_source, utm_medium, utm_campaign, utm_term, utm_content are set as Query fields. Nothing to add to the page.']]],
+ ['Registration /masterclass',[
+  ['Paste Part 1, the AEvent form, Part 2','Three Code elements, top to bottom. Remove any GoHighLevel Form element.'],
+  ['Paste the AEvent header script','Page Settings > Tracking Code > Header.']]],
+ ['Order bump /masterclass-upgrade',[
+  ['Paste Part 1, the Order Form, Part 2','$17 Identity Shift™ Challenge product, 2-step order form.'],
+  ['After purchase go to /congrats-upgraded',''],
+  ['Header: AEvent confirmation + audience tracking; Body: Meta CompleteRegistration','']]],
+ ['Confirmation pages',[
+  ['/congrats-upgraded','Paste the page; Header: AEvent confirmation + audience tracking; Body: Meta Purchase.'],
+  ['/congrats-registered','Paste the page; Header: AEvent confirmation + audience tracking.'],
+  ['Welcome video + Skool link','Send them to me to swap into the pages.']]],
+ ['Tracking',[
+  ['Meta Pixel base code','Funnel Settings > Head Tracking Code (from Meta Events Manager).'],
+  ['Check events in Meta Test Events','CompleteRegistration on /masterclass-upgrade, Purchase on /congrats-upgraded, once each.']]],
  ['Test',[
-  ['Register yourself','Check the redirect to /challenge, the email and the text.'],
-  ['Buy with a Stripe test card','Check the redirect to /welcome, the buyer tag and the Skool invite.'],
-  ['Click "No thanks"','Check it lands on /registered.'],
-  ['Check every page on your phone','']]]
+  ['Register with your own email (add ?utm_source=test to the link)','Lands on /masterclass-upgrade.'],
+  ['Check GoHighLevel','Contact created with the registration tag and the UTM value.'],
+  ['Check the confirmation email + text','With your personal Zoom join link.'],
+  ['Buy with a Stripe test card','Lands on /congrats-upgraded; buyer tag; Skool invite.'],
+  ['Register again and click "No thanks"','Lands on /congrats-registered.'],
+  ['Check every page on your phone and desktop','']]]
 ];
 const tabsEl=document.getElementById('tabs'), panel=document.getElementById('panel');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 tabsEl.innerHTML=TABS.map((t,i)=>`<button role="tab" data-id="${t.id}" aria-selected="false"><span class="n">${i+1}</span>${esc(t.label)}</button>`).join('');
-let saved={};try{saved=JSON.parse(localStorage.getItem('ghl-kit-checks')||'{}')}catch(e){}
+let saved={};try{saved=JSON.parse(localStorage.getItem('ghl-kit-checks-v2')||'{}')}catch(e){}
 function renderSetup(){
   let k=0;
   panel.innerHTML=`<div class="grid"><div class="card"><h2>Setup checklist</h2><p class="lead">Work top to bottom. Ticks are saved in this browser only.</p>
@@ -179,10 +182,10 @@ function renderSetup(){
   </div><div class="card"><h2>What to send me</h2><p class="lead">Nothing is needed to go live. These just replace placeholders when you have them.</p>
    <ul class="send"><li><b>Welcome video link</b> for the confirmation page</li><li><b>Real copy and client results</b> whenever they're ready</li><li><b>A guarantee</b>, if you offer one, for the order bump</li></ul>
    <div class="sec-h">Funnel map</div>
-   <ol class="steps"><li><b>Registration</b> <span class="path">/masterclass</span><br>Form submit → order bump</li><li><b>Order bump</b> <span class="path">/challenge</span><br>Buy → /welcome · No thanks → /registered</li><li><b>Confirmation, bought</b> <span class="path">/welcome</span></li><li><b>Confirmation, no thanks</b> <span class="path">/registered</span></li></ol>
+   <ol class="steps"><li><b>Registration</b> <span class="path">/masterclass</span><br>AEvent form → order bump</li><li><b>Order bump</b> <span class="path">/masterclass-upgrade</span><br>Buy → /congrats-upgraded · No thanks → /congrats-registered</li><li><b>Confirmation, bought</b> <span class="path">/congrats-upgraded</span></li><li><b>Confirmation, no thanks</b> <span class="path">/congrats-registered</span></li></ol>
    <div class="note">The countdown and "Live This Tuesday" labels update themselves every week. Only change them if you skip a week or move the time; that's one line in the code, so just ask me.</div>
   </div></div>`;
-  panel.querySelectorAll('.check input').forEach(c=>c.addEventListener('change',()=>{saved[c.id]=c.checked;try{localStorage.setItem('ghl-kit-checks',JSON.stringify(saved))}catch(e){}}));
+  panel.querySelectorAll('.check input').forEach(c=>c.addEventListener('change',()=>{saved[c.id]=c.checked;try{localStorage.setItem('ghl-kit-checks-v2',JSON.stringify(saved))}catch(e){}}));
 }
 let devW=1280;
 function renderPage(id){
