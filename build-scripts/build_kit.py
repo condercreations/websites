@@ -168,7 +168,20 @@ body2 = body2.replace('id="gcal"', 'id="is-gcal"').replace('id="ical"', 'id="is-
 body2 = must(body2, '<div class="vframe sr" role="img" aria-label="Welcome video placeholder">',
             '<!-- ===== VIDEO: this frame gets swapped for your video embed ===== -->\n    <div class="vframe sr" role="img" aria-label="Welcome video placeholder">')
 confB = block(css2, body2, name='Confirmation page, for people who said NO THANKS')
-CLEAR = "<script>try{localStorage.removeItem('is_reg')}catch(e){}</script>\n"
+CLEAR = """<script>
+/* Identity Shift: greet the registrant by first name (from the registration form, this browser only), then forget the saved details */
+(function(){
+  var d; try{ d=JSON.parse(localStorage.getItem('is_reg')||'null'); }catch(e){}
+  var first = d && d.n ? String(d.n).trim().split(/\\s+/)[0] : '';
+  if (first && first.length <= 30) {
+    first = first.charAt(0).toUpperCase() + first.slice(1);
+    var put = function(){ var els=document.querySelectorAll('.is-page [data-fname]'); for(var i=0;i<els.length;i++) els[i].textContent=', '+first; return els.length; };
+    if (!put()) document.addEventListener('DOMContentLoaded', put);
+  }
+  try{ localStorage.removeItem('is_reg'); }catch(e){}
+})();
+</script>
+"""
 confA = confA + CLEAR
 confB = confB + CLEAR
 

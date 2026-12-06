@@ -523,7 +523,7 @@
 <section class="hero conf-hero">
   <div class="wrap">
     <div class="saved sr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> You're All Set!</div>
-    <h1 class="sr">You're In! <em>See You Live.</em></h1>
+    <h1 class="sr">You're In<span data-fname></span>! <em>I'll See You There Live.</em></h1>
     <p class="lede sr">Your masterclass seat is reserved, and your access to the <b><span class="nw">3-Day</span> Identity Shift™ Challenge</b> has been sent.</p>
     <!-- ===== VIDEO: this frame gets swapped for your video embed ===== -->
     <div class="vframe sr" role="img" aria-label="Welcome video placeholder">
@@ -776,7 +776,19 @@
   [800, 2000, 4000].forEach(function (ms) { setTimeout(scan, ms); });
 })();
 </script>
-<script>try{localStorage.removeItem('is_reg')}catch(e){}</script>
+<script>
+/* Identity Shift: greet the registrant by first name (from the registration form, this browser only), then forget the saved details */
+(function(){
+  var d; try{ d=JSON.parse(localStorage.getItem('is_reg')||'null'); }catch(e){}
+  var first = d && d.n ? String(d.n).trim().split(/\s+/)[0] : '';
+  if (first && first.length <= 30) {
+    first = first.charAt(0).toUpperCase() + first.slice(1);
+    var put = function(){ var els=document.querySelectorAll('.is-page [data-fname]'); for(var i=0;i<els.length;i++) els[i].textContent=', '+first; return els.length; };
+    if (!put()) document.addEventListener('DOMContentLoaded', put);
+  }
+  try{ localStorage.removeItem('is_reg'); }catch(e){}
+})();
+</script>
 
 <a id="kit-back" href="../">&larr; Back to kit</a><script>(function(){var b=document.getElementById("kit-back");if(window.top===window){b.style.display="inline-block";b.onclick=function(e){if(history.length>1){e.preventDefault();history.back();}};}})();</script>
 </body></html>
