@@ -185,7 +185,7 @@ CLEAR = """<script>
 HIDE_OC = """<style>
 /* Keep GoHighLevel's Order Confirmation element on the page (it fires the Meta Purchase event) but invisible and taking no space. */
 [class*="c-order-confirmation"],[id^="order-confirmation"],[class*="order-confirmation-"]{position:absolute!important;width:1px!important;height:1px!important;margin:0!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important;opacity:0!important;pointer-events:none!important}
-[class*="c-section"]:has([class*="c-order-confirmation"]):not(:has(.is-page)),[class*="c-row"]:has([class*="c-order-confirmation"]):not(:has(.is-page)){position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:0!important;overflow:hidden!important;clip-path:inset(50%)!important}
+[class*="c-section"]:has([id^="order-confirmation"]):not(:has(.is-page)),[class*="c-row"]:has([id^="order-confirmation"]):not(:has(.is-page)),[class*="c-section"]:has([class*="c-order-confirmation"]):not(:has(.is-page)){position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:0!important;overflow:hidden!important;clip-path:inset(50%)!important}
 </style>
 """
 confA = confA + CLEAR + HIDE_OC
