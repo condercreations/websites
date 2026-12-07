@@ -76,6 +76,9 @@ const PAGES={
   website:{prev:'blocks/p-website.html',files:[['Copy website code','blocks/8-website.html']]},
   privacy:{prev:'blocks/p-legal-privacy.html',files:[['Copy privacy policy code','blocks/9-privacy.html']]},
   terms:{prev:'blocks/p-legal-terms.html',files:[['Copy terms code','blocks/10-terms.html']]},
+  auditbook:{prev:'blocks/p-audit-book.html',files:[['Copy Part 1 (above the calendar)','blocks/20-audit-book-part1.html'],['Copy Part 2 (below the calendar)','blocks/21-audit-book-part2.html'],['Copy AEvent audience tracking','blocks/0c-aevent-audience-tracking.html']]},
+  auditconf:{prev:'blocks/p-audit-confirmed.html',files:[['Copy confirmed page code','blocks/22-audit-confirmed.html']]},
+  auditnext:{prev:'blocks/p-audit-next-steps.html',files:[['Copy next steps page code','blocks/23-audit-next-steps.html']]},
   client:{prev:'blocks/p-client.html',files:[['Copy Part 1 (above the form)','blocks/11-client-part1.html'],['Copy Part 2 (below the form)','blocks/12-client-part2.html'],['Copy form CSS (form builder)','blocks/13-client-form.css']]}
 };
 const TABS=[
@@ -87,7 +90,10 @@ const TABS=[
  {id:'website',label:'Website',path:'chrisconder.com'},
  {id:'privacy',label:'Privacy',path:'chrisconder.com/privacy'},
  {id:'terms',label:'Terms',path:'chrisconder.com/terms'},
- {id:'client',label:'Client Profile',path:'chrisconder.com/clients'}
+ {id:'client',label:'Client Profile',path:'chrisconder.com/clients'},
+ {id:'auditbook',label:'Audit booking (attendees)',path:'/audit-book'},
+ {id:'auditconf',label:'Audit confirmed',path:'/audit-confirmed'},
+ {id:'auditnext',label:'Audit next steps',path:'/audit-next-steps'}
 ];
 const PASTE=`<li><b>Open the page in the funnel editor.</b> Delete any starter content so the page is empty.</li>
 <li><b>Set the page background</b> to <span class="path">#EBEAEB</span> and add one full-width section with its padding set to 0.</li>`;
@@ -135,6 +141,23 @@ const GUIDE={
   <li><b>In GoHighLevel, open your website</b> (Sites → Websites) and the <span class="path">/terms</span> page. Delete any starter content.</li>
   <li><b>Set the page background</b> to <span class="path">#EBEAEB</span> and add one full-width section with its padding set to 0.</li>
   <li><b>Add a Code element</b>, click the button below and paste. Save.</li></ol>`,
+ auditbook:`<h2>Identity Audit booking (masterclass attendees)</h2><p class="lead">Page path: <span class="path">/audit-book</span>. The masterclass CTA sends people here. Modeled on a short "book your call" page: the calendar is the page.</p>
+  <ol class="steps">${PASTE}
+  <li><b>Code element:</b> paste <b>Part 1</b>.</li>
+  <li><b>Under it, your Identity Audit Calendar element</b> (with the screening form). Qualified bookings redirect to <span class="path">/audit-confirmed</span>; the "not a fit" answers redirect to <span class="path">/audit-next-steps</span>.</li>
+  <li><b>Code element:</b> paste <b>Part 2</b>.</li>
+  <li><b>Header:</b> paste the <b>AEvent audience tracking</b> script (powers the "Visited Booking Page" audience).</li>
+  <li><b>Fill in the placeholders</b> (highlighted): your attendee bonus and how many spots. Send them to me and I'll update the code.</li></ol>
+  <div class="note">The date pill fills itself in with the most recent Tuesday masterclass, in the visitor's own time zone. Meta: the <b>Schedule</b> event comes from your workflow (Customer Booked Appointment, Identity Audit calendar).</div>`,
+ auditconf:`<h2>Identity Audit confirmed</h2><p class="lead">Page path: <span class="path">/audit-confirmed</span>. "3 quick steps to confirm your call," then the proof.</p>
+  <ol class="steps">${PASTE}
+  <li><b>Code element:</b> paste the code below. Save.</li>
+  <li><b>Send me the video link</b> for the 3-minute "watch this first" video, or tell me to hide it until it's ready.</li>
+  <li><b>Booking workflow:</b> send a text that asks them to reply YES to confirm (step 02 on the page promises it).</li></ol>`,
+ auditnext:`<h2>Identity Audit next steps</h2><p class="lead">Page path: <span class="path">/audit-next-steps</span>. Where the screening form sends people who aren't a fit yet.</p>
+  <ol class="steps">${PASTE}
+  <li><b>Code element:</b> paste the code below. Save.</li>
+  <li><b>Tell me the public name</b> for the triage call (placeholder: [Call Name]). Its button links to <span class="path">/consult-book</span>.</li></ol>`,
  client:`<h2>Client Profile</h2><p class="lead">Page: <span class="path">chrisconder.com/clients</span>. Your Identity Shift&trade; client onboarding form, restyled.</p>
   <ol class="steps">
   <li><b>Open the <span class="path">/clients</span> page</b> in Sites &rarr; Websites. Remove the old design but <b>keep your form</b>.</li>

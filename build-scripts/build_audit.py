@@ -1,0 +1,45 @@
+# Paste-ready GoHighLevel blocks + previews for the Identity Audit pages
+SP = '/tmp/claude-0/-home-user/6612cf9b-83e8-5d90-91d6-35c59c921b6a/scratchpad'
+src = open(SP + '/build_kit.py').read()
+exec(src[:src.index('# ---------- Registration')])   # shared helpers: page_parts, common, block, scope_css ...
+src2 = src[src.index('# ---------- previews'):]
+exec(src2[:src2.index('mock_form')])                   # preview()
+
+DATE_JS = r"""<script>
+/* Identity Shift: fill in the most recent Tuesday masterclass date, shown in the visitor's own time zone */
+(function(){
+  var tz='America/Chicago', fmt=new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23',weekday:'short'});
+  function parts(t){var o={};fmt.formatToParts(new Date(t)).forEach(function(p){o[p.type]=p.value;});return o;}
+  function wallToUtc(y,mo,d,h,mi){var target=Date.UTC(y,mo,d,h,mi),g=target;for(var i=0;i<3;i++){var p=parts(g);g+=target-Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second);}return g;}
+  var p=parts(Date.now()), wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[p.weekday], back=(wd-2+7)%7;
+  var start=new Date(wallToUtc(+p.year,+p.month-1,+p.day-back,19,0));
+  var day=start.toLocaleDateString('en-US',{weekday:'long'}), s=start.toLocaleDateString('en-US',{month:'short',day:'numeric'}), l=start.toLocaleDateString('en-US',{month:'long',day:'numeric'});
+  function put(){document.querySelectorAll('.is-page [data-mc-date]').forEach(function(e){e.textContent=day+', '+s;});document.querySelectorAll('.is-page [data-mc-date-long]').forEach(function(e){e.textContent=day+', '+l+'’s';});}
+  put(); document.addEventListener('DOMContentLoaded',put); setTimeout(put,1500);
+})();
+</script>
+"""
+WALL_JS = """<script>
+(function(){ document.querySelectorAll('#ac-wall .ac-q.clamp').forEach(function(q){ var t=q.querySelector('.txt'); if(!t) return; var r=document.createElement('button'); r.type='button'; r.className='rm'; r.textContent='Read More'; r.onclick=function(){ q.classList.remove('clamp'); r.remove(); }; q.appendChild(r); requestAnimationFrame(function(){ if(t.scrollHeight<=t.clientHeight+2){ q.classList.remove('clamp'); r.remove(); } }); }); })();
+(function(){ var b=document.getElementById('ac-more'); if(!b) return; b.addEventListener('click',function(){ document.querySelectorAll('#ac-wall .ac-q.hide').forEach(function(q){q.classList.remove('hide');}); b.parentNode.style.display='none'; }); })();
+</script>
+"""
+CAL_CSS = ""
+out = {}
+# /audit-book: split around GoHighLevel's calendar
+css, body = page_parts(SRC + '/audit-book.html'); body = common(body)
+a, b = body.split('<!--CALENDAR-->')
+out['20-audit-book-part1.html'] = block(css, a, name='Identity Audit booking page (masterclass attendees), PART 1 (goes ABOVE the Calendar)') + DATE_JS
+out['21-audit-book-part2.html'] = block('', b, with_assets=False, name='Identity Audit booking page, PART 2 (goes BELOW the Calendar)')
+css, body = page_parts(SRC + '/audit-confirmed.html'); body = common(body)
+out['22-audit-confirmed.html'] = block(css, body, name='Identity Audit confirmed page') + WALL_JS
+css, body = page_parts(SRC + '/audit-next-steps.html'); body = common(body)
+out['23-audit-next-steps.html'] = block(css, body, name='Identity Audit next steps page (not a fit yet)')
+for k, v in out.items():
+    open(OUT + '/blocks/' + k, 'w').write(v); print(k, len(v)//1024, 'KB')
+mock_cal = '''<div class="is-page"><section style="padding:10px 0 10px"><div class="wrap"><div style="max-width:760px;margin:0 auto;background:#fff;border:1px solid #D6D3D6;border-radius:24px;padding:34px 30px;text-align:center;font:15px Poppins,sans-serif;color:#635D5C;box-shadow:0 30px 70px -40px rgba(12,9,13,.35)"><b style="display:block;color:#0C090D;font:700 22px Barlow,sans-serif;margin-bottom:8px">Your GoHighLevel Calendar Goes Here</b>Name, phone, email and the screening questions first. Qualified people pick a time and land on /audit-confirmed. Everyone else goes to /audit-next-steps.<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;max-width:420px;margin:22px auto 0">''' + ''.join('<span style="aspect-ratio:1;border-radius:10px;background:%s"></span>' % ('#F3BE53' if i in (9,10,16) else '#EBEAEB') for i in range(21)) + '''</div></div></div></section></div>'''
+prev = {'p-audit-book.html': preview(out['20-audit-book-part1.html'] + mock_cal + out['21-audit-book-part2.html'], 'Identity Audit booking'),
+        'p-audit-confirmed.html': preview(out['22-audit-confirmed.html'], 'Identity Audit confirmed'),
+        'p-audit-next-steps.html': preview(out['23-audit-next-steps.html'], 'Identity Audit next steps')}
+for k, v in prev.items(): open(OUT + '/blocks/' + k, 'w').write(v)
+print('ok')
