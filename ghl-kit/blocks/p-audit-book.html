@@ -617,6 +617,14 @@
 .is-page .ab-tl.parts{margin-top:8px}
 .is-page .ab-hero-tight .ab-lede-short{margin-top:16px;max-width:none}
 .is-page .ab-hero-tight .ab-lede-short b{color:var(--ink);font-weight:600}
+.is-page .ab-bl{max-width:760px;margin:10px auto 0;display:flex;flex-direction:column;gap:12px}
+.is-page .ab-bl-item{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 20px;box-shadow:0 16px 40px -32px rgba(12,9,13,.35)}
+.is-page .ab-bl-ic{flex:0 0 46px;width:46px;height:46px;border-radius:14px;border:1px solid rgba(243,190,83,.45);background:linear-gradient(145deg,#FFFDF5,#F7EED3);color:#B8923A;display:grid;place-items:center}
+.is-page .ab-bl-item h3{font-size:18px;margin:0}
+.is-page .ab-bl-item p{font-size:14px;line-height:1.5;color:var(--muted);margin-top:3px}
+@media(max-width:620px){.is-page .ab-bl-item{padding:12px 14px;gap:12px;align-items:flex-start}
+.is-page .ab-bl-ic{flex-basis:40px;width:40px;height:40px;border-radius:12px}
+.is-page .ab-bl-item h3{font-size:17px}}
 .is-page .ac-video{max-width:860px;margin:30px auto 0}
 .is-page .ac-video-lab{display:flex;justify-content:center;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
 .is-page .ac-frame{aspect-ratio:16/9;border-radius:24px;background:#0C090D;display:grid;place-items:center;color:#9B9597;font-size:14px;box-shadow:0 40px 80px -40px rgba(0,0,0,.45)}
@@ -705,21 +713,14 @@
 </section>
 <section class="learn ab-tl-sec">
   <div class="wrap">
-    <div class="parts ab-tl"><div class="parts-line"><i></i></div>
-      <div class="part sr"><div class="part-node">1</div><div class="part-card">
-        <div class="part-body"><h3>12 Months Of Access</h3><p>10 extra months of Identity Shift&trade; free, 12 months total.</p></div></div></div>
-      <div class="part sr"><div class="part-node">2</div><div class="part-card">
-        <div class="part-body"><h3>Kickoff Call With Chris</h3><p>Set your vision and personalize your approach, one-on-one.</p></div></div></div>
-      <div class="part sr"><div class="part-node">3</div><div class="part-card">
-        <div class="part-body"><h3>Graduation Call With Chris</h3><p>Review your results and map your next steps, one-on-one.</p></div></div></div>
-      <div class="part sr"><div class="part-node">4</div><div class="part-card">
-        <div class="part-body"><h3>2027 Battle Plan Workshop</h3><p>Design your vision, goals and execution plan for 2027.</p></div></div></div>
-      <div class="part sr"><div class="part-node">5</div><div class="part-card">
-        <div class="part-body"><h3>Save Up To 20%</h3><p>Exclusive attendee pricing. Savings depend on how you choose to pay.</p></div></div></div>
-      <div class="part sr"><div class="part-node">6</div><div class="part-card">
-        <div class="part-body"><h3>Easy Pay Options</h3><p>Flexible payment options, exclusive to masterclass attendees.</p></div></div></div>
+    <div class="ab-bl">
+      <div class="ab-bl-item sr"><span class="ab-bl-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></span><div><h3>12 Months Of Access</h3><p>10 extra months of Identity Shift&trade; free, 12 months total.</p></div></div>
+      <div class="ab-bl-item sr"><span class="ab-bl-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l4.55-2.28A1 1 0 0 1 21 8.62v6.76a1 1 0 0 1-1.45.9L15 14"/><rect x="3" y="6" width="12" height="12" rx="2"/></svg></span><div><h3>Kickoff Call With Chris</h3><p>Set your vision and personalize your approach, one-on-one.</p></div></div>
+      <div class="ab-bl-item sr"><span class="ab-bl-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><div><h3>Graduation Call With Chris</h3><p>Review your results and map your next steps, one-on-one.</p></div></div>
+      <div class="ab-bl-item sr"><span class="ab-bl-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><div><h3>2027 Battle Plan Workshop</h3><p>Design your vision, goals and execution plan for 2027.</p></div></div>
+      <div class="ab-bl-item sr"><span class="ab-bl-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><path d="M7 7h.01"/></svg></span><div><h3>Save Up To 20%</h3><p>Exclusive attendee pricing. Savings depend on how you choose to pay.</p></div></div>
+      <div class="ab-bl-item sr"><span class="ab-bl-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><div><h3>Easy Pay Options</h3><p>Flexible payment options, exclusive to masterclass attendees.</p></div></div>
     </div>
-    <p class="ab-tl-note sr">Only for this masterclass's attendees. Ends when all 8 spots are filled or the timer runs out, whichever comes first.</p>
     <div class="ab-cta ab-cta-first sr"><a class="btn btn-big" href="#book">Book My Identity Audit&trade;</a></div>
   </div>
 </section>
