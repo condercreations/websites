@@ -96,6 +96,14 @@ CSS = """
 .an-modal-cal iframe{width:100%;border:0;min-height:640px;display:block}
 .an-modal-ph{border:1.5px dashed #BDB8BB;border-radius:20px;padding:40px 20px;text-align:center;color:var(--muted);background:#fff}
 @media(max-width:620px){.an-modal{padding:12px 8px}.an-modal-box{padding:28px 12px 12px;border-radius:22px}}
+
+.ab-offer.ab-offer-first{padding:16px 0 20px!important}
+.ab-cta-first{margin-top:28px}
+.ab-cd-sec{padding:44px 0 18px!important}
+.ab-cd-sec .ab-cd{margin-top:0}
+.ab-after-cal{padding:30px 0 10px!important}
+.ab-after-cal .ab-guar{margin-top:0}
+.ab-trust-last{padding:34px 0 90px!important}
 /* confirmed */
 .ac-video{max-width:860px;margin:30px auto 0}
 .ac-video-lab{display:flex;justify-content:center;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
@@ -218,6 +226,45 @@ book = '''<div class="ab-banner">Masterclass Attendees Only: <b>Only For The Nex
     </div>
     <div class="ab-guar sr"><div class="ab-guar-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><div><span class="ab-guar-tag">Our Guarantee</span><h3>The &ldquo;Money Where My Mouth Is&rdquo; Guarantee</h3><p>If you qualify, show up to your Identity Audit&trade;, and we decide we can't help you, I'll personally pay you <b>$25 for your time</b>.</p></div></div>
     <div class="ab-cta sr"><a class="btn btn-big" href="#book">Book My Identity Audit&trade;</a></div>
+  </div>
+</section>
+'''
+
+book_alt = '''<div class="ab-banner">Masterclass Attendees Only: <b>Only For The Next 8 People Who Join</b></div>
+
+<section class="hero ab-hero ab-wide">
+  <div class="wrap">
+    <div class="eyebrow sr">For <span data-mc-date>Tuesday's</span> Masterclass Attendees</div>
+    <h1 class="sr">Book Your Identity Audit&trade; And <em>Lock In Your Exclusive Bonuses</em></h1>
+    <p class="lede sr"><b>Only for people who attended <span data-mc-date-long>Tuesday's</span> live Masterclass.</b> The next 8 people to book a call and join get 10 extra months of Identity Shift&trade; free, private one-on-one calls with Chris and more. Once the spots are gone, so are the bonuses.</p>
+  </div>
+</section>
+<section class="ab-offer ab-offer-first">
+  <div class="wrap">
+    <div class="ab-offer-card sr">
+      <div class="eyebrow">Masterclass Attendees Only</div>
+      <h2>Your Exclusive <em>Bonuses</em></h2>
+      <ul class="ab-offer-list">''' + offer_html + '''</ul>
+      <p class="ab-offer-note">      <p class="ab-offer-note"><b>Heads up:</b> these bonuses are only for people who attended this Masterclass. They aren't available on regular calls, and they end when all 8 spots are filled or when the timer runs out, whichever comes first.</p>
+    </div>
+    <div class="ab-cta ab-cta-first sr"><a class="btn btn-big" href="#book">Book My Identity Audit&trade;</a></div>
+  </div>
+</section>
+<section class="ab-trust ab-cd-sec">
+  <div class="wrap">
+    ''' + CD + '''
+  </div>
+  <div id="book"></div>
+</section>
+<!--CALENDAR-->
+<section class="ab-offer ab-after-cal">
+  <div class="wrap">
+    <div class="ab-guar sr"><div class="ab-guar-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><div><span class="ab-guar-tag">Our Guarantee</span><h3>The &ldquo;Money Where My Mouth Is&rdquo; Guarantee</h3><p>If you qualify, show up to your Identity Audit&trade;, and we decide we can't help you, I'll personally pay you <b>$25 for your time</b>.</p></div></div>
+  </div>
+</section>
+<section class="ab-trust ab-trust-last">
+  <div class="wrap">
+    <div class="ab-faces sr"><img src="''' + open('/tmp/claude-0/-home-user/6612cf9b-83e8-5d90-91d6-35c59c921b6a/scratchpad/faces_uri.txt').read() + '''" alt="Identity Shift clients" width="1001" height="98"><p>Trusted By High Achievers Since 2021</p>''' + STAR5 + '''</div>
   </div>
 </section>
 '''
@@ -353,6 +400,6 @@ nexts_general = '''<section class="hero ab-hero">
 </section>
 '''
 
-for fn, title, body in [('audit-book.html', 'Book Your Identity Audit', book), ('audit-confirmed.html', 'Your Call Is Booked', conf), ('audit-next-steps.html', 'Your Next Step', nexts), ('audit-next-steps-general.html', 'Your Next Step', nexts_general)]:
+for fn, title, body in [('audit-book.html', 'Book Your Identity Audit', book), ('audit-confirmed.html', 'Your Call Is Booked', conf), ('audit-next-steps.html', 'Your Next Step', nexts), ('audit-next-steps-general.html', 'Your Next Step', nexts_general), ('audit-book-alt.html', 'Book Your Identity Audit', book_alt)]:
     open(SRC + fn, 'w').write(page(title, body))
     print(fn, len(page(title, body)) // 1024, 'KB')
