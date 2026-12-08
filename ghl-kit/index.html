@@ -91,9 +91,9 @@ const TABS=[
  {id:'privacy',label:'Privacy',path:'chrisconder.com/privacy'},
  {id:'terms',label:'Terms',path:'chrisconder.com/terms'},
  {id:'client',label:'Client Profile',path:'chrisconder.com/clients'},
- {id:'auditbook',label:'Audit booking (attendees)',path:'/audit-book'},
- {id:'auditconf',label:'Audit confirmed',path:'/audit-confirmed'},
- {id:'auditnext',label:'Audit next steps',path:'/audit-next-steps'}
+ {id:'auditbook',label:'Audit booking (attendees)',path:'/offer'},
+ {id:'auditconf',label:'Audit confirmed',path:'/confirmed'},
+ {id:'auditnext',label:'Audit next steps',path:'/nextsteps'}
 ];
 const PASTE=`<li><b>Open the page in the funnel editor.</b> Delete any starter content so the page is empty.</li>
 <li><b>Set the page background</b> to <span class="path">#EBEAEB</span> and add one full-width section with its padding set to 0.</li>`;
@@ -141,20 +141,20 @@ const GUIDE={
   <li><b>In GoHighLevel, open your website</b> (Sites → Websites) and the <span class="path">/terms</span> page. Delete any starter content.</li>
   <li><b>Set the page background</b> to <span class="path">#EBEAEB</span> and add one full-width section with its padding set to 0.</li>
   <li><b>Add a Code element</b>, click the button below and paste. Save.</li></ol>`,
- auditbook:`<h2>Identity Audit booking (masterclass attendees)</h2><p class="lead">Page path: <span class="path">/audit-book</span>. The masterclass CTA sends people here. Modeled on a short "book your call" page: the calendar is the page.</p>
+ auditbook:`<h2>Identity Audit booking (masterclass attendees)</h2><p class="lead">Page path: <span class="path">/offer</span>. The masterclass CTA sends people here. Modeled on a short "book your call" page: the calendar is the page.</p>
   <ol class="steps">${PASTE}
   <li><b>Code element:</b> paste <b>Part 1</b>.</li>
-  <li><b>Under it, your Identity Audit Calendar element</b> (with the screening form). Qualified bookings redirect to <span class="path">/audit-confirmed</span>; the "not a fit" answers redirect to <span class="path">/audit-next-steps</span>.</li>
+  <li><b>Under it, your Identity Audit Calendar element</b> (with the screening form). Qualified bookings redirect to <span class="path">/confirmed</span>; the "not a fit" answers redirect to <span class="path">/nextsteps</span>.</li>
   <li><b>Code element:</b> paste <b>Part 2</b>.</li>
   <li><b>Header:</b> paste the <b>AEvent audience tracking</b> script (powers the "Visited Booking Page" audience).</li>
   <li><b>One placeholder left</b> (highlighted): what the "$1M+" stat in the trust strip refers to.</li></ol>
   <div class="note">The date pill shows the masterclass they attended, and the countdown runs to the next Tuesday at 7 PM (7 days later), both in the visitor's own time zone. 8 client spots per masterclass; the offer ends when they fill or the timer runs out. Meta: the <b>Schedule</b> event comes from your workflow (Customer Booked Appointment, Identity Audit calendar).</div>`,
- auditconf:`<h2>Identity Audit confirmed</h2><p class="lead">Page path: <span class="path">/audit-confirmed</span>. "3 quick steps to confirm your call," then the proof.</p>
+ auditconf:`<h2>Identity Audit confirmed</h2><p class="lead">Page path: <span class="path">/confirmed</span>. "3 quick steps to confirm your call," then the proof.</p>
   <ol class="steps">${PASTE}
   <li><b>Code element:</b> paste the code below. Save.</li>
   <li><b>Send me the video link</b> for the 3-minute "watch this first" video, or tell me to hide it until it's ready.</li>
   <li><b>Booking workflow:</b> send a text that asks them to reply YES to confirm (step 02 on the page promises it).</li></ol>`,
- auditnext:`<h2>Identity Audit next steps</h2><p class="lead">Page path: <span class="path">/audit-next-steps</span>. Where the screening form sends people who aren't a fit yet.</p>
+ auditnext:`<h2>Identity Audit next steps</h2><p class="lead">Page path: <span class="path">/nextsteps</span>. Where the screening form sends people who aren't a fit yet.</p>
   <ol class="steps">${PASTE}
   <li><b>Code element:</b> paste the code below. Save.</li>
   <li>The <b>Identity Shift&trade; Consult</b> button links to <span class="path">/consult-book</span>.</li></ol>`,
@@ -187,7 +187,7 @@ const CHECK=[
   ['Welcome video + Skool link','Send them to me to swap into the pages.']]],
  ['Tracking',[
   ['Meta Pixel base code','Funnel Settings > Head Tracking Code (from Meta Events Manager).'],
-  ['AEvent audience tracking on /audit-book too','Your AEvent audience "Visited Booking Page" watches chrisconder.com/audit-book, so that page needs the audience tracking script in its Header or the webinar_cta_visited tag never fires.'],
+  ['AEvent audience tracking on /offer too','Your AEvent audience "Visited Booking Page" watches chrisconder.com/offer, so that page needs the audience tracking script in its Header or the webinar_cta_visited tag never fires.'],
   ['Meta conversions go server-side (CAPI), not in page code','CompleteRegistration: AEvent campaign > Integrations > FB Conversion (CAPI) > Send on Registration. Purchase and Schedule: GoHighLevel Conversions API. Check each arrives once in Meta Test Events.']]],
  ['Test',[
   ['Register with your own email (add ?utm_source=test to the link)','Lands on /masterclass-upgrade.'],

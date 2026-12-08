@@ -30,6 +30,8 @@ This repository holds all web work for Chris Conder (Conder Creations LLC): the 
 - Hero pill: "Free Live Masterclass For High-Achievers Earning $5K+/Mo" (two set lines on phones).
 - Legal: one unbranded set at https://chrisconder.com/privacy and /terms (`legal-final/`), linked from every footer.
 
+- **Identity Audit pages (built Dec 2026):** attendee booking page `chrisconder.com/offer` (kit blocks 20/21), confirmed `chrisconder.com/confirmed` (22), not-a-fit `chrisconder.com/nextsteps` (23). Offer: 8 spots per masterclass, countdown to next Tuesday 7 PM CT, bonuses list, $25 "Money Where My Mouth Is" guarantee. Triage call = "Identity Shift™ Consult" at `/consult-book`.
+
 ## Personal site (chrisconder.com)
 
 - `personal-site/site.html` is the source; `chrisconder-site-ghl.html` the paste file; versions v1–v10 in `personal-site/versions/`. Logo = Chris's signature; favicon = gold CC initials on black. No Identity Shift bolt on the personal site.
