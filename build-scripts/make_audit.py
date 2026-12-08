@@ -65,7 +65,8 @@ CSS = """
   .ab-guar{flex-direction:column;align-items:center;text-align:center;padding:24px 20px}
 }
 
-.ab-gold{color:#F3BE53;font-weight:700}
+.ab-gold{color:#F3BE53;font-weight:inherit}
+.ab-banner.ab-plain{display:block;padding:12px 16px}
 .ab-trust .ab-cd{margin-top:34px}
 .ab-offer-note{position:relative;margin:20px 0 0;font-size:14px;line-height:1.6;color:rgba(255,255,255,.75);border-top:1px solid rgba(255,255,255,.14);padding-top:18px}
 .ab-offer-note b{color:#F3BE53}
@@ -80,6 +81,20 @@ CSS = """
 .ab-faces p{margin-top:12px;font-size:15px;font-weight:500;color:var(--ink)}
 .ab-faces .ab-stars{margin-top:8px;justify-content:center;gap:2px}
 .ab-faces .ab-stars i{background:none;width:auto;height:auto;color:#F3BE53;font-size:20px;line-height:1}
+
+.an-opt .btn{border:0;cursor:pointer;font-family:inherit}
+.an-modal[hidden]{display:none!important}
+.an-modal{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-start;justify-content:center;padding:4vh 16px;overflow-y:auto}
+.an-modal-bg{position:fixed;inset:0;background:rgba(12,9,13,.62);backdrop-filter:blur(6px)}
+.an-modal-box{position:relative;width:100%;max-width:880px;background:#EBEAEB;border-radius:28px;padding:34px 26px 18px;box-shadow:0 40px 100px -30px rgba(0,0,0,.6)}
+.an-modal-x{position:absolute;top:14px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:24px;line-height:1;cursor:pointer;color:#0C090D}
+.an-modal-head{text-align:center;max-width:560px;margin:0 auto}
+.an-modal-head h3{font-size:clamp(26px,3vw,34px);margin-top:4px}
+.an-modal-head p{color:var(--muted);font-size:15.5px;line-height:1.6;margin-top:8px}
+.an-modal-cal{margin-top:18px;min-height:520px}
+.an-modal-cal iframe{width:100%;border:0;min-height:640px;display:block}
+.an-modal-ph{border:1.5px dashed #BDB8BB;border-radius:20px;padding:40px 20px;text-align:center;color:var(--muted);background:#fff}
+@media(max-width:620px){.an-modal{padding:12px 8px}.an-modal-box{padding:28px 12px 12px;border-radius:22px}}
 /* confirmed */
 .ac-video{max-width:860px;margin:30px auto 0}
 .ac-video-lab{display:flex;justify-content:center;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
@@ -230,7 +245,7 @@ def q(t, i):
 wall = '<div class="ac-wall" id="ac-wall">' + ''.join(q(t, i) for i, t in enumerate(items)) + '</div>' + ('<div class="ac-more"><button type="button" id="ac-more">Show All Testimonials</button></div>' if len(items) > 9 else '')
 
 conf = '''<style>/* VIDEO HIDDEN FOR LAUNCH: delete this line to bring the video back */ .ac-video{display:none!important}</style>
-<div class="ab-banner">Your <span class="ab-gold">Exclusive Attendee Offer</span> Is Reserved For Your Call</div>
+<div class="ab-banner ab-plain">Your <span class="ab-gold">Exclusive Attendee Offer</span> Is Reserved For Your Call</div>
 
 <section class="hero ab-hero">
   <div class="wrap">
@@ -271,7 +286,7 @@ conf = '''<style>/* VIDEO HIDDEN FOR LAUNCH: delete this line to bring the video
   <div class="wrap">
     <div class="ac-close-card sr">
       <h2>See You On The Call</h2>
-      <p>We'll meet on Zoom at your selected time. Please show up on time, in a quiet room, with no distractions. I promise to do the same.</p>
+      <p>We'll meet on Zoom at your selected time. Please show up on time, in a quiet room, with no distractions. We promise to do the same.</p>
       <p class="strong">Your exclusive masterclass attendee offer is held for this call only.</p>
       <p>Talk soon,</p>
       <img src="assets/signature.png" alt="Chris Conder">
@@ -292,9 +307,17 @@ nexts = '''<section class="hero ab-hero">
 <section class="ac-steps-sec" style="padding-bottom:100px!important">
   <div class="wrap">
     <div class="an-opts">
-      <div class="an-opt main sr"><span class="tag">Recommended</span><h3>Talk It Through With My Team</h3><p>A short Identity Shift&trade; Consult to look at where you are and the right next step for you. No pressure, no pitch.</p><a class="btn" href="/consult-book">Book A Quick Consult</a></div>
-      <div class="an-opt sr"><span class="tag">$17</span><h3>Start The 3-Day Identity Shift&trade; Challenge</h3><p>A step-by-step mini course and private community to start shifting your identity this week.</p><a class="btn ghost" href="/masterclass-upgrade">Start The Challenge</a></div>
-      <div class="an-opt sr"><span class="tag">Free</span><h3>Join The Next Live Masterclass</h3><p>Discover what's keeping you stuck and how identity shifting helps you break through. Live every week.</p><a class="btn ghost" href="/masterclass">Save My Free Seat</a></div>
+      <div class="an-opt main sr"><span class="tag">Recommended</span><h3>Talk It Through With My Team</h3><p>A short Identity Shift&trade; Consult to look at where you are and the right next step for you. No pressure, no pitch.</p><button type="button" class="btn" data-consult-open>Book A Quick Consult</button></div>
+      <div class="an-opt sr"><span class="tag">$17</span><h3>Start The 3-Day Identity Shift&trade; Challenge</h3><p>A step-by-step mini course and private community to start shifting your identity this week.</p><a class="btn ghost" href="https://skool.com/identity-shifting" target="_blank" rel="noopener">Start The Challenge</a></div>
+      <div class="an-opt sr"><span class="tag">Free</span><h3>Join The Next Live Masterclass</h3><p>Discover what's keeping you stuck and how identity shifting helps you break through. Live every week.</p><a class="btn ghost" href="https://chrisconder.com/masterclass">Save My Free Seat</a></div>
+    </div>
+    <div class="an-modal" id="an-consult" hidden aria-hidden="true">
+      <div class="an-modal-bg" data-consult-close></div>
+      <div class="an-modal-box" role="dialog" aria-modal="true" aria-label="Book a quick consult">
+        <button type="button" class="an-modal-x" data-consult-close aria-label="Close">&times;</button>
+        <div class="an-modal-head"><div class="eyebrow">Identity Shift&trade; Consult</div><h3>Book A <em>Quick Consult</em></h3><p>Pick a time that works for you. We'll look at where you are and the right next step. No pressure, no pitch.</p></div>
+        <div class="an-modal-cal" data-consult-cal></div>
+      </div>
     </div>
     <div class="an-note sr">Wherever you start, you're in the right place. When the timing is right, I'd love to work with you.<img src="assets/signature.png" alt="Chris Conder"></div>
   </div>
