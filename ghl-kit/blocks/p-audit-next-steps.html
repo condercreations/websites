@@ -656,10 +656,16 @@
 
   // ---- show the day and time in the VIEWER's own time zone (Sydney sees Wednesday 12:00 PM AEDT, Chicago sees Tuesday 7:00 PM CT)
   function zoneName(t) {
-    var n = '';
-    try { (new Intl.DateTimeFormat(navigator.language || 'en-US', { timeZoneName: 'short' })).formatToParts(new Date(t)).forEach(function (p) { if (p.type === 'timeZoneName') n = p.value; }); } catch (x) {}
+    // Prefer a name people recognize (CT, ET, AEDT, GMT...). Phones set to a non-US language often return
+    // "GMT-6" for Central time, which reads like a different time, so try US English first, then the phone's
+    // own language, and fall back to "your time" rather than ever showing a raw "GMT-6" style offset.
+    function nm(loc) { var n = ''; try { (new Intl.DateTimeFormat(loc, { timeZoneName: 'short' })).formatToParts(new Date(t)).forEach(function (p) { if (p.type === 'timeZoneName') n = p.value; }); } catch (x) {} return n; }
+    var raw = /^(GMT|UTC)[+-]/;
+    var n = nm('en-US');
+    if (!n || raw.test(n)) { var n2 = nm(navigator.language || 'en-US'); if (n2 && !raw.test(n2)) n = n2; }
     if (/^[ECMP][SD]T$/.test(n)) n = n.charAt(0) + 'T'; // US zones: CST/CDT -> CT, EST/EDT -> ET ...
     if (/^(AK|H)[SD]T$/.test(n)) n = n.replace(/[SD]T$/, 'T');
+    if (!n || raw.test(n)) n = 'your time';
     return n;
   }
   function local(t) {
