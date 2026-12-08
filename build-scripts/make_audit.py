@@ -64,6 +64,15 @@ CSS = """
   .ab-offer-card{padding:30px 20px 24px;border-radius:22px}
   .ab-guar{flex-direction:column;align-items:center;text-align:center;padding:24px 20px}
 }
+
+.ab-gold{color:#F3BE53;font-weight:700}
+.ab-trust .ab-cd{margin-top:34px}
+.ab-offer-note{position:relative;margin:20px 0 0;font-size:14px;line-height:1.6;color:rgba(255,255,255,.75);border-top:1px solid rgba(255,255,255,.14);padding-top:18px}
+.ab-offer-note b{color:#F3BE53}
+.ab-offer{padding:44px 0 100px!important}
+.ab-cta{text-align:center;margin-top:30px}
+.ab-cta .btn{min-width:300px;color:#0C090D!important;text-decoration:none!important}
+@media(max-width:620px){.ab-cta .btn{min-width:0;width:100%}}
 /* confirmed */
 .ac-video{max-width:860px;margin:30px auto 0}
 .ac-video-lab{display:flex;justify-content:center;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
@@ -157,36 +166,34 @@ OFFER = [
 offer_html = ''.join('<li><i>' + CHECK + '</i><div><b>%s</b><span>%s</span></div></li>' % o for o in OFFER)
 CD = '<div class="ab-cd sr"><div class="ab-cd-lab">Your Bonuses Expire In</div><div class="ab-cd-row">' + '<em>:</em>'.join('<div><b data-cd="%s">00</b><small>%s</small></div>' % x for x in [('d','Days'),('h','Hrs'),('m','Min'),('s','Sec')]) + '</div></div>'
 
-book = '''<div class="ab-banner">Masterclass Attendees Only: <b>Only 8 Client Spots Available</b></div>
+book = '''<div class="ab-banner">Masterclass Attendees Only: <b>Only For The Next 8 People Who Join</b></div>
 
 <section class="hero ab-hero">
   <div class="wrap">
     <div class="eyebrow sr">For <span data-mc-date>Tuesday's</span> Masterclass Attendees</div>
     <h1 class="sr">Book Your Identity Audit&trade; And <em>Lock In Your Exclusive Bonuses</em></h1>
-    <p class="lede sr"><b>Only for people who attended <span data-mc-date-long>Tuesday's</span> live Masterclass.</b> Shift your identity in 30 days or less, and if you're one of the next 8 people to join, get 10 extra months of Identity Shift&trade; free plus private one-on-one calls with Chris. When the spots are gone or the timer hits zero, so are the bonuses.</p>
-    ''' + CD + '''
+    <p class="lede sr"><b>Only for people who attended <span data-mc-date-long>Tuesday's</span> live Masterclass.</b> The next 8 people to book a call and join get 10 extra months of Identity Shift&trade; free, private one-on-one calls with Chris and more. Once the spots are gone, so are the bonuses.</p>
   </div>
+  <div id="book"></div>
 </section>
 <!--CALENDAR-->
-<section class="ab-offer">
-  <div class="wrap">
-    <div class="ab-offer-card sr">
-      <div class="eyebrow">Masterclass Attendees Only</div>
-      <h2>Your Exclusive <em>Masterclass Attendee Offer</em></h2>
-      <ul class="ab-offer-list">''' + offer_html + '''</ul>
-    </div>
-    <div class="ab-guar sr"><div class="ab-guar-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><div><span class="ab-guar-tag">Our Guarantee</span><h3>The &ldquo;Money Where My Mouth Is&rdquo; Guarantee</h3><p>If you qualify, show up to your Identity Audit&trade;, and we decide we can't help you, I'll personally pay you <b>$25 for your time</b>.</p></div></div>
-  </div>
-</section>
 <section class="ab-trust">
   <div class="wrap">
     <div class="ab-rating sr">''' + STAR5 + '''<b>Trusted By 100+ High Achievers</b></div>
     <div class="ab-pills sr"><span>''' + PH('$1M+ [What Is This?]') + '''</span><span>100K+ Followers</span><span>$30M+ In Sales Closed</span></div>
+    ''' + CD + '''
   </div>
 </section>
-<section class="ab-heads">
+<section class="ab-offer">
   <div class="wrap">
-    <div class="ab-note sr">''' + ALERT + '''<div><b>Heads up:</b> this offer is only for people who attended this Masterclass. It isn't available on regular calls, and it ends when all 8 client spots are filled or when the timer runs out, whichever comes first.</div></div>
+    <div class="ab-offer-card sr">
+      <div class="eyebrow">Masterclass Attendees Only</div>
+      <h2>Your Exclusive <em>Bonuses</em></h2>
+      <ul class="ab-offer-list">''' + offer_html + '''</ul>
+      <p class="ab-offer-note"><b>Heads up:</b> these bonuses are only for people who attended this Masterclass. They aren't available on regular calls, and they end when all 8 spots are filled or when the timer runs out, whichever comes first.</p>
+    </div>
+    <div class="ab-guar sr"><div class="ab-guar-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><div><span class="ab-guar-tag">Our Guarantee</span><h3>The &ldquo;Money Where My Mouth Is&rdquo; Guarantee</h3><p>If you qualify, show up to your Identity Audit&trade;, and we decide we can't help you, I'll personally pay you <b>$25 for your time</b>.</p></div></div>
+    <div class="ab-cta sr"><a class="btn btn-big" href="#book">Book My Identity Audit&trade;</a></div>
   </div>
 </section>
 '''
@@ -215,7 +222,7 @@ def q(t, i):
         ' hide' if i >= 9 else '', av, H.escape(t['name']), qt, ''.join('<p>%s</p>' % H.escape(p) for p in body if p.strip()))
 wall = '<div class="ac-wall" id="ac-wall">' + ''.join(q(t, i) for i, t in enumerate(items)) + '</div>' + ('<div class="ac-more"><button type="button" id="ac-more">Show All Testimonials</button></div>' if len(items) > 9 else '')
 
-conf = '''<div class="ab-banner">Your <b>Exclusive Attendee Offer</b> Is Reserved For Your Call</div>
+conf = '''<div class="ab-banner">Your <span class="ab-gold">Exclusive Attendee Offer</span> Is Reserved For Your Call</div>
 
 <section class="hero ab-hero">
   <div class="wrap">
@@ -277,7 +284,7 @@ nexts = '''<section class="hero ab-hero">
 <section class="ac-steps-sec" style="padding-bottom:100px!important">
   <div class="wrap">
     <div class="an-opts">
-      <div class="an-opt main sr"><span class="tag">Recommended</span><h3>Talk It Through With My Team</h3><p>A short Identity Shift&trade; Consult to look at where you are and the right next step for you. No pressure, no pitch.</p><a class="btn" href="/consult-book">Book My Identity Shift&trade; Consult</a></div>
+      <div class="an-opt main sr"><span class="tag">Recommended</span><h3>Talk It Through With My Team</h3><p>A short Identity Shift&trade; Consult to look at where you are and the right next step for you. No pressure, no pitch.</p><a class="btn" href="/consult-book">Book A Quick Consult</a></div>
       <div class="an-opt sr"><span class="tag">$17</span><h3>Start The 3-Day Identity Shift&trade; Challenge</h3><p>A step-by-step mini course and private community to start shifting your identity this week.</p><a class="btn ghost" href="/masterclass-upgrade">Start The Challenge</a></div>
       <div class="an-opt sr"><span class="tag">Free</span><h3>Join The Next Live Masterclass</h3><p>Discover what's keeping you stuck and how identity shifting helps you break through. Live every week.</p><a class="btn ghost" href="/masterclass">Save My Free Seat</a></div>
     </div>
