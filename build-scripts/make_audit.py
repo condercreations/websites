@@ -149,6 +149,7 @@ CSS = """
 /* next steps */
 .an-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1040px;margin:0 auto}
 .an-opt{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 24px;box-shadow:0 20px 50px -36px rgba(12,9,13,.3)}
+.an-opts.an-two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}
 .an-opt.main{border-color:rgba(243,190,83,.7);box-shadow:0 26px 70px -32px rgba(201,168,76,.55)}
 .an-opt .tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:#0C090D;color:#F3BE53;border-radius:999px;padding:5px 11px}
 .an-opt h3{font-size:22px;margin-top:16px;line-height:1.2}
@@ -285,8 +286,8 @@ conf = '''<style>/* VIDEO HIDDEN FOR LAUNCH: delete this line to bring the video
 <section class="ac-close">
   <div class="wrap">
     <div class="ac-close-card sr">
-      <h2>See You On The Call</h2>
-      <p>We'll meet on Zoom at your selected time. Please show up on time, in a quiet room, with no distractions. We promise to do the same.</p>
+      <h2>We'll See You On The Call</h2>
+      <p>You'll meet on Zoom at your selected time with one of our advisors. Please show up on time, in a quiet room, with no distractions. We promise to do the same.</p>
       <p class="strong">Your exclusive masterclass attendee offer is held for this call only.</p>
       <p>Talk soon,</p>
       <img src="assets/signature.png" alt="Chris Conder">
@@ -297,6 +298,33 @@ conf = '''<style>/* VIDEO HIDDEN FOR LAUNCH: delete this line to bring the video
 
 # ---------------- /audit-next-steps ----------------
 nexts = '''<section class="hero ab-hero">
+  <div class="wrap">
+    <div class="eyebrow sr">Thanks For Applying</div>
+    <h1 class="sr">Here's Your Best <em>Next Step.</em></h1>
+    <p class="lede sr">Based on your answers, an Identity Audit isn't the right fit right now. That's not a no forever. It just means there's a better place to start, and here it is.</p>
+  </div>
+</section>
+
+<section class="ac-steps-sec" style="padding-bottom:100px!important">
+  <div class="wrap">
+    <div class="an-opts an-two">
+      <div class="an-opt main sr"><span class="tag">Recommended</span><h3>Talk It Through With My Team</h3><p>A short Identity Shift&trade; Consult to look at where you are and the right next step for you. No pressure, no pitch.</p><button type="button" class="btn" data-consult-open>Book A Quick Consult</button></div>
+      <div class="an-opt sr"><span class="tag">$17</span><h3>Start The 3-Day Identity Shift&trade; Challenge</h3><p>A step-by-step mini course and private community to start shifting your identity this week.</p><a class="btn ghost" href="https://skool.com/identity-shifting" target="_blank" rel="noopener">Start The Challenge</a></div>
+    </div>
+    <div class="an-modal" id="an-consult" hidden aria-hidden="true">
+      <div class="an-modal-bg" data-consult-close></div>
+      <div class="an-modal-box" role="dialog" aria-modal="true" aria-label="Book a quick consult">
+        <button type="button" class="an-modal-x" data-consult-close aria-label="Close">&times;</button>
+        <div class="an-modal-head"><div class="eyebrow">Identity Shift&trade; Consult</div><h3>Book A <em>Quick Consult</em></h3><p>Pick a time that works for you. We'll look at where you are and the right next step. No pressure, no pitch.</p></div>
+        <div class="an-modal-cal" data-consult-cal></div>
+      </div>
+    </div>
+    <div class="an-note sr">Wherever you start, you're in the right place. When the timing is right, I'd love to work with you.<img src="assets/signature.png" alt="Chris Conder"></div>
+  </div>
+</section>
+'''
+
+nexts_general = '''<section class="hero ab-hero">
   <div class="wrap">
     <div class="eyebrow sr">Thanks For Applying</div>
     <h1 class="sr">Here's Your Best <em>Next Step.</em></h1>
@@ -324,6 +352,6 @@ nexts = '''<section class="hero ab-hero">
 </section>
 '''
 
-for fn, title, body in [('audit-book.html', 'Book Your Identity Audit', book), ('audit-confirmed.html', 'Your Call Is Booked', conf), ('audit-next-steps.html', 'Your Next Step', nexts)]:
+for fn, title, body in [('audit-book.html', 'Book Your Identity Audit', book), ('audit-confirmed.html', 'Your Call Is Booked', conf), ('audit-next-steps.html', 'Your Next Step', nexts), ('audit-next-steps-general.html', 'Your Next Step', nexts_general)]:
     open(SRC + fn, 'w').write(page(title, body))
     print(fn, len(page(title, body)) // 1024, 'KB')

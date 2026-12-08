@@ -26,7 +26,7 @@ WALL_JS = """<script>
 </script>
 """
 # ===== Identity Shift Consult calendar for the pop-up on /nextsteps =====
-CONSULT_URL = ""   # paste the consult calendar's booking link here, e.g. https://<calendar domain>/widget/booking/XXXX
+CONSULT_URL = "https://go.chrisconder.com/widget/booking/9W09XD6sdaKz5cV71gZM"   # paste the consult calendar's booking link here, e.g. https://<calendar domain>/widget/booking/XXXX
 CONSULT_JS = """<script>
 /* Identity Shift: "Book A Quick Consult" opens a pop-up with the consult calendar (loaded only when opened) */
 (function(){
@@ -35,8 +35,8 @@ CONSULT_JS = """<script>
   var cal = m.querySelector('[data-consult-cal]'), loaded = false;
   function load(){ if (loaded) return; loaded = true;
     if (!URL) { cal.innerHTML = '<div class="an-modal-ph"><b>Consult calendar goes here</b><br>Add the calendar link to the page code.</div>'; return; }
-    var f = document.createElement('iframe'); f.src = URL; f.title = 'Book a quick consult'; f.setAttribute('scrolling','no'); f.id = 'consult-cal-' + Date.now(); cal.appendChild(f);
-    var s = document.createElement('script'); s.src = 'https://link.msgsndr.com/js/form_embed.js'; s.async = true; document.body.appendChild(s); }
+    var f = document.createElement('iframe'); f.src = URL; f.title = 'Book a quick consult'; f.setAttribute('scrolling','no'); f.setAttribute('allow','payment'); f.id = 'GwL1Lys44IiO3ULxdhpm_' + Date.now(); cal.appendChild(f);
+    var s = document.createElement('script'); s.src = 'https://go.chrisconder.com/js/form_embed.js'; s.async = true; document.body.appendChild(s); }
   function open(){ load(); m.hidden = false; m.setAttribute('aria-hidden','false'); document.documentElement.style.overflow = 'hidden'; }
   function close(){ m.hidden = true; m.setAttribute('aria-hidden','true'); document.documentElement.style.overflow = ''; }
   document.querySelectorAll('[data-consult-open]').forEach(function(b){ b.addEventListener('click', open); });
@@ -64,6 +64,8 @@ css, body = page_parts(SRC + '/audit-confirmed.html'); body = common(body)
 out['22-audit-confirmed.html'] = block(css, body, name='Identity Audit confirmed page') + WALL_JS + BANNER_CSS
 css, body = page_parts(SRC + '/audit-next-steps.html'); body = common(body)
 out['23-audit-next-steps.html'] = block(css, body, name='Identity Audit next steps page (not a fit yet)') + CONSULT_JS
+css, body = page_parts(SRC + '/audit-next-steps-general.html'); body = common(body)
+out['24-next-steps-general.html'] = block(css, body, name='Next steps page, GENERAL version (saved for the future general booking funnel)') + CONSULT_JS
 for k, v in out.items():
     open(OUT + '/blocks/' + k, 'w').write(v); print(k, len(v)//1024, 'KB')
 mock_cal = '''<div class="is-page"><section style="padding:10px 0 10px"><div class="wrap"><div style="max-width:760px;margin:0 auto;background:#fff;border:1px solid #D6D3D6;border-radius:24px;padding:34px 30px;text-align:center;font:15px Poppins,sans-serif;color:#635D5C;box-shadow:0 30px 70px -40px rgba(12,9,13,.35)"><b style="display:block;color:#0C090D;font:700 22px Barlow,sans-serif;margin-bottom:8px">Your GoHighLevel Calendar Goes Here</b>Name, phone, email and the screening questions first. Qualified people pick a time and land on /confirmed. Everyone else goes to /nextsteps.<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;max-width:420px;margin:22px auto 0">''' + ''.join('<span style="aspect-ratio:1;border-radius:10px;background:%s"></span>' % ('#F3BE53' if i in (9,10,16) else '#EBEAEB') for i in range(21)) + '''</div></div></div></section></div>'''

@@ -632,6 +632,7 @@
 .is-page .ac-close-card img{height:58px;width:auto;margin:18px auto 0;display:block}
 .is-page .an-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1040px;margin:0 auto}
 .is-page .an-opt{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 24px;box-shadow:0 20px 50px -36px rgba(12,9,13,.3)}
+.is-page .an-opts.an-two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}
 .is-page .an-opt.main{border-color:rgba(243,190,83,.7);box-shadow:0 26px 70px -32px rgba(201,168,76,.55)}
 .is-page .an-opt .tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:#0C090D;color:#F3BE53;border-radius:999px;padding:5px 11px}
 .is-page .an-opt h3{font-size:22px;margin-top:16px;line-height:1.2}
@@ -665,10 +666,9 @@
 
 <section class="ac-steps-sec" style="padding-bottom:100px!important">
   <div class="wrap">
-    <div class="an-opts">
+    <div class="an-opts an-two">
       <div class="an-opt main sr"><span class="tag">Recommended</span><h3>Talk It Through With My Team</h3><p>A short Identity Shift&trade; Consult to look at where you are and the right next step for you. No pressure, no pitch.</p><button type="button" class="btn" data-consult-open>Book A Quick Consult</button></div>
       <div class="an-opt sr"><span class="tag">$17</span><h3>Start The 3-Day Identity Shift&trade; Challenge</h3><p>A step-by-step mini course and private community to start shifting your identity this week.</p><a class="btn ghost" href="https://skool.com/identity-shifting" target="_blank" rel="noopener">Start The Challenge</a></div>
-      <div class="an-opt sr"><span class="tag">Free</span><h3>Join The Next Live Masterclass</h3><p>Discover what's keeping you stuck and how identity shifting helps you break through. Live every week.</p><a class="btn ghost" href="https://chrisconder.com/masterclass">Save My Free Seat</a></div>
     </div>
     <div class="an-modal" id="an-consult" hidden aria-hidden="true">
       <div class="an-modal-bg" data-consult-close></div>
@@ -854,13 +854,13 @@
 <script>
 /* Identity Shift: "Book A Quick Consult" opens a pop-up with the consult calendar (loaded only when opened) */
 (function(){
-  var URL = '';
+  var URL = 'https://go.chrisconder.com/widget/booking/9W09XD6sdaKz5cV71gZM';
   var m = document.getElementById('an-consult'); if (!m) return;
   var cal = m.querySelector('[data-consult-cal]'), loaded = false;
   function load(){ if (loaded) return; loaded = true;
     if (!URL) { cal.innerHTML = '<div class="an-modal-ph"><b>Consult calendar goes here</b><br>Add the calendar link to the page code.</div>'; return; }
-    var f = document.createElement('iframe'); f.src = URL; f.title = 'Book a quick consult'; f.setAttribute('scrolling','no'); f.id = 'consult-cal-' + Date.now(); cal.appendChild(f);
-    var s = document.createElement('script'); s.src = 'https://link.msgsndr.com/js/form_embed.js'; s.async = true; document.body.appendChild(s); }
+    var f = document.createElement('iframe'); f.src = URL; f.title = 'Book a quick consult'; f.setAttribute('scrolling','no'); f.setAttribute('allow','payment'); f.id = 'GwL1Lys44IiO3ULxdhpm_' + Date.now(); cal.appendChild(f);
+    var s = document.createElement('script'); s.src = 'https://go.chrisconder.com/js/form_embed.js'; s.async = true; document.body.appendChild(s); }
   function open(){ load(); m.hidden = false; m.setAttribute('aria-hidden','false'); document.documentElement.style.overflow = 'hidden'; }
   function close(){ m.hidden = true; m.setAttribute('aria-hidden','true'); document.documentElement.style.overflow = ''; }
   document.querySelectorAll('[data-consult-open]').forEach(function(b){ b.addEventListener('click', open); });

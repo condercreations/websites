@@ -1,6 +1,6 @@
 /* /offer: calendar embedded in the page. Let it grow with the form, keep Continue under the last field, trim the built-in empty space. */
 .appointment_widgets--revamp--booking{height:auto!important;min-height:0!important;flex-direction:column!important}
-.appointment_widgets--revamp--inner.direct-widget{height:auto!important;min-height:0!important;max-height:none!important;margin:0!important}
+.appointment_widgets--revamp--inner.direct-widget{height:auto!important;min-height:0!important;max-height:none!important;margin:0 auto!important}
 .hl-app.appointment_widgets-xl--revamp{padding:0!important}
 html body .appointment_widgets-xl--revamp .appointment_widgets--revamp--booking .appointment_widgets--revamp--steps.step-form.full-width,html body .appointment_widgets--revamp--booking .appointment_widgets--revamp--steps.step-form{margin:0!important;padding:10px 20px 0!important;max-height:none!important;height:auto!important;overflow:visible!important}
 html body .appointment_widgets--revamp--container{height:auto!important;max-height:none!important}
