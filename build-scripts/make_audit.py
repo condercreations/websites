@@ -75,10 +75,11 @@ CSS = """
 @media(max-width:620px){.ab-cta .btn{min-width:0;width:100%}}
 
 .ab-faces{text-align:center}
-.ab-faces img{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
-.ab-faces p{margin-top:14px;font-size:16px;font-weight:500;color:var(--ink)}
+.ab-faces img{display:block;width:100%;max-width:340px;height:auto;margin:0 auto;opacity:.95}
+@media(max-width:620px){.ab-faces img{max-width:270px}}
+.ab-faces p{margin-top:12px;font-size:15px;font-weight:500;color:var(--ink)}
 .ab-faces .ab-stars{margin-top:8px;justify-content:center;gap:2px}
-.ab-faces .ab-stars i{background:none;width:auto;height:auto;color:#F3BE53;font-size:24px;line-height:1}
+.ab-faces .ab-stars i{background:none;width:auto;height:auto;color:#F3BE53;font-size:20px;line-height:1}
 /* confirmed */
 .ac-video{max-width:860px;margin:30px auto 0}
 .ac-video-lab{display:flex;justify-content:center;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
@@ -167,6 +168,7 @@ OFFER = [
  ('Private Kickoff Call With Chris', 'A one-on-one session to set your vision and personalize your approach.'),
  ('Private Graduation Call With Chris', 'A one-on-one session to review your results and map your next steps.'),
  ('2027 Battle Plan Workshop', 'A live workshop to design your vision, goals and execution plan for 2027.'),
+ ('Save Up To 20%', 'Exclusive attendee pricing. Savings depend on how you choose to pay.'),
  ('Easy Pay Options', 'Flexible payment options, exclusive to masterclass attendees.'),
 ]
 offer_html = ''.join('<li><i>' + CHECK + '</i><div><b>%s</b><span>%s</span></div></li>' % o for o in OFFER)
