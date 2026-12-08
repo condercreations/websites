@@ -829,6 +829,29 @@
   put(); document.addEventListener('DOMContentLoaded',put); setTimeout(put,1500);
 })();
 </script>
+<style>
+/* /offer: calendar embedded in the page. Let it grow with the form, keep Continue under the last field, trim the built-in empty space. */
+.appointment_widgets--revamp--booking{height:auto!important;min-height:0!important;flex-direction:column!important}
+.appointment_widgets--revamp--inner.direct-widget{height:auto!important;min-height:0!important;max-height:none!important;margin:0!important}
+.hl-app.appointment_widgets-xl--revamp{padding:0!important}
+html body .appointment_widgets-xl--revamp .appointment_widgets--revamp--booking .appointment_widgets--revamp--steps.step-form.full-width,html body .appointment_widgets--revamp--booking .appointment_widgets--revamp--steps.step-form{margin:0!important;padding:10px 20px 0!important;max-height:none!important;height:auto!important;overflow:visible!important}
+html body .appointment_widgets--revamp--container{height:auto!important;max-height:none!important}
+.widgets-action-buttons{position:static!important;inset:auto!important;width:100%!important;max-width:850px!important;margin:0 auto 30px!important;padding:0 20px!important;box-sizing:border-box!important;display:flex!important;justify-content:center!important}
+.widgets-action-buttons .btn-schedule,.widgets-action-buttons #schedule-meeting-button{width:auto!important;min-width:300px!important;max-width:100%!important;padding-left:48px!important;padding-right:48px!important}
+/* full-width top banner even when GoHighLevel's section is not full width */
+.is-page .ab-banner{margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important}
+.is-page:has(.ab-banner){overflow-x:visible!important}
+html,body{overflow-x:hidden}
+html body .appointment_widgets--revamp--container{justify-content:center!important}
+html body .appointment_widgets-xl--revamp .appointment_widgets--revamp--booking .appointment_widgets--revamp--steps.step-form.full-width{width:100%!important;max-width:850px!important;margin:0 auto!important;padding:10px 20px 0!important}
+#_builder-form#_builder-form .fields-container.fields-container{padding:0!important}
+#_builder-form#_builder-form .form-field-wrapper:has(.form-builder--btn-submit){display:none!important}
+#_builder-form#_builder-form .form-field-wrapper:has(.option-radio):last-of-type,#_builder-form#_builder-form .form-field-wrapper{margin-bottom:16px!important}
+html body .appointment_widgets--revamp--steps .form-builder--btn-submit{display:none!important}
+
+#_builder-form#_builder-form label,#_builder-form#_builder-form .option-radio,#_builder-form#_builder-form .field-label,#_builder-form#_builder-form p{hyphens:none!important;-webkit-hyphens:none!important;word-break:normal!important;overflow-wrap:break-word!important}
+html body .appointment_widgets--revamp--steps h4.custom-form-title{padding-left:20px!important;margin-bottom:0!important}
+</style>
 <div class="is-page"><section style="padding:10px 0 10px"><div class="wrap"><div style="max-width:760px;margin:0 auto;background:#fff;border:1px solid #D6D3D6;border-radius:24px;padding:34px 30px;text-align:center;font:15px Poppins,sans-serif;color:#635D5C;box-shadow:0 30px 70px -40px rgba(12,9,13,.35)"><b style="display:block;color:#0C090D;font:700 22px Barlow,sans-serif;margin-bottom:8px">Your GoHighLevel Calendar Goes Here</b>Name, phone, email and the screening questions first. Qualified people pick a time and land on /confirmed. Everyone else goes to /nextsteps.<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;max-width:420px;margin:22px auto 0"><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#F3BE53"></span><span style="aspect-ratio:1;border-radius:10px;background:#F3BE53"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#F3BE53"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span></div></div></div></section></div><!-- Identity Shift funnel: Identity Audit booking page, PART 2 (goes BELOW the Calendar). Paste this whole block into one Custom Code element. -->
 <div class="is-page">
 <section class="ab-trust">

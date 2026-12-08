@@ -1,0 +1,21 @@
+/* /offer: calendar embedded in the page. Let it grow with the form, keep Continue under the last field, trim the built-in empty space. */
+.appointment_widgets--revamp--booking{height:auto!important;min-height:0!important;flex-direction:column!important}
+.appointment_widgets--revamp--inner.direct-widget{height:auto!important;min-height:0!important;max-height:none!important;margin:0!important}
+.hl-app.appointment_widgets-xl--revamp{padding:0!important}
+html body .appointment_widgets-xl--revamp .appointment_widgets--revamp--booking .appointment_widgets--revamp--steps.step-form.full-width,html body .appointment_widgets--revamp--booking .appointment_widgets--revamp--steps.step-form{margin:0!important;padding:10px 20px 0!important;max-height:none!important;height:auto!important;overflow:visible!important}
+html body .appointment_widgets--revamp--container{height:auto!important;max-height:none!important}
+.widgets-action-buttons{position:static!important;inset:auto!important;width:100%!important;max-width:850px!important;margin:0 auto 30px!important;padding:0 20px!important;box-sizing:border-box!important;display:flex!important;justify-content:center!important}
+.widgets-action-buttons .btn-schedule,.widgets-action-buttons #schedule-meeting-button{width:auto!important;min-width:300px!important;max-width:100%!important;padding-left:48px!important;padding-right:48px!important}
+/* full-width top banner even when GoHighLevel's section is not full width */
+.is-page .ab-banner{margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important}
+.is-page:has(.ab-banner){overflow-x:visible!important}
+html,body{overflow-x:hidden}
+html body .appointment_widgets--revamp--container{justify-content:center!important}
+html body .appointment_widgets-xl--revamp .appointment_widgets--revamp--booking .appointment_widgets--revamp--steps.step-form.full-width{width:100%!important;max-width:850px!important;margin:0 auto!important;padding:10px 20px 0!important}
+#_builder-form#_builder-form .fields-container.fields-container{padding:0!important}
+#_builder-form#_builder-form .form-field-wrapper:has(.form-builder--btn-submit){display:none!important}
+#_builder-form#_builder-form .form-field-wrapper:has(.option-radio):last-of-type,#_builder-form#_builder-form .form-field-wrapper{margin-bottom:16px!important}
+html body .appointment_widgets--revamp--steps .form-builder--btn-submit{display:none!important}
+
+#_builder-form#_builder-form label,#_builder-form#_builder-form .option-radio,#_builder-form#_builder-form .field-label,#_builder-form#_builder-form p{hyphens:none!important;-webkit-hyphens:none!important;word-break:normal!important;overflow-wrap:break-word!important}
+html body .appointment_widgets--revamp--steps h4.custom-form-title{padding-left:20px!important;margin-bottom:0!important}

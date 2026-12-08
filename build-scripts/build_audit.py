@@ -30,7 +30,7 @@ out = {}
 # /audit-book: split around GoHighLevel's calendar
 css, body = page_parts(SRC + '/audit-book.html'); body = common(body)
 a, b = body.split('<!--CALENDAR-->')
-out['20-audit-book-part1.html'] = block(css, a, name='Identity Audit booking page (masterclass attendees), PART 1 (goes ABOVE the Calendar)') + DATE_JS
+out['20-audit-book-part1.html'] = block(css, a, name='Identity Audit booking page (masterclass attendees), PART 1 (goes ABOVE the Calendar)') + DATE_JS + '<style>\n' + open(SP + '/offer_fix.css').read() + '</style>\n'
 out['21-audit-book-part2.html'] = block('', b, with_assets=False, name='Identity Audit booking page, PART 2 (goes BELOW the Calendar)')
 css, body = page_parts(SRC + '/audit-confirmed.html'); body = common(body)
 out['22-audit-confirmed.html'] = block(css, body, name='Identity Audit confirmed page') + WALL_JS
