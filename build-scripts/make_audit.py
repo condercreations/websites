@@ -229,7 +229,8 @@ def q(t, i):
         ' hide' if i >= 9 else '', av, H.escape(t['name']), qt, ''.join('<p>%s</p>' % H.escape(p) for p in body if p.strip()))
 wall = '<div class="ac-wall" id="ac-wall">' + ''.join(q(t, i) for i, t in enumerate(items)) + '</div>' + ('<div class="ac-more"><button type="button" id="ac-more">Show All Testimonials</button></div>' if len(items) > 9 else '')
 
-conf = '''<div class="ab-banner">Your <span class="ab-gold">Exclusive Attendee Offer</span> Is Reserved For Your Call</div>
+conf = '''<style>/* VIDEO HIDDEN FOR LAUNCH: delete this line to bring the video back */ .ac-video{display:none!important}</style>
+<div class="ab-banner">Your <span class="ab-gold">Exclusive Attendee Offer</span> Is Reserved For Your Call</div>
 
 <section class="hero ab-hero">
   <div class="wrap">
