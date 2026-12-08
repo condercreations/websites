@@ -552,6 +552,7 @@
 .is-page .ab-offer-card{padding:30px 20px 24px;border-radius:22px}
 .is-page .ab-guar{flex-direction:column;align-items:center;text-align:center;padding:24px 20px}}
 .is-page .ab-gold{color:#F3BE53;font-weight:inherit}
+.is-page .ab-hero.ab-wide .lede{max-width:680px}
 .is-page .ab-banner.ab-plain{display:block;padding:12px 16px}
 .is-page .ab-trust .ab-cd{margin-top:34px}
 .is-page .ab-offer-note{position:relative;margin:20px 0 0;font-size:14px;line-height:1.6;color:rgba(255,255,255,.75);border-top:1px solid rgba(255,255,255,.14);padding-top:18px}
@@ -658,7 +659,7 @@
 <div class="is-page">
 <div class="ab-banner">Masterclass Attendees Only: <b>Only For The Next 8 People Who Join</b></div>
 
-<section class="hero ab-hero">
+<section class="hero ab-hero ab-wide">
   <div class="wrap">
     <div class="eyebrow sr">For <span data-mc-date>Tuesday's</span> Masterclass Attendees</div>
     <h1 class="sr">Book Your Identity Audit&trade; And <em>Lock In Your Exclusive Bonuses</em></h1>
@@ -831,17 +832,32 @@
 })();
 </script>
 <script>
-/* Identity Shift: fill in the most recent Tuesday masterclass date, shown in the visitor's own time zone */
+/* Identity Shift /offer: the offer belongs to the most recent Tuesday masterclass, switching at midnight Central on
+   masterclass day. The bonuses expire 7 days after that masterclass (next Tuesday, 7 PM Central). Shown in the
+   visitor's own time zone. Nothing to change by hand: it rolls over every week. */
 (function(){
   var tz='America/Chicago', fmt=new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23',weekday:'short'});
   function parts(t){var o={};fmt.formatToParts(new Date(t)).forEach(function(p){o[p.type]=p.value;});return o;}
   function wallToUtc(y,mo,d,h,mi){var target=Date.UTC(y,mo,d,h,mi),g=target;for(var i=0;i<3;i++){var p=parts(g);g+=target-Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second);}return g;}
-  var p=parts(Date.now()), wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[p.weekday], back=(wd-2+7)%7;
-  var st=wallToUtc(+p.year,+p.month-1,+p.day-back,19,0); if(st>Date.now()) st=wallToUtc(+p.year,+p.month-1,+p.day-back-7,19,0); // the masterclass they attended has already started
-  var start=new Date(st);
-  var day=start.toLocaleDateString('en-US',{weekday:'long'}), s=start.toLocaleDateString('en-US',{month:'short',day:'numeric'}), l=start.toLocaleDateString('en-US',{month:'long',day:'numeric'});
-  function put(){document.querySelectorAll('.is-page [data-mc-date]').forEach(function(e){e.textContent=day+', '+s;});document.querySelectorAll('.is-page [data-mc-date-long]').forEach(function(e){e.textContent=day+', '+l+'’s';});}
-  put(); document.addEventListener('DOMContentLoaded',put); setTimeout(put,1500);
+  var mc, ends;
+  function compute(){
+    var p=parts(Date.now()), wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[p.weekday], back=(wd-2+7)%7;
+    mc=wallToUtc(+p.year,+p.month-1,+p.day-back,19,0);          // this week's masterclass (from midnight Tuesday on)
+    ends=wallToUtc(+p.year,+p.month-1,+p.day-back+7,19,0);      // offer ends next Tuesday 7 PM Central
+  }
+  function pad(n){return (n<10?'0':'')+n;}
+  function put(){
+    var d=new Date(mc), day=d.toLocaleDateString('en-US',{weekday:'long'}), s=d.toLocaleDateString('en-US',{month:'short',day:'numeric'}), l=d.toLocaleDateString('en-US',{month:'long',day:'numeric'});
+    document.querySelectorAll('.is-page [data-mc-date]').forEach(function(e){e.textContent=day+', '+s;});
+    document.querySelectorAll('.is-page [data-mc-date-long]').forEach(function(e){e.textContent=day+', '+l+'’s';});
+  }
+  function tick(){
+    if(Date.now()>=ends) compute();
+    var x=Math.max(0,Math.floor((ends-Date.now())/1000)), v={d:pad(Math.floor(x/86400)),h:pad(Math.floor(x%86400/3600)),m:pad(Math.floor(x%3600/60)),s:pad(x%60)};
+    document.querySelectorAll('.is-page [data-ocd]').forEach(function(e){var t=v[e.getAttribute('data-ocd')]; if(e.textContent!==t) e.textContent=t;});
+    put();
+  }
+  compute(); tick(); setInterval(tick,1000);
 })();
 </script>
 <style>

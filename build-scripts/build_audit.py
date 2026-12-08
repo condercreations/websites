@@ -6,17 +6,32 @@ src2 = src[src.index('# ---------- previews'):]
 exec(src2[:src2.index('mock_form')])                   # preview()
 
 DATE_JS = r"""<script>
-/* Identity Shift: fill in the most recent Tuesday masterclass date, shown in the visitor's own time zone */
+/* Identity Shift /offer: the offer belongs to the most recent Tuesday masterclass, switching at midnight Central on
+   masterclass day. The bonuses expire 7 days after that masterclass (next Tuesday, 7 PM Central). Shown in the
+   visitor's own time zone. Nothing to change by hand: it rolls over every week. */
 (function(){
   var tz='America/Chicago', fmt=new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23',weekday:'short'});
   function parts(t){var o={};fmt.formatToParts(new Date(t)).forEach(function(p){o[p.type]=p.value;});return o;}
   function wallToUtc(y,mo,d,h,mi){var target=Date.UTC(y,mo,d,h,mi),g=target;for(var i=0;i<3;i++){var p=parts(g);g+=target-Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second);}return g;}
-  var p=parts(Date.now()), wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[p.weekday], back=(wd-2+7)%7;
-  var st=wallToUtc(+p.year,+p.month-1,+p.day-back,19,0); if(st>Date.now()) st=wallToUtc(+p.year,+p.month-1,+p.day-back-7,19,0); // the masterclass they attended has already started
-  var start=new Date(st);
-  var day=start.toLocaleDateString('en-US',{weekday:'long'}), s=start.toLocaleDateString('en-US',{month:'short',day:'numeric'}), l=start.toLocaleDateString('en-US',{month:'long',day:'numeric'});
-  function put(){document.querySelectorAll('.is-page [data-mc-date]').forEach(function(e){e.textContent=day+', '+s;});document.querySelectorAll('.is-page [data-mc-date-long]').forEach(function(e){e.textContent=day+', '+l+'’s';});}
-  put(); document.addEventListener('DOMContentLoaded',put); setTimeout(put,1500);
+  var mc, ends;
+  function compute(){
+    var p=parts(Date.now()), wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[p.weekday], back=(wd-2+7)%7;
+    mc=wallToUtc(+p.year,+p.month-1,+p.day-back,19,0);          // this week's masterclass (from midnight Tuesday on)
+    ends=wallToUtc(+p.year,+p.month-1,+p.day-back+7,19,0);      // offer ends next Tuesday 7 PM Central
+  }
+  function pad(n){return (n<10?'0':'')+n;}
+  function put(){
+    var d=new Date(mc), day=d.toLocaleDateString('en-US',{weekday:'long'}), s=d.toLocaleDateString('en-US',{month:'short',day:'numeric'}), l=d.toLocaleDateString('en-US',{month:'long',day:'numeric'});
+    document.querySelectorAll('.is-page [data-mc-date]').forEach(function(e){e.textContent=day+', '+s;});
+    document.querySelectorAll('.is-page [data-mc-date-long]').forEach(function(e){e.textContent=day+', '+l+'’s';});
+  }
+  function tick(){
+    if(Date.now()>=ends) compute();
+    var x=Math.max(0,Math.floor((ends-Date.now())/1000)), v={d:pad(Math.floor(x/86400)),h:pad(Math.floor(x%86400/3600)),m:pad(Math.floor(x%3600/60)),s:pad(x%60)};
+    document.querySelectorAll('.is-page [data-ocd]').forEach(function(e){var t=v[e.getAttribute('data-ocd')]; if(e.textContent!==t) e.textContent=t;});
+    put();
+  }
+  compute(); tick(); setInterval(tick,1000);
 })();
 </script>
 """

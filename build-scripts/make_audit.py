@@ -66,6 +66,7 @@ CSS = """
 }
 
 .ab-gold{color:#F3BE53;font-weight:inherit}
+.ab-hero.ab-wide .lede{max-width:680px}
 .ab-banner.ab-plain{display:block;padding:12px 16px}
 .ab-trust .ab-cd{margin-top:34px}
 .ab-offer-note{position:relative;margin:20px 0 0;font-size:14px;line-height:1.6;color:rgba(255,255,255,.75);border-top:1px solid rgba(255,255,255,.14);padding-top:18px}
@@ -188,11 +189,11 @@ OFFER = [
  ('Easy Pay Options', 'Flexible payment options, exclusive to masterclass attendees.'),
 ]
 offer_html = ''.join('<li><i>' + CHECK + '</i><div><b>%s</b><span>%s</span></div></li>' % o for o in OFFER)
-CD = '<div class="ab-cd sr"><div class="ab-cd-lab">Your Bonuses Expire In</div><div class="ab-cd-row">' + '<em>:</em>'.join('<div><b data-cd="%s">00</b><small>%s</small></div>' % x for x in [('d','Days'),('h','Hrs'),('m','Min'),('s','Sec')]) + '</div></div>'
+CD = '<div class="ab-cd sr"><div class="ab-cd-lab">Your Bonuses Expire In</div><div class="ab-cd-row">' + '<em>:</em>'.join('<div><b data-ocd="%s">00</b><small>%s</small></div>' % x for x in [('d','Days'),('h','Hrs'),('m','Min'),('s','Sec')]) + '</div></div>'
 
 book = '''<div class="ab-banner">Masterclass Attendees Only: <b>Only For The Next 8 People Who Join</b></div>
 
-<section class="hero ab-hero">
+<section class="hero ab-hero ab-wide">
   <div class="wrap">
     <div class="eyebrow sr">For <span data-mc-date>Tuesday's</span> Masterclass Attendees</div>
     <h1 class="sr">Book Your Identity Audit&trade; And <em>Lock In Your Exclusive Bonuses</em></h1>
