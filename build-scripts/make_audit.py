@@ -73,6 +73,12 @@ CSS = """
 .ab-cta{text-align:center;margin-top:30px}
 .ab-cta .btn{min-width:300px;color:#0C090D!important;text-decoration:none!important}
 @media(max-width:620px){.ab-cta .btn{min-width:0;width:100%}}
+
+.ab-faces{text-align:center}
+.ab-faces img{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
+.ab-faces p{margin-top:14px;font-size:16px;font-weight:500;color:var(--ink)}
+.ab-faces .ab-stars{margin-top:8px;justify-content:center;gap:2px}
+.ab-faces .ab-stars i{background:none;width:auto;height:auto;color:#F3BE53;font-size:24px;line-height:1}
 /* confirmed */
 .ac-video{max-width:860px;margin:30px auto 0}
 .ac-video-lab{display:flex;justify-content:center;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
@@ -179,8 +185,7 @@ book = '''<div class="ab-banner">Masterclass Attendees Only: <b>Only For The Nex
 <!--CALENDAR-->
 <section class="ab-trust">
   <div class="wrap">
-    <div class="ab-rating sr">''' + STAR5 + '''<b>Trusted By 100+ High Achievers</b></div>
-    <div class="ab-pills sr"><span>''' + PH('$1M+ [What Is This?]') + '''</span><span>100K+ Followers</span><span>$30M+ In Sales Closed</span></div>
+    <div class="ab-faces sr"><img src="''' + open('/tmp/claude-0/-home-user/6612cf9b-83e8-5d90-91d6-35c59c921b6a/scratchpad/faces_uri.txt').read() + '''" alt="Identity Shift clients" width="1001" height="98"><p>Trusted By High Achievers Since 2021</p>''' + STAR5 + '''</div>
     ''' + CD + '''
   </div>
 </section>
