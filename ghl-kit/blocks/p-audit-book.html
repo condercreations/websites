@@ -589,6 +589,34 @@
 .is-page .ab-after-cal{padding:30px 0 10px!important}
 .is-page .ab-after-cal .ab-guar{margin-top:0}
 .is-page .ab-trust-last{padding:34px 0 90px!important}
+.is-page .ab-hero.ab-hero-tight{padding:40px 0 6px!important}
+.is-page .ab-tl-sec{padding:26px 0 10px!important}
+.is-page .ab-tl-h{font-size:clamp(26px,3vw,34px)}
+.is-page .ab-tl.parts{max-width:820px;margin:26px auto 0;gap:12px}
+.is-page .ab-tl .parts-line{left:22px;top:23px;bottom:23px}
+.is-page .ab-tl .part{grid-template-columns:46px 1fr;gap:16px}
+.is-page .ab-tl .part-node{width:46px;height:46px;border-radius:14px;font-size:20px!important}
+.is-page .ab-tl .part-card{grid-template-columns:160px 1fr;border-radius:18px}
+.is-page .ab-tl .part-side{padding:16px 18px;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;text-align:left!important}
+.is-page .ab-tl .part-lab{font-size:11px!important;letter-spacing:.14em!important;margin:0!important}
+.is-page .ab-tl .part-body{padding:14px 22px}
+.is-page .ab-tl .part-body h3{font-size:18px;margin:0}
+.is-page .ab-tl .part-body p{font-size:14px;margin-top:3px;line-height:1.5}
+.is-page .ab-tl-note{max-width:620px;margin:18px auto 0;text-align:center;font-size:13.5px;color:var(--muted)}
+.is-page .ab-banner.ab-sticky{position:fixed;top:0;left:0;right:0;z-index:99999;margin:0!important;box-shadow:0 10px 30px -18px rgba(0,0,0,.6)}
+.is-page .ab-sticky-space{height:45px}
+@media(max-width:900px){.is-page .ab-tl .part-card{grid-template-columns:1fr}
+.is-page .ab-tl .part-side{padding:12px 18px 0!important;border:0!important;text-align:left!important;align-items:flex-start!important}
+.is-page .ab-tl .part-lab{text-align:left!important}
+.is-page .ab-tl .part-body{padding:4px 18px 14px}}
+@media(max-width:620px){.is-page .ab-tl .part{grid-template-columns:34px 1fr;gap:10px}
+.is-page .ab-tl .part-node{width:34px;height:34px;border-radius:11px;font-size:16px!important}
+.is-page .ab-tl .parts-line{left:16px;top:17px;bottom:17px}
+.is-page .ab-sticky-space{height:64px}}
+.is-page .ab-tl .part-card{grid-template-columns:1fr!important}
+.is-page .ab-tl.parts{margin-top:8px}
+.is-page .ab-hero-tight .ab-lede-short{margin-top:16px;max-width:none}
+.is-page .ab-hero-tight .ab-lede-short b{color:var(--ink);font-weight:600}
 .is-page .ac-video{max-width:860px;margin:30px auto 0}
 .is-page .ac-video-lab{display:flex;justify-content:center;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
 .is-page .ac-frame{aspect-ratio:16/9;border-radius:24px;background:#0C090D;display:grid;place-items:center;color:#9B9597;font-size:14px;box-shadow:0 40px 80px -40px rgba(0,0,0,.45)}
@@ -665,23 +693,33 @@
 .is-page .sr:not(.sr-on){opacity:1;transform:none}
 </style>
 <div class="is-page">
-<div class="ab-banner">Masterclass Attendees Only: <b>Only For The Next 8 People Who Join</b></div>
+<div class="ab-banner ab-sticky">Masterclass Attendees Only: <b>Only For The Next 8 People Who Join</b></div>
+<div class="ab-sticky-space" aria-hidden="true"></div>
 
-<section class="hero ab-hero ab-wide">
+<section class="hero ab-hero ab-hero-tight">
   <div class="wrap">
     <div class="eyebrow sr">For <span data-mc-date>Tuesday's</span> Masterclass Attendees</div>
     <h1 class="sr">Book Your Identity Audit&trade; And <em>Lock In Your Exclusive Bonuses</em></h1>
-    <p class="lede sr"><b>Only for people who attended <span data-mc-date-long>Tuesday's</span> live Masterclass.</b> The next 8 people to book a call and join get 10 extra months of Identity Shift&trade; free, private one-on-one calls with Chris and more. Once the spots are gone, so are the bonuses.</p>
+    <p class="lede sr ab-lede-short"><b>Only for the next 8 people to book a call and join.</b></p>
   </div>
 </section>
-<section class="ab-offer ab-offer-first">
+<section class="learn ab-tl-sec">
   <div class="wrap">
-    <div class="ab-offer-card sr">
-      <div class="eyebrow">Masterclass Attendees Only</div>
-      <h2>Your Exclusive <em>Bonuses</em></h2>
-      <ul class="ab-offer-list"><li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i><div><b>12 Months Of Access</b><span>10 additional months of Identity Shift&trade; free, 12 months total.</span></div></li><li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i><div><b>Private Kickoff Call With Chris</b><span>A one-on-one session to set your vision and personalize your approach.</span></div></li><li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i><div><b>Private Graduation Call With Chris</b><span>A one-on-one session to review your results and map your next steps.</span></div></li><li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i><div><b>2027 Battle Plan Workshop</b><span>A live workshop to design your vision, goals and execution plan for 2027.</span></div></li><li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i><div><b>Save Up To 20%</b><span>Exclusive attendee pricing. Savings depend on how you choose to pay.</span></div></li><li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i><div><b>Easy Pay Options</b><span>Flexible payment options, exclusive to masterclass attendees.</span></div></li></ul>
-      <p class="ab-offer-note">      <p class="ab-offer-note"><b>Heads up:</b> these bonuses are only for people who attended this Masterclass. They aren't available on regular calls, and they end when all 8 spots are filled or when the timer runs out, whichever comes first.</p>
+    <div class="parts ab-tl"><div class="parts-line"><i></i></div>
+      <div class="part sr"><div class="part-node">1</div><div class="part-card">
+        <div class="part-body"><h3>12 Months Of Access</h3><p>10 extra months of Identity Shift&trade; free, 12 months total.</p></div></div></div>
+      <div class="part sr"><div class="part-node">2</div><div class="part-card">
+        <div class="part-body"><h3>Kickoff Call With Chris</h3><p>Set your vision and personalize your approach, one-on-one.</p></div></div></div>
+      <div class="part sr"><div class="part-node">3</div><div class="part-card">
+        <div class="part-body"><h3>Graduation Call With Chris</h3><p>Review your results and map your next steps, one-on-one.</p></div></div></div>
+      <div class="part sr"><div class="part-node">4</div><div class="part-card">
+        <div class="part-body"><h3>2027 Battle Plan Workshop</h3><p>Design your vision, goals and execution plan for 2027.</p></div></div></div>
+      <div class="part sr"><div class="part-node">5</div><div class="part-card">
+        <div class="part-body"><h3>Save Up To 20%</h3><p>Exclusive attendee pricing. Savings depend on how you choose to pay.</p></div></div></div>
+      <div class="part sr"><div class="part-node">6</div><div class="part-card">
+        <div class="part-body"><h3>Easy Pay Options</h3><p>Flexible payment options, exclusive to masterclass attendees.</p></div></div></div>
     </div>
+    <p class="ab-tl-note sr">Only for this masterclass's attendees. Ends when all 8 spots are filled or the timer runs out, whichever comes first.</p>
     <div class="ab-cta ab-cta-first sr"><a class="btn btn-big" href="#book">Book My Identity Audit&trade;</a></div>
   </div>
 </section>
@@ -884,6 +922,7 @@
   compute(); tick(); setInterval(tick,1000);
 })();
 </script>
+<script>(function(){function f(){var b=document.querySelector('.is-page .ab-sticky'),s=document.querySelector('.is-page .ab-sticky-space');if(b&&s)s.style.height=b.offsetHeight+'px';}f();addEventListener('resize',f);setTimeout(f,800);})();</script>
 <style>
 /* /offer: calendar embedded in the page. Let it grow with the form, keep Continue under the last field, trim the built-in empty space. */
 .appointment_widgets--revamp--booking{height:auto!important;min-height:0!important;flex-direction:column!important}

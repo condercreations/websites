@@ -104,6 +104,30 @@ CSS = """
 .ab-after-cal{padding:30px 0 10px!important}
 .ab-after-cal .ab-guar{margin-top:0}
 .ab-trust-last{padding:34px 0 90px!important}
+
+.ab-hero.ab-hero-tight{padding:40px 0 6px!important}
+.ab-tl-sec{padding:26px 0 10px!important}
+.ab-tl-h{font-size:clamp(26px,3vw,34px)}
+.ab-tl.parts{max-width:820px;margin:26px auto 0;gap:12px}
+.ab-tl .parts-line{left:22px;top:23px;bottom:23px}
+.ab-tl .part{grid-template-columns:46px 1fr;gap:16px}
+.ab-tl .part-node{width:46px;height:46px;border-radius:14px;font-size:20px!important}
+.ab-tl .part-card{grid-template-columns:160px 1fr;border-radius:18px}
+.ab-tl .part-side{padding:16px 18px;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;text-align:left!important}
+.ab-tl .part-lab{font-size:11px!important;letter-spacing:.14em!important;margin:0!important}
+.ab-tl .part-body{padding:14px 22px}
+.ab-tl .part-body h3{font-size:18px;margin:0}
+.ab-tl .part-body p{font-size:14px;margin-top:3px;line-height:1.5}
+.ab-tl-note{max-width:620px;margin:18px auto 0;text-align:center;font-size:13.5px;color:var(--muted)}
+.ab-banner.ab-sticky{position:fixed;top:0;left:0;right:0;z-index:99999;margin:0!important;box-shadow:0 10px 30px -18px rgba(0,0,0,.6)}
+.ab-sticky-space{height:45px}
+@media(max-width:900px){.ab-tl .part-card{grid-template-columns:1fr}.ab-tl .part-side{padding:12px 18px 0!important;border:0!important;text-align:left!important;align-items:flex-start!important}.ab-tl .part-lab{text-align:left!important}.ab-tl .part-body{padding:4px 18px 14px}}
+@media(max-width:620px){.ab-tl .part{grid-template-columns:34px 1fr;gap:10px}.ab-tl .part-node{width:34px;height:34px;border-radius:11px;font-size:16px!important}.ab-tl .parts-line{left:16px;top:17px;bottom:17px}.ab-sticky-space{height:64px}}
+
+.ab-tl .part-card{grid-template-columns:1fr!important}
+.ab-tl.parts{margin-top:8px}
+.ab-hero-tight .ab-lede-short{margin-top:16px;max-width:none}
+.ab-hero-tight .ab-lede-short b{color:var(--ink);font-weight:600}
 /* confirmed */
 .ac-video{max-width:860px;margin:30px auto 0}
 .ac-video-lab{display:flex;justify-content:center;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
@@ -269,6 +293,55 @@ book_alt = '''<div class="ab-banner">Masterclass Attendees Only: <b>Only For The
 </section>
 '''
 
+book_alt2 = '''<div class="ab-banner ab-sticky">Masterclass Attendees Only: <b>Only For The Next 8 People Who Join</b></div>
+<div class="ab-sticky-space" aria-hidden="true"></div>
+
+<section class="hero ab-hero ab-hero-tight">
+  <div class="wrap">
+    <div class="eyebrow sr">For <span data-mc-date>Tuesday's</span> Masterclass Attendees</div>
+    <h1 class="sr">Book Your Identity Audit&trade; And <em>Lock In Your Exclusive Bonuses</em></h1>
+    <p class="lede sr ab-lede-short"><b>Only for the next 8 people to book a call and join.</b></p>
+  </div>
+</section>
+<section class="learn ab-tl-sec">
+  <div class="wrap">
+    <div class="parts ab-tl"><div class="parts-line"><i></i></div>
+      <div class="part sr"><div class="part-node">1</div><div class="part-card">
+        <div class="part-body"><h3>12 Months Of Access</h3><p>10 extra months of Identity Shift&trade; free, 12 months total.</p></div></div></div>
+      <div class="part sr"><div class="part-node">2</div><div class="part-card">
+        <div class="part-body"><h3>Kickoff Call With Chris</h3><p>Set your vision and personalize your approach, one-on-one.</p></div></div></div>
+      <div class="part sr"><div class="part-node">3</div><div class="part-card">
+        <div class="part-body"><h3>Graduation Call With Chris</h3><p>Review your results and map your next steps, one-on-one.</p></div></div></div>
+      <div class="part sr"><div class="part-node">4</div><div class="part-card">
+        <div class="part-body"><h3>2027 Battle Plan Workshop</h3><p>Design your vision, goals and execution plan for 2027.</p></div></div></div>
+      <div class="part sr"><div class="part-node">5</div><div class="part-card">
+        <div class="part-body"><h3>Save Up To 20%</h3><p>Exclusive attendee pricing. Savings depend on how you choose to pay.</p></div></div></div>
+      <div class="part sr"><div class="part-node">6</div><div class="part-card">
+        <div class="part-body"><h3>Easy Pay Options</h3><p>Flexible payment options, exclusive to masterclass attendees.</p></div></div></div>
+    </div>
+    <p class="ab-tl-note sr">Only for this masterclass's attendees. Ends when all 8 spots are filled or the timer runs out, whichever comes first.</p>
+    <div class="ab-cta ab-cta-first sr"><a class="btn btn-big" href="#book">Book My Identity Audit&trade;</a></div>
+  </div>
+</section>
+<section class="ab-trust ab-cd-sec">
+  <div class="wrap">
+    ''' + CD + '''
+  </div>
+  <div id="book"></div>
+</section>
+<!--CALENDAR-->
+<section class="ab-offer ab-after-cal">
+  <div class="wrap">
+    <div class="ab-guar sr"><div class="ab-guar-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><div><span class="ab-guar-tag">Our Guarantee</span><h3>The &ldquo;Money Where My Mouth Is&rdquo; Guarantee</h3><p>If you qualify, show up to your Identity Audit&trade;, and we decide we can't help you, I'll personally pay you <b>$25 for your time</b>.</p></div></div>
+  </div>
+</section>
+<section class="ab-trust ab-trust-last">
+  <div class="wrap">
+    <div class="ab-faces sr"><img src="''' + open('/tmp/claude-0/-home-user/6612cf9b-83e8-5d90-91d6-35c59c921b6a/scratchpad/faces_uri.txt').read() + '''" alt="Identity Shift clients" width="1001" height="98"><p>Trusted By High Achievers Since 2021</p>''' + STAR5 + '''</div>
+  </div>
+</section>
+'''
+
 # ---------------- /audit-confirmed ----------------
 P = {
  'brett': ('https://files.leadconnectorhq.com/file/6a24158cfc95b2454998ee86/brett-henry.png', 'Brett', '$60K &rarr; $100K+/Month', '50% 40%'),
@@ -400,6 +473,6 @@ nexts_general = '''<section class="hero ab-hero">
 </section>
 '''
 
-for fn, title, body in [('audit-book.html', 'Book Your Identity Audit', book), ('audit-confirmed.html', 'Your Call Is Booked', conf), ('audit-next-steps.html', 'Your Next Step', nexts), ('audit-next-steps-general.html', 'Your Next Step', nexts_general), ('audit-book-alt.html', 'Book Your Identity Audit', book_alt)]:
+for fn, title, body in [('audit-book.html', 'Book Your Identity Audit', book), ('audit-confirmed.html', 'Your Call Is Booked', conf), ('audit-next-steps.html', 'Your Next Step', nexts), ('audit-next-steps-general.html', 'Your Next Step', nexts_general), ('audit-book-alt.html', 'Book Your Identity Audit', book_alt), ('audit-book-alt2.html', 'Book Your Identity Audit', book_alt2)]:
     open(SRC + fn, 'w').write(page(title, body))
     print(fn, len(page(title, body)) // 1024, 'KB')
