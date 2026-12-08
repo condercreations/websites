@@ -522,6 +522,36 @@
 .is-page .ab-note svg{flex:0 0 22px;color:#C9A84C;margin-top:2px}
 .is-page .ab-note b{color:var(--ink)}
 .is-page .ab-ph{background:rgba(243,190,83,.28);border-radius:6px;padding:0 5px;color:#7A5410;font-weight:600}
+.is-page .ab-cd{margin:30px auto 0;text-align:center}
+.is-page .ab-cd-lab{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.is-page .ab-cd-row{display:inline-flex;align-items:center;gap:10px}
+.is-page .ab-cd-row div{min-width:78px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 10px 10px;box-shadow:0 16px 40px -28px rgba(12,9,13,.35)}
+.is-page .ab-cd-row b{display:block;font-family:'Barlow',sans-serif!important;font-size:38px;font-weight:700;line-height:1;color:var(--ink)}
+.is-page .ab-cd-row small{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.is-page .ab-cd-row em{font-style:normal;font-family:'Barlow',sans-serif!important;font-size:28px;font-weight:700;color:#C9A84C}
+.is-page .ab-offer{padding:40px 0 10px!important}
+.is-page .ab-offer-card{max-width:760px;margin:0 auto;border-radius:28px;padding:40px 40px 34px;background:linear-gradient(160deg,#6E6766 0%,#635D5C 45%,#4A4544 100%);color:#fff;box-shadow:0 40px 80px -40px rgba(0,0,0,.45);position:relative;overflow:hidden}
+.is-page .ab-offer-card::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 0%,rgba(243,190,83,.28),transparent 70%);pointer-events:none}
+.is-page .ab-offer-card h2{color:#fff;font-size:clamp(28px,3.2vw,38px);position:relative}
+.is-page .ab-offer-card .eyebrow{position:relative}
+.is-page .ab-offer-list{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-direction:column;gap:14px;position:relative}
+.is-page .ab-offer-list li{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px 18px}
+.is-page .ab-offer-list i{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:#F3BE53;color:#0C090D;display:grid;place-items:center;margin-top:2px}
+.is-page .ab-offer-list b{display:block;font-family:'Barlow',sans-serif!important;font-size:19px;font-weight:700;color:#fff}
+.is-page .ab-offer-list span{display:block;font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.78);margin-top:2px}
+.is-page .ab-guar{max-width:760px;margin:22px auto 0;display:flex;gap:18px;align-items:flex-start;background:linear-gradient(145deg,#FFFFFF,#FAF8F5);border:1px solid rgba(243,190,83,.6);border-radius:22px;padding:26px 28px;position:relative;overflow:hidden;box-shadow:0 26px 70px -30px rgba(201,168,76,.45)}
+.is-page .ab-guar::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,#C9A84C,#F5E6A8,#C9A84C,transparent)}
+.is-page .ab-guar-ic{flex:0 0 56px;height:56px;border-radius:16px;border:1px solid rgba(243,190,83,.45);background:linear-gradient(145deg,#FFFDF5,#F7EED3);color:#B8923A;display:grid;place-items:center}
+.is-page .ab-guar-tag{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#A8842F}
+.is-page .ab-guar h3{font-size:22px;line-height:1.2;margin-top:4px;background-image:linear-gradient(135deg,#B8923A 0%,#C9A84C 35%,#D9BC63 55%,#A8842F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.is-page .ab-guar p{color:var(--muted);font-size:15.5px;line-height:1.6;margin-top:6px}
+.is-page .ab-guar p b{color:var(--ink)}
+@media(max-width:620px){.is-page .ab-cd-row{gap:6px}
+.is-page .ab-cd-row div{min-width:64px;padding:10px 6px 8px}
+.is-page .ab-cd-row b{font-size:30px}
+.is-page .ab-cd-row em{font-size:22px}
+.is-page .ab-offer-card{padding:30px 20px 24px;border-radius:22px}
+.is-page .ab-guar{flex-direction:column;align-items:center;text-align:center;padding:24px 20px}}
 .is-page .ac-video{max-width:860px;margin:30px auto 0}
 .is-page .ac-video-lab{display:flex;justify-content:center;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
 .is-page .ac-frame{aspect-ratio:16/9;border-radius:24px;background:#0C090D;display:grid;place-items:center;color:#9B9597;font-size:14px;box-shadow:0 40px 80px -40px rgba(0,0,0,.45)}
@@ -597,13 +627,14 @@
 .is-page .sr:not(.sr-on){opacity:1;transform:none}
 </style>
 <div class="is-page">
-<div class="ab-banner">Masterclass Attendees Only: <b><span class="ab-ph">[Attendee Bonus]</span> For The Next <span class="ab-ph">[#]</span> People Who Book</b></div>
+<div class="ab-banner">Masterclass Attendees Only: <b>Only 8 Client Spots Available</b></div>
 
 <section class="hero ab-hero">
   <div class="wrap">
     <div class="eyebrow sr">For <span data-mc-date>Tuesday's</span> Masterclass Attendees</div>
-    <h1 class="sr">Book Your Identity Audit And <em>Lock In Your Bonus</em></h1>
-    <p class="lede sr"><b>Only for people who attended <span data-mc-date-long>Tuesday's</span> live Masterclass.</b> The next <span class="ab-ph">[#]</span> people to book get <span class="ab-ph">[Attendee Bonus]</span>. Once the spots are gone, so is the bonus.</p>
+    <h1 class="sr">Book Your Identity Audit&trade; And <em>Lock In Your Exclusive Bonuses</em></h1>
+    <p class="lede sr"><b>Only for people who attended <span data-mc-date-long>Tuesday's</span> live Masterclass.</b> Shift your identity in 30 days or less, and if you're one of the next 8 people to join, get 10 extra months of Identity Shift&trade; free plus private one-on-one calls with Chris. When the spots are gone or the timer hits zero, so are the bonuses.</p>
+    <div class="ab-cd sr"><div class="ab-cd-lab">Your Bonuses Expire In</div><div class="ab-cd-row"><div><b data-cd="d">00</b><small>Days</small></div><em>:</em><div><b data-cd="h">00</b><small>Hrs</small></div><em>:</em><div><b data-cd="m">00</b><small>Min</small></div><em>:</em><div><b data-cd="s">00</b><small>Sec</small></div></div></div>
   </div>
 </section>
 </div>
@@ -777,7 +808,8 @@
   function parts(t){var o={};fmt.formatToParts(new Date(t)).forEach(function(p){o[p.type]=p.value;});return o;}
   function wallToUtc(y,mo,d,h,mi){var target=Date.UTC(y,mo,d,h,mi),g=target;for(var i=0;i<3;i++){var p=parts(g);g+=target-Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second);}return g;}
   var p=parts(Date.now()), wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[p.weekday], back=(wd-2+7)%7;
-  var start=new Date(wallToUtc(+p.year,+p.month-1,+p.day-back,19,0));
+  var st=wallToUtc(+p.year,+p.month-1,+p.day-back,19,0); if(st>Date.now()) st=wallToUtc(+p.year,+p.month-1,+p.day-back-7,19,0); // the masterclass they attended has already started
+  var start=new Date(st);
   var day=start.toLocaleDateString('en-US',{weekday:'long'}), s=start.toLocaleDateString('en-US',{month:'short',day:'numeric'}), l=start.toLocaleDateString('en-US',{month:'long',day:'numeric'});
   function put(){document.querySelectorAll('.is-page [data-mc-date]').forEach(function(e){e.textContent=day+', '+s;});document.querySelectorAll('.is-page [data-mc-date-long]').forEach(function(e){e.textContent=day+', '+l+'’s';});}
   put(); document.addEventListener('DOMContentLoaded',put); setTimeout(put,1500);
@@ -785,15 +817,25 @@
 </script>
 <div class="is-page"><section style="padding:10px 0 10px"><div class="wrap"><div style="max-width:760px;margin:0 auto;background:#fff;border:1px solid #D6D3D6;border-radius:24px;padding:34px 30px;text-align:center;font:15px Poppins,sans-serif;color:#635D5C;box-shadow:0 30px 70px -40px rgba(12,9,13,.35)"><b style="display:block;color:#0C090D;font:700 22px Barlow,sans-serif;margin-bottom:8px">Your GoHighLevel Calendar Goes Here</b>Name, phone, email and the screening questions first. Qualified people pick a time and land on /audit-confirmed. Everyone else goes to /audit-next-steps.<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;max-width:420px;margin:22px auto 0"><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#F3BE53"></span><span style="aspect-ratio:1;border-radius:10px;background:#F3BE53"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#F3BE53"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span><span style="aspect-ratio:1;border-radius:10px;background:#EBEAEB"></span></div></div></div></section></div><!-- Identity Shift funnel: Identity Audit booking page, PART 2 (goes BELOW the Calendar). Paste this whole block into one Custom Code element. -->
 <div class="is-page">
+<section class="ab-offer">
+  <div class="wrap">
+    <div class="ab-offer-card sr">
+      <div class="eyebrow">Masterclass Attendees Only</div>
+      <h2>Your Exclusive <em>Masterclass Attendee Offer</em></h2>
+      <ul class="ab-offer-list"><li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i><div><b>12 Months Of Access</b><span>10 additional months of Identity Shift&trade; free, 12 months total.</span></div></li><li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i><div><b>Private Kickoff Call With Chris</b><span>A one-on-one session to set your vision and personalize your approach.</span></div></li><li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i><div><b>Private Graduation Call With Chris</b><span>A one-on-one session to review your results and map your next steps.</span></div></li><li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i><div><b>2027 Battle Plan Workshop</b><span>A live workshop to design your vision, goals and execution plan for 2027.</span></div></li><li><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i><div><b>Easy Pay Options</b><span>Flexible payment options, exclusive to masterclass attendees.</span></div></li></ul>
+    </div>
+    <div class="ab-guar sr"><div class="ab-guar-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><div><span class="ab-guar-tag">Our Guarantee</span><h3>The &ldquo;Money Where My Mouth Is&rdquo; Guarantee</h3><p>If you qualify, show up to your Identity Audit&trade;, and we decide we can't help you, I'll personally pay you <b>$25 for your time</b>.</p></div></div>
+  </div>
+</section>
 <section class="ab-trust">
   <div class="wrap">
-    <div class="ab-rating sr"><b>Excellent</b><span class="ab-stars" aria-label="5 stars"><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i></span>27 Five-Star Client Reviews</div>
-    <div class="ab-pills sr"><span>$60K &rarr; $100K+/Mo Client</span><span>$1.5M+ Closed In 10 Days</span><span>Founder, Identity Shift&trade;</span></div>
+    <div class="ab-rating sr"><span class="ab-stars" aria-label="5 stars"><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i></span><b>Trusted By 100+ High Achievers</b></div>
+    <div class="ab-pills sr"><span><span class="ab-ph">$1M+ [What Is This?]</span></span><span>100K+ Followers</span><span>$30M+ In Sales Closed</span></div>
   </div>
 </section>
 <section class="ab-heads">
   <div class="wrap">
-    <div class="ab-note sr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><div><b>Heads up:</b> this bonus is only for people who attended this Masterclass. It isn't offered on regular calls, and once the <span class="ab-ph">[#]</span> spots are taken, it's gone.</div></div>
+    <div class="ab-note sr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><div><b>Heads up:</b> this offer is only for people who attended this Masterclass. It isn't available on regular calls, and it ends when all 8 client spots are filled or when the timer runs out, whichever comes first.</div></div>
   </div>
 </section>
 

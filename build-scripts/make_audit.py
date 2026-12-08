@@ -34,6 +34,36 @@ CSS = """
 .ab-note svg{flex:0 0 22px;color:#C9A84C;margin-top:2px}
 .ab-note b{color:var(--ink)}
 .ab-ph{background:rgba(243,190,83,.28);border-radius:6px;padding:0 5px;color:#7A5410;font-weight:600}
+
+.ab-cd{margin:30px auto 0;text-align:center}
+.ab-cd-lab{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.ab-cd-row{display:inline-flex;align-items:center;gap:10px}
+.ab-cd-row div{min-width:78px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 10px 10px;box-shadow:0 16px 40px -28px rgba(12,9,13,.35)}
+.ab-cd-row b{display:block;font-family:'Barlow',sans-serif!important;font-size:38px;font-weight:700;line-height:1;color:var(--ink)}
+.ab-cd-row small{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.ab-cd-row em{font-style:normal;font-family:'Barlow',sans-serif!important;font-size:28px;font-weight:700;color:#C9A84C}
+.ab-offer{padding:40px 0 10px!important}
+.ab-offer-card{max-width:760px;margin:0 auto;border-radius:28px;padding:40px 40px 34px;background:linear-gradient(160deg,#6E6766 0%,#635D5C 45%,#4A4544 100%);color:#fff;box-shadow:0 40px 80px -40px rgba(0,0,0,.45);position:relative;overflow:hidden}
+.ab-offer-card::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 0%,rgba(243,190,83,.28),transparent 70%);pointer-events:none}
+.ab-offer-card h2{color:#fff;font-size:clamp(28px,3.2vw,38px);position:relative}
+.ab-offer-card .eyebrow{position:relative}
+.ab-offer-list{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-direction:column;gap:14px;position:relative}
+.ab-offer-list li{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px 18px}
+.ab-offer-list i{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:#F3BE53;color:#0C090D;display:grid;place-items:center;margin-top:2px}
+.ab-offer-list b{display:block;font-family:'Barlow',sans-serif!important;font-size:19px;font-weight:700;color:#fff}
+.ab-offer-list span{display:block;font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.78);margin-top:2px}
+.ab-guar{max-width:760px;margin:22px auto 0;display:flex;gap:18px;align-items:flex-start;background:linear-gradient(145deg,#FFFFFF,#FAF8F5);border:1px solid rgba(243,190,83,.6);border-radius:22px;padding:26px 28px;position:relative;overflow:hidden;box-shadow:0 26px 70px -30px rgba(201,168,76,.45)}
+.ab-guar::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,#C9A84C,#F5E6A8,#C9A84C,transparent)}
+.ab-guar-ic{flex:0 0 56px;height:56px;border-radius:16px;border:1px solid rgba(243,190,83,.45);background:linear-gradient(145deg,#FFFDF5,#F7EED3);color:#B8923A;display:grid;place-items:center}
+.ab-guar-tag{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#A8842F}
+.ab-guar h3{font-size:22px;line-height:1.2;margin-top:4px;background-image:linear-gradient(135deg,#B8923A 0%,#C9A84C 35%,#D9BC63 55%,#A8842F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ab-guar p{color:var(--muted);font-size:15.5px;line-height:1.6;margin-top:6px}
+.ab-guar p b{color:var(--ink)}
+@media(max-width:620px){
+  .ab-cd-row{gap:6px}.ab-cd-row div{min-width:64px;padding:10px 6px 8px}.ab-cd-row b{font-size:30px}.ab-cd-row em{font-size:22px}
+  .ab-offer-card{padding:30px 20px 24px;border-radius:22px}
+  .ab-guar{flex-direction:column;align-items:center;text-align:center;padding:24px 20px}
+}
 /* confirmed */
 .ac-video{max-width:860px;margin:30px auto 0}
 .ac-video-lab{display:flex;justify-content:center;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
@@ -117,25 +147,46 @@ PH = lambda t: '<span class="ab-ph">' + t + '</span>'
 BONUS = PH('[Attendee Bonus]')
 
 # ---------------- /audit-book (masterclass attendees) ----------------
-book = '''<div class="ab-banner">Masterclass Attendees Only: <b>''' + BONUS + ''' For The Next ''' + PH('[#]') + ''' People Who Book</b></div>
+OFFER = [
+ ('12 Months Of Access', '10 additional months of Identity Shift&trade; free, 12 months total.'),
+ ('Private Kickoff Call With Chris', 'A one-on-one session to set your vision and personalize your approach.'),
+ ('Private Graduation Call With Chris', 'A one-on-one session to review your results and map your next steps.'),
+ ('2027 Battle Plan Workshop', 'A live workshop to design your vision, goals and execution plan for 2027.'),
+ ('Easy Pay Options', 'Flexible payment options, exclusive to masterclass attendees.'),
+]
+offer_html = ''.join('<li><i>' + CHECK + '</i><div><b>%s</b><span>%s</span></div></li>' % o for o in OFFER)
+CD = '<div class="ab-cd sr"><div class="ab-cd-lab">Your Bonuses Expire In</div><div class="ab-cd-row">' + '<em>:</em>'.join('<div><b data-cd="%s">00</b><small>%s</small></div>' % x for x in [('d','Days'),('h','Hrs'),('m','Min'),('s','Sec')]) + '</div></div>'
+
+book = '''<div class="ab-banner">Masterclass Attendees Only: <b>Only 8 Client Spots Available</b></div>
 
 <section class="hero ab-hero">
   <div class="wrap">
     <div class="eyebrow sr">For <span data-mc-date>Tuesday's</span> Masterclass Attendees</div>
-    <h1 class="sr">Book Your Identity Audit And <em>Lock In Your Bonus</em></h1>
-    <p class="lede sr"><b>Only for people who attended <span data-mc-date-long>Tuesday's</span> live Masterclass.</b> The next ''' + PH('[#]') + ''' people to book get ''' + BONUS + '''. Once the spots are gone, so is the bonus.</p>
+    <h1 class="sr">Book Your Identity Audit&trade; And <em>Lock In Your Exclusive Bonuses</em></h1>
+    <p class="lede sr"><b>Only for people who attended <span data-mc-date-long>Tuesday's</span> live Masterclass.</b> Shift your identity in 30 days or less, and if you're one of the next 8 people to join, get 10 extra months of Identity Shift&trade; free plus private one-on-one calls with Chris. When the spots are gone or the timer hits zero, so are the bonuses.</p>
+    ''' + CD + '''
   </div>
 </section>
 <!--CALENDAR-->
+<section class="ab-offer">
+  <div class="wrap">
+    <div class="ab-offer-card sr">
+      <div class="eyebrow">Masterclass Attendees Only</div>
+      <h2>Your Exclusive <em>Masterclass Attendee Offer</em></h2>
+      <ul class="ab-offer-list">''' + offer_html + '''</ul>
+    </div>
+    <div class="ab-guar sr"><div class="ab-guar-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><div><span class="ab-guar-tag">Our Guarantee</span><h3>The &ldquo;Money Where My Mouth Is&rdquo; Guarantee</h3><p>If you qualify, show up to your Identity Audit&trade;, and we decide we can't help you, I'll personally pay you <b>$25 for your time</b>.</p></div></div>
+  </div>
+</section>
 <section class="ab-trust">
   <div class="wrap">
-    <div class="ab-rating sr"><b>Excellent</b>''' + STAR5 + '''27 Five-Star Client Reviews</div>
-    <div class="ab-pills sr"><span>$60K &rarr; $100K+/Mo Client</span><span>$1.5M+ Closed In 10 Days</span><span>Founder, Identity Shift&trade;</span></div>
+    <div class="ab-rating sr">''' + STAR5 + '''<b>Trusted By 100+ High Achievers</b></div>
+    <div class="ab-pills sr"><span>''' + PH('$1M+ [What Is This?]') + '''</span><span>100K+ Followers</span><span>$30M+ In Sales Closed</span></div>
   </div>
 </section>
 <section class="ab-heads">
   <div class="wrap">
-    <div class="ab-note sr">''' + ALERT + '''<div><b>Heads up:</b> this bonus is only for people who attended this Masterclass. It isn't offered on regular calls, and once the ''' + PH('[#]') + ''' spots are taken, it's gone.</div></div>
+    <div class="ab-note sr">''' + ALERT + '''<div><b>Heads up:</b> this offer is only for people who attended this Masterclass. It isn't available on regular calls, and it ends when all 8 client spots are filled or when the timer runs out, whichever comes first.</div></div>
   </div>
 </section>
 '''
@@ -164,7 +215,7 @@ def q(t, i):
         ' hide' if i >= 9 else '', av, H.escape(t['name']), qt, ''.join('<p>%s</p>' % H.escape(p) for p in body if p.strip()))
 wall = '<div class="ac-wall" id="ac-wall">' + ''.join(q(t, i) for i, t in enumerate(items)) + '</div>' + ('<div class="ac-more"><button type="button" id="ac-more">Show All Testimonials</button></div>' if len(items) > 9 else '')
 
-conf = '''<div class="ab-banner">Your <b>''' + BONUS + '''</b> Is Reserved For Your Call</div>
+conf = '''<div class="ab-banner">Your <b>Exclusive Attendee Offer</b> Is Reserved For Your Call</div>
 
 <section class="hero ab-hero">
   <div class="wrap">
@@ -206,7 +257,7 @@ conf = '''<div class="ab-banner">Your <b>''' + BONUS + '''</b> Is Reserved For Y
     <div class="ac-close-card sr">
       <h2>See You On The Call</h2>
       <p>We'll meet on Zoom at your selected time. Please show up on time, in a quiet room, with no distractions. I promise to do the same.</p>
-      <p class="strong">Your ''' + BONUS + ''' is held for this call only.</p>
+      <p class="strong">Your exclusive masterclass attendee offer is held for this call only.</p>
       <p>Talk soon,</p>
       <img src="assets/signature.png" alt="Chris Conder">
     </div>
@@ -226,7 +277,7 @@ nexts = '''<section class="hero ab-hero">
 <section class="ac-steps-sec" style="padding-bottom:100px!important">
   <div class="wrap">
     <div class="an-opts">
-      <div class="an-opt main sr"><span class="tag">Recommended</span><h3>Talk It Through With My Team</h3><p>A short ''' + PH('[Call Name]') + ''' to look at where you are and the right next step for you. No pressure, no pitch.</p><a class="btn" href="/consult-book">Book A ''' + PH('[Call Name]') + '''</a></div>
+      <div class="an-opt main sr"><span class="tag">Recommended</span><h3>Talk It Through With My Team</h3><p>A short Identity Shift&trade; Consult to look at where you are and the right next step for you. No pressure, no pitch.</p><a class="btn" href="/consult-book">Book My Identity Shift&trade; Consult</a></div>
       <div class="an-opt sr"><span class="tag">$17</span><h3>Start The 3-Day Identity Shift&trade; Challenge</h3><p>A step-by-step mini course and private community to start shifting your identity this week.</p><a class="btn ghost" href="/masterclass-upgrade">Start The Challenge</a></div>
       <div class="an-opt sr"><span class="tag">Free</span><h3>Join The Next Live Masterclass</h3><p>Discover what's keeping you stuck and how identity shifting helps you break through. Live every week.</p><a class="btn ghost" href="/masterclass">Save My Free Seat</a></div>
     </div>
