@@ -93,7 +93,7 @@ const TABS=[
  {id:'client',label:'Client Profile',path:'chrisconder.com/clients'},
  {id:'auditbook',label:'Audit booking (attendees)',path:'/offer'},
  {id:'auditconf',label:'Audit confirmed',path:'/confirmed'},
- {id:'auditnext',label:'Audit next steps',path:'/nextsteps'}
+ {id:'auditnext',label:'Audit next steps',path:'/next-steps'}
 ];
 const PASTE=`<li><b>Open the page in the funnel editor.</b> Delete any starter content so the page is empty.</li>
 <li><b>Set the page background</b> to <span class="path">#EBEAEB</span> and add one full-width section with its padding set to 0.</li>`;
@@ -144,7 +144,7 @@ const GUIDE={
  auditbook:`<h2>Identity Audit booking (masterclass attendees)</h2><p class="lead">Page path: <span class="path">/offer</span>. The masterclass CTA sends people here. Modeled on a short "book your call" page: the calendar is the page.</p>
   <ol class="steps">${PASTE}
   <li><b>Code element:</b> paste <b>Part 1</b>.</li>
-  <li><b>Under it, your Identity Audit Calendar element</b> (with the screening form). Qualified bookings redirect to <span class="path">/confirmed</span>; the "not a fit" answers redirect to <span class="path">/nextsteps</span>.</li>
+  <li><b>Under it, your Identity Audit Calendar element</b> (with the screening form). Qualified bookings redirect to <span class="path">/confirmed</span>; the "not a fit" answers redirect to <span class="path">/next-steps</span>.</li>
   <li><b>Code element:</b> paste <b>Part 2</b>.</li>
   <li><b>Header:</b> paste the <b>AEvent audience tracking</b> script (powers the "Visited Booking Page" audience).</li>
   <li><b>One placeholder left</b> (highlighted): what the "$1M+" stat in the trust strip refers to.</li></ol>
@@ -154,7 +154,7 @@ const GUIDE={
   <li><b>Code element:</b> paste the code below. Save.</li>
   <li><b>Send me the video link</b> for the 3-minute "watch this first" video, or tell me to hide it until it's ready.</li>
   <li><b>Booking workflow:</b> send a text that asks them to reply YES to confirm (step 02 on the page promises it).</li></ol>`,
- auditnext:`<h2>Identity Audit next steps</h2><p class="lead">Page path: <span class="path">/nextsteps</span>. Where the screening form sends people who aren't a fit yet.</p>
+ auditnext:`<h2>Identity Audit next steps</h2><p class="lead">Page path: <span class="path">/next-steps</span>. Where the screening form sends people who aren't a fit yet.</p>
   <ol class="steps">${PASTE}
   <li><b>Code element:</b> paste the code below. Save.</li>
   <li>"Book A Quick Consult" opens a <b>pop-up with your Identity Shift&trade; Consult calendar</b> (already connected). This page is also your consult booking page.</li><li>"Start The Challenge" goes to skool.com/identity-shifting.</li></ol><div class="note">The webinar version has two options. The <b>general version</b> (third button) adds "Join The Next Live Masterclass" and is saved for the future general booking funnel.</div>`,
