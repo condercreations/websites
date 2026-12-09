@@ -42,6 +42,7 @@ This repository holds all web work for Chris Conder (Conder Creations LLC): the 
 - Welcome videos for both confirmation pages (currently hidden: remove the `.vframe,.vnote{display:none}` line in `site-src/confirmation*.html` and rebuild). Higher-res timeline photos.
 - Optional: add `fbclid` Query field in AEvent registration settings for better Meta match quality.
 - Call booking flow: survey, disqualification page, booking page, call confirmation page.
+- Webinar slides: see `SLIDES.md` (brief for building the deck in the funnel style).
 - **Reminder for Chris:** when the booking flow is built, offer custom CSS styling for the GoHighLevel **calendar** (booking widget) and the **calendar form**, matching the brand (rounded fields, gold `#F3BE53` buttons, Barlow/Poppins). Same approach as `clients/client-form-custom.css`.
 
 ## Saving work
