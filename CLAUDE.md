@@ -27,10 +27,10 @@ This repository holds all web work for Chris Conder (Conder Creations LLC): the 
 - Opt-in reporting: Funnel Stats `/masterclass-upgrade` unique views ÷ `/masterclass` unique views; exact count = `webinar_registered` tag.
 - 7-day 100% money-back guarantee on the order bump (refunds via chris@chrisconder.com, no questions asked).
 - Steps: `/masterclass` → `/masterclass-upgrade` ($17 Identity Shift™ Challenge: 3-day mini course, private Skool community, replay, bonuses Reality Design Masterclass + Money Magnet Meditations™) → `/congrats-upgraded` (bought) or `/congrats-registered` (no thanks).
-- Hero pill: "Free Live Masterclass For High-Achievers Earning $5K+/Mo" (two set lines on phones).
+- Hero pill: "Free Live Masterclass For High Achievers Earning $5K+/Mo" (two set lines on phones).
 - Legal: one unbranded set at https://chrisconder.com/privacy and /terms (`legal-final/`), linked from every footer.
 
-- **Identity Audit pages (built Dec 2026):** attendee booking page `chrisconder.com/offer` (kit blocks 20/21), confirmed `chrisconder.com/confirmed` (22), not-a-fit `chrisconder.com/next-steps` (23). Offer: 8 spots per masterclass, switches to the new masterclass at midnight CT on Tuesday; countdown to the following Tuesday 7 PM CT; bonuses list, $25 "Money Where My Mouth Is" guarantee. Triage call = "Identity Shift™ Consult" at `/consult-book`.
+- **Identity Audit pages (built Dec 2026):** attendee booking page `chrisconder.com/offer` (kit blocks 20/21), confirmed `chrisconder.com/confirmed` (22), not-a-fit `chrisconder.com/next-steps` (23). Offer: 8 spots per masterclass, switches to the new masterclass at midnight CT on Tuesday; countdown to the following Tuesday 7 PM CT; bonuses list, $25 "Money Where My Mouth Is" guarantee. Triage call = "Identity Shift™ Consult", booked in a pop-up on `/next-steps` (no separate consult page).
 
 ## Personal site (chrisconder.com)
 
