@@ -74,8 +74,8 @@ FORCE = {
     "Fast-Forward to Today|I've been blessed": os.path.join(REPO, "site-src/assets/client-faces.png"),
     "STORY#2|But I kept getting in my own way": I("i-034-032.png"),
     "Identity Shifting Made Simple|Remember the Results Formula": I("i-039-037_a.png"),
-    "Meet Aaron|When I first met Aaron": I("i-040-039.png"),
-    "Meet Aaron|Throughout our time": I("i-040-039.png"),
+    "Meet Aaron|When I first met Aaron": os.path.join(REPO, "slides/aaron-pizza.jpg"),
+    "Meet Aaron|Throughout our time": os.path.join(REPO, "slides/aaron-pizza.jpg"),
     "Meet Aaron|He got into car sales": I("i-041-040.png"),
     "Meet Aaron|He got to the point": I("i-041-041.png"),
     "Meet Aaron|He even transformed": I("i-041-040.png"),
@@ -191,11 +191,16 @@ def pill_for():
         return "Q&A"
     return None
 
+link_on = False  # once the offer link is dropped, every slide shows it small at the bottom
+
 def add(spec):
     global pending_notes
     spec.setdefault("notes", [])
     spec["notes"] = pending_notes + spec["notes"]
     pending_notes = []
+    global link_on
+    if spec["t"] == "cta": link_on = True
+    if link_on and spec["t"] not in ("cta", "final"): spec["footer"] = True
     slides.append(spec)
 
 def clean(t):
@@ -624,7 +629,7 @@ def r_stack(spec):
     final = spec.get("final")
     cw = 7.3 if final else 10.4
     cx = 0.75 if final else (W - cw) / 2
-    card = rrect(s, cx, 1.05, cw, 6.0, fill=RGBColor(0x5C, 0x56, 0x55), name="Offer Card")
+    card = rrect(s, cx, 1.05, cw, 5.5 if spec.get("footer") and not final else 6.0, fill=RGBColor(0x5C, 0x56, 0x55), name="Offer Card")
     # gradient like the funnel offer card (#6E6766 -> #4A4544)
     card.fill.gradient(); card.fill.gradient_angle = 90
     st = card.fill.gradient_stops
@@ -698,8 +703,22 @@ R = {"title": r_title, "statement": r_statement, "domino": lambda sp: r_statemen
      "protocol": r_protocol, "stack": r_stack, "cta": r_cta, "logo": r_logo, "stat": r_stat,
      "guarantee": r_guarantee, "final": r_final}
 
+def link_footer(s):
+    """small gold link pill along the bottom of every slide after the link is dropped"""
+    w = 5.6
+    b = rrect(s, (W - w) / 2, 6.78, w, 0.48, fill=GOLD, radius=0.24, shad=False, name="Link Footer")
+    tf = b.text_frame; tf.margin_top = tf.margin_bottom = 0; tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    tf.word_wrap = False
+    p = tf.paragraphs[0]; p.alignment = PP_ALIGN.CENTER
+    r = p.add_run(); r.text = "Book Your Identity Audit™: "
+    r.font.name = BODY; r.font.bold = False; r.font.size = Pt(13); r.font.color.rgb = INK
+    r = p.add_run(); r.text = "chrisconder.com/offer"
+    r.font.name = BODY; r.font.bold = True; r.font.size = Pt(13); r.font.color.rgb = INK
+
 for sp in slides:
     R[sp["t"]](sp)
+    if sp.get("footer") and not sp.get("final"):
+        link_footer(prs.slides[len(prs.slides._sldIdLst) - 1])
 
 prs.core_properties.title = "Identity Shift™ Masterclass: Stop Getting In Your Own Way"
 prs.core_properties.author = "Chris Conder"
