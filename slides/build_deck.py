@@ -85,6 +85,8 @@ FORCE = {
     "Meet BJ|He already knew how to sell": I("i-055-057.png"),
     "Meet Dylan|He had the skills": I("i-030-030.png"),
     "The Cake Analogy|Quick question": I("i-048-047.png"),
+    "My Origin Story|By the time I was a teenager": os.path.join(REPO, "slides/chris-teen.png"),
+    "Core Component #1: The Identity Shift™ Accelerator|This is where I'm going to walk you": os.path.join(REPO, "slides/accelerator-video-still.png"),
     "The Mirror Principle|Stop waiting": I("i-045-044_a.png"),
     "Core Component #1: The Identity Shift™ Accelerator|First, you'll get access": I("i-060-058.png"),
     "Core Component #2: Your Vision → Results™ Playbook|Throughout the accelerator": I("i-061-059.png"),
@@ -92,11 +94,13 @@ FORCE = {
     "The Cake Analogy|We're going to find a recipe": I("i-049-048.png"),
     "A Real Example: Carrie|That's the identity": I("i-028-028_a.png"),
 }
+# from these sentences on, the photo stays up for the rest of the section
+STICKY_FROM = ("By the time I was a teenager", "This is where I'm going to walk you")
 # screenshots / graphics shown whole (contain) instead of cropped
 CONTAIN = {"i-007-002.png", "i-009-004.png", "i-013-008.png", "i-014-009.png", "i-017-011.png",
            "i-017-013.png", "i-018-014_a.png", "i-041-041.png", "i-049-048.png", "i-055-057.png",
            "i-060-058.png", "i-062-060.png", "i-027-027.png", "client-faces.png", "i-012-007.png",
-           "i-051-050.png", "i-052-052.png"}
+           "i-051-050.png", "i-052-052.png", "chris-teen.png", "accelerator-video-still.png"}
 MODELS = {"i-022-019_a.png", "i-023-021_a.png", "i-025-023_a.png", "i-026-025_a.png", "i-028-028_a.png",
           "i-036-033_a.png", "i-038-035_a.png", "i-039-037_a.png", "i-044-042_a.png", "i-045-044_a.png",
           "i-052-054_a.png"}
@@ -327,6 +331,8 @@ for kind, text in items:
     img = None
     if forced:
         cur = forced; img = cur
+        if any(t.startswith(x) for x in STICKY_FROM):
+            sticky = True; queue = []
     elif ann or sticky:
         is_show = ann.startswith("show") and "with" not in ann and "underneath" not in ann
         if (is_show or cur is None) and queue:
@@ -561,6 +567,9 @@ def r_photo(spec):
     s = new_slide()
     contain = spec.get("contain")
     pw, ph = (5.6, 5.9) if not contain else (6.0, 5.9)
+    _iw, _ih = Image.open(spec["img"]).size
+    if contain and _iw / _ih > 1.6:  # wide screenshots/video stills get a wide card
+        pw, ph = 7.3, 4.6
     picture(s, spec["img"], 0.75, (H - ph) / 2, pw, ph, mode="contain" if contain else "cover")
     tx = 0.75 + pw + 0.65; tw = W - tx - 0.75
     t = spec["text"]
