@@ -8,7 +8,7 @@ for f in glob.glob(SP + '/goodprev/*.html'):
     for pre, src, mid, alt in re.findall(IMG, open(f).read()):
         if src.startswith('data:image') and alt not in amap: amap[alt] = src
 print('known photos:', sorted(amap))
-for name in ['p-registration', 'p-orderbump', 'p-confirmation-bought', 'p-confirmation-nothanks', 'p-audit-book', 'p-audit-confirmed', 'p-audit-next-steps']:
+for name in ['p-registration', 'p-orderbump', 'p-confirmation-bought', 'p-confirmation-nothanks', 'p-audit-book', 'p-audit-confirmed', 'p-audit-next-steps', 'p-shift', 'p-training', 'p-success', 'p-next']:
     p = '/home/user/ghl-kit/blocks/%s.html' % name
     s = open(p).read()
     def rep(m):

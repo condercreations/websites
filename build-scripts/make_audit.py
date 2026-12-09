@@ -422,7 +422,7 @@ nexts = '''<section class="hero ab-hero">
   <div class="wrap">
     <div class="eyebrow sr">Thanks For Applying</div>
     <h1 class="sr">Here's Your Best <em>Next Step.</em></h1>
-    <p class="lede sr">Based on your answers, an Identity Audit isn't the right fit right now. That's not a no forever. It just means there's a better place to start, and here it is.</p>
+    <p class="lede sr">Based on your answers, an Identity Audit&trade; isn't the right fit right now. That's not a no forever. It just means there's a better place to start, and here it is.</p>
   </div>
 </section>
 
@@ -449,7 +449,7 @@ nexts_general = '''<section class="hero ab-hero">
   <div class="wrap">
     <div class="eyebrow sr">Thanks For Applying</div>
     <h1 class="sr">Here's Your Best <em>Next Step.</em></h1>
-    <p class="lede sr">Based on your answers, an Identity Audit isn't the right fit right now. That's not a no forever. It just means there's a better place to start, and here it is.</p>
+    <p class="lede sr">Based on your answers, an Identity Audit&trade; isn't the right fit right now. That's not a no forever. It just means there's a better place to start, and here it is.</p>
   </div>
 </section>
 

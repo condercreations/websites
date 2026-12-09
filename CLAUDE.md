@@ -30,6 +30,7 @@ This repository holds all web work for Chris Conder (Conder Creations LLC): the 
 - Hero pill: "Free Live Masterclass For High Achievers Earning $5K+/Mo" (two set lines on phones).
 - Legal: one unbranded set at https://chrisconder.com/privacy and /terms (`legal-final/`), linked from every footer.
 
+- **General booking funnel (rebuilt Dec 2026 in the audit style):** `/shift` short training + GHL form (kit 30/31), `/training` VSL + GHL calendar (32/33, holiday banner hard-coded: ends Dec 31), `/success` booked page with video, steps, calendar buttons from GHL appointment merge fields, FAQ (34), `/next` 3-option not-a-fit page replacing the old survey (35). Sources `site-src/book-*.html`, scripts `build-scripts/make_book.py` + `build_book.py`. Old live pages saved in `booking/old-live/`.
 - **Identity Audit pages (built Dec 2026):** attendee booking page `chrisconder.com/offer` (kit blocks 20/21), confirmed `chrisconder.com/confirmed` (22), not-a-fit `chrisconder.com/next-steps` (23). Offer: 8 spots per masterclass, switches to the new masterclass at midnight CT on Tuesday; countdown to the following Tuesday 7 PM CT; bonuses list, $25 "Money Where My Mouth Is" guarantee. Triage call = "Identity Shift™ Consult", booked in a pop-up on `/next-steps` (no separate consult page).
 
 ## Personal site (chrisconder.com)

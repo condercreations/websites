@@ -77,6 +77,10 @@ const PAGES={
   privacy:{prev:'blocks/p-legal-privacy.html',files:[['Copy privacy policy code','blocks/9-privacy.html']]},
   terms:{prev:'blocks/p-legal-terms.html',files:[['Copy terms code','blocks/10-terms.html']]},
   auditbook:{prev:'blocks/p-audit-book.html',files:[['Copy Part 1 (above the calendar)','blocks/20-audit-book-part1.html'],['Copy Part 2 (below the calendar)','blocks/21-audit-book-part2.html'],['Copy AEvent audience tracking','blocks/0c-aevent-audience-tracking.html'],['Bonus-card layout: Part 1','blocks/20-audit-book-part1-bonuscard.html'],['Bonus-card layout: Part 2','blocks/21-audit-book-part2-bonuscard.html'],['Original layout: Part 1','blocks/20-audit-book-part1-previous.html'],['Original layout: Part 2','blocks/21-audit-book-part2-previous.html']]},
+  bshift:{prev:'blocks/p-shift.html',files:[['Copy Part 1 (above the form)','blocks/30-shift-part1.html'],['Copy Part 2 (below the form)','blocks/31-shift-part2.html']]},
+  btraining:{prev:'blocks/p-training.html',files:[['Copy Part 1 (above the calendar)','blocks/32-training-part1.html'],['Copy Part 2 (below the calendar)','blocks/33-training-part2.html']]},
+  bsuccess:{prev:'blocks/p-success.html',files:[['Copy success page code','blocks/34-success.html']]},
+  bnext:{prev:'blocks/p-next.html',files:[['Copy next page code','blocks/35-next.html']]},
   auditconf:{prev:'blocks/p-audit-confirmed.html',files:[['Copy confirmed page code','blocks/22-audit-confirmed.html']]},
   auditnext:{prev:'blocks/p-audit-next-steps.html',files:[['Copy next steps page code','blocks/23-audit-next-steps.html'],['GENERAL version (saved for later)','blocks/24-next-steps-general.html']]},
   client:{prev:'blocks/p-client.html',files:[['Copy Part 1 (above the form)','blocks/11-client-part1.html'],['Copy Part 2 (below the form)','blocks/12-client-part2.html'],['Copy form CSS (form builder)','blocks/13-client-form.css']]}
@@ -93,7 +97,11 @@ const TABS=[
  {id:'client',label:'Client Profile',path:'chrisconder.com/clients'},
  {id:'auditbook',label:'Audit booking (attendees)',path:'/offer'},
  {id:'auditconf',label:'Audit confirmed',path:'/confirmed'},
- {id:'auditnext',label:'Audit next steps',path:'/next-steps'}
+ {id:'auditnext',label:'Audit next steps',path:'/next-steps'},
+ {id:'bshift',label:'Short training',path:'/shift'},
+ {id:'btraining',label:'Training',path:'/training'},
+ {id:'bsuccess',label:'Booked',path:'/success'},
+ {id:'bnext',label:'Not a fit',path:'/next'}
 ];
 const PASTE=`<li><b>Open the page in the funnel editor.</b> Delete any starter content so the page is empty.</li>
 <li><b>Set the page background</b> to <span class="path">#EBEAEB</span> and add one full-width section with its padding set to 0.</li>`;
@@ -158,6 +166,24 @@ const GUIDE={
   <ol class="steps">${PASTE}
   <li><b>Code element:</b> paste the code below. Save.</li>
   <li>"Book A Quick Consult" opens a <b>pop-up with your Identity Shift&trade; Consult calendar</b> (already connected). This page is also your consult booking page.</li><li>"Start The Challenge" goes to skool.com/identity-shifting.</li></ol><div class="note">The webinar version has two options. The <b>general version</b> (third button) adds "Join The Next Live Masterclass" and is saved for the future general booking funnel.</div>`,
+ bshift:`<h2>Short training</h2><p class="lead">Page path: <span class="path">/shift</span>. Short training video, what happens on the audit, then your form.</p>
+  <ol class="steps">${PASTE}
+  <li><b>Code element (Part 1):</b> paste Part 1. Save.</li>
+  <li><b>Form element:</b> keep your existing GoHighLevel form here (the one on /shift today). All "Book Your Free Identity Audit&trade;" buttons scroll to it.</li>
+  <li><b>Code element (Part 2):</b> paste Part 2 (FAQ). Save.</li></ol>`,
+ btraining:`<h2>Training</h2><p class="lead">Page path: <span class="path">/training</span>. Training video, client results, your calendar, then reviews.</p>
+  <ol class="steps">${PASTE}
+  <li><b>Code element (Part 1):</b> paste Part 1. Save.</li>
+  <li><b>Calendar element:</b> keep your existing calendar here. All buttons scroll to it.</li>
+  <li><b>Code element (Part 2):</b> paste Part 2 (reviews). Save.</li></ol><div class="note">The holiday banner (ends Dec 31, 13 of 15 spots) is written into Part 1. Remove or edit it when the special ends.</div>`,
+ bsuccess:`<h2>Booked</h2><p class="lead">Page path: <span class="path">/success</span>. Where the calendar sends people after they book.</p>
+  <ol class="steps">${PASTE}
+  <li><b>Code element:</b> paste the code below. Save.</li>
+  <li>The calendar buttons use GoHighLevel's appointment links. If GoHighLevel doesn't fill them in on the live page, the buttons hide and a line points people to their confirmation email.</li></ol>`,
+ bnext:`<h2>Not a fit</h2><p class="lead">Page path: <span class="path">/next</span>. Where people go when they aren't a fit for an audit: consult pop-up, $17 challenge or the next masterclass.</p>
+  <ol class="steps">${PASTE}
+  <li><b>Code element:</b> paste the code below. Save.</li>
+  <li>This replaces the survey that's on /next today. "Book A Quick Consult" opens the consult calendar in a pop-up.</li></ol>`,
  client:`<h2>Client Profile</h2><p class="lead">Page: <span class="path">chrisconder.com/clients</span>. Your Identity Shift&trade; client onboarding form, restyled.</p>
   <ol class="steps">
   <li><b>Open the <span class="path">/clients</span> page</b> in Sites &rarr; Websites. Remove the old design but <b>keep your form</b>.</li>
