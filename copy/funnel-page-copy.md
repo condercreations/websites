@@ -22,7 +22,7 @@ Everything written on every page of the funnel (and the related website and clie
 | Order bump | **$17 Identity Shift™ Challenge**, one-time: 3-Day Identity Shift™ Mini Course, Private Identity Shift™ Community (Skool), Full Masterclass Replay, Bonus: The Reality Design Masterclass ($1,000 value), Bonus: Money Magnet Meditations™ |
 | Funnel steps | `/masterclass` (register) → `/challenge` ($17 offer) → `/welcome` (bought) or `/registered` (no thanks) |
 | Next step after the webinar | Identity Audit™ application + call booking (pages in progress) |
-| Proof | 100K+ followers on social media · $30M+ in sales generated · 100+ entrepreneurs helped |
+| Proof | 100K+ social media audience · $30M+ in sales generated · 100+ entrepreneurs helped |
 
 ## Style Rules Used On The Pages
 
@@ -168,7 +168,7 @@ At 18, I was struggling with self-sabotage, insecurity, drug charges, and the pr
 Discovering identity shifting became a turning point in my life.
 Fast forward to now, I’ve collected over $1 million in cash, sold over $30 million in products and services, grown an audience of over 100,000 people, and transformed how I showed up in my life and business.
 Now I help entrepreneurs and professionals shift their identities so they can perform better, make more money, and have a greater impact.
-0K+ Followers On Social Media
+0K+ Social Media Audience
 $0M+ In Sales Generated
 0+ Entrepreneurs Helped
 
@@ -617,7 +617,7 @@ Who Am I?
 #### Hey, I’m Chris Conder
 
 I help entrepreneurs and professionals shift their identities so they can perform better, make more money, and have a greater impact.
-100K+ Followers On Social Media
+100K+ Social Media Audience
 $30M+ In Sales Generated
 100+ Entrepreneurs Helped
 
