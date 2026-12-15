@@ -23,7 +23,7 @@ CACHE = os.path.join(os.path.dirname(os.path.abspath(OUT)), "_imgcache")
 os.makedirs(CACHE, exist_ok=True)
 
 BG = RGBColor(0xEB, 0xEA, 0xEB); INK = RGBColor(0x0C, 0x09, 0x0D)
-GOLD = RGBColor(0xF3, 0xBE, 0x53); GOLD_D = RGBColor(0xB8, 0x92, 0x3A)
+GOLD = RGBColor(0xF3, 0xBE, 0x53); GOLD_D = GOLD  # brand gold #F3BE53 everywhere
 GRAY = RGBColor(0x63, 0x5D, 0x5C); LINE = RGBColor(0xD6, 0xD3, 0xD6)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
 HEAD, BODY = "Barlow", "Poppins"
