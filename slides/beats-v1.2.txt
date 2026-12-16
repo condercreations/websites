@@ -1,0 +1,855 @@
+# Identity Shift(TM) Masterclass deck V1.2: on-screen beats, built by build_deck_v2.py
+# Source: Identity-Shift-Masterclass-Script-V1.2.md (on-screen words are the script's own).
+#
+# How this file works
+#   Each text line is split into sentences; every sentence is one click.
+#   A blank line ends a beat: the text clears and the next idea starts.
+#   Within a beat, earlier lines turn gray and the newest line is dark.
+#   A line that starts with "=" is shown whole on one click (not split).
+#   Commands start with ":" and set what is on screen:
+#     :pill LABEL            pill at the top (":pill" alone removes it)
+#     :none                  text only
+#     :photo FILE [contain] [label=TEXT] [size=WxH]   photo on the left, held until changed
+#     :model FILE            original model on top, text below
+#     :proto STAGE|all|auto  Identity Shift(TM) Protocol cards on top, text below
+#     :months a|b            8 weeks (a) / 12 months (b) graphic on top, text below
+#     :card vip|battle       designed card on the left
+#     :dark                  next beat on black (Big Domino)
+#     :title :secrets :objections :recap :logo :stat :cta :guarantee :footer
+#     :divider PILL|TITLE    section divider
+#     :quote WHO|TEXT        quote card (WHO may be empty)
+#     :quoteimg FILE|WHO|TEXT
+#     :stack core|full|final offer stack
+
+# ================= PART 1: INTRODUCTION & ORIGIN STORY =================
+:title
+
+:none
+Have you ever wondered why you keep procrastinating, second-guessing and holding yourself back…
+Even when you know you're capable of so much more?
+
+Well, I used to wonder the exact same thing.
+And what I eventually discovered changed the trajectory of my entire life.
+Today, I'm going to share that discovery with you.
+
+:secrets
+
+Before we get started, two quick things.
+First, as promised, I'm giving everyone who's here live a copy of my Identity Shift™ Meditation.
+
+Second, at the end of today's training, I'm going to share an opportunity to work with me and my team.
+I've put together a seriously incredible offer exclusively for those of you attending this masterclass.
+
+My goal is to make this training so valuable that you'll want our help putting it into practice.
+And that it will be easy to say yes to this offer because of how good it is.
+
+Does that sound fair? If so, go ahead and drop “fair” in the chat.
+
+This training is for those of you who know you're capable of more.
+You know you could be performing at a higher level, making way more money and having a greater impact.
+But for whatever reason, you keep getting in your own way.
+If that's you, you're in the right place.
+
+My goal today is to help you understand one fundamental truth.
+
+:dark
+You can't consistently outperform, outgrow or outearn your identity.
+
+If you want to perform at a higher level, make more money and have a greater impact, you need to shift your identity.
+
+But first…
+Let me introduce you to someone.
+
+:photo kid.png
+This is me as a kid.
+I didn't have the greatest upbringing.
+
+I experienced a lot of things that shaped the way I saw myself and what I believed about myself.
+Abuse and dysfunctional adults around me set me up to fail.
+
+I developed a poor self-image.
+I developed a lot of limiting beliefs.
+And as I got older, those things began showing up in my life.
+
+:photo chris-teen.png contain
+By the time I was a teenager, I'd developed some pretty destructive habits.
+
+I was smoking weed. I was doing drugs. I was addicted to pornography.
+
+I was a chronic procrastinator. I was incredibly insecure. I constantly second-guessed myself.
+
+But here's what was interesting.
+Even at that age, I knew I was capable of more. I had big dreams. I wanted to do something significant with my life.
+
+Yet everything I was doing seemed to be taking me in the opposite direction.
+
+:photo brother.png
+Then something happened that changed the direction of my life.
+My brother passed away from a heroin overdose.
+That was a massive wake-up call for me.
+
+I knew I needed to go in a different direction. I needed to figure this out.
+So I started trying to change my life.
+
+:photo landscaping.png contain
+I started a landscaping business.
+The only problem was, I wasn't making much money. And I was terrified to put myself out there to get business.
+
+:photo grant-cardone.png
+Eventually, I found someone named Grant Cardone and picked up an audio program where he talked about how much money you could make selling cars.
+
+:photo grant-book.png contain
+So I decided to get into car sales.
+I thought this was going to be my big breakthrough.
+
+:photo car-sales.png
+But there was one problem.
+I wasn't making much money selling cars either.
+
+I struggled for months. And just when things were starting to improve, something happened.
+
+:photo busted.png
+I got busted with weed. I was facing drug charges.
+And I needed to make $10,000.
+Fast.
+
+:photo smell-weed.png contain
+At that point in my life, making that kind of money in such a short period of time seemed almost impossible.
+But I didn't have much of a choice.
+
+And that's when I discovered and applied something powerful.
+It changed my life forever.
+
+:photo act-as-if.png contain
+One day, while listening to some old audio tapes, I heard about this idea of identity shifting.
+Specifically, this principle called “act as if.”
+
+Instead of focusing exclusively on what I needed to do…
+I began focusing on who I needed to become.
+
+I began changing what I believed about myself and the way I saw myself.
+I began thinking, feeling and acting differently.
+
+I didn't have time. I had 20 days.
+It was now or never.
+And it worked.
+
+:photo sales-board.png contain
+I made the money I needed in less than 30 days.
+And I even became the top salesperson. Not just once. I was consistently among the top three salespeople every single month.
+
+That experience opened my eyes to something.
+Maybe the biggest thing standing between me and the results I wanted wasn't a lack of information.
+Maybe it was my identity.
+
+:photo family.png
+Fast-forward to today.
+
+:photo gci.png contain
+I've personally earned over $1 million.
+I've closed over $30 million in sales.
+
+:photo followers.png contain
+I've built an audience of over 100,000 people.
+
+:photo testimonials.png contain
+And I now have the privilege of helping other high achievers shift their identities.
+
+I've been blessed to help people break through limitations that have held them back for years.
+And today, I want to help you understand how you can do the same.
+
+:none
+But my journey wasn't nearly as straightforward as it might sound.
+In fact, what happened after that first breakthrough taught me one of the most important lessons of my life.
+
+And that brings us to our first secret.
+
+# ================= SECRET #1 =================
+:divider Secret #1|Why You Keep Getting *In Your Own Way*
+:pill Secret #1
+:none
+Remember how I told you about my breakthrough in sales?
+
+:photo real-estate-award.png
+Eventually, I got into real estate. I became a successful real estate agent.
+
+:photo rookie-of-year.png
+But I noticed something incredibly frustrating.
+Every time I seemed to get ahead, I'd find a way to set myself back.
+
+:photo trophy.png
+I'd have periods of incredible success. I'd make good money. Things would be going really well.
+
+And then, for whatever reason, I'd start getting in my own way again.
+I'd procrastinate. I'd fall back into old habits and addictions. I'd become inconsistent.
+
+And before long, I'd find myself right back where I started.
+
+:none
+Can anyone relate to that? If you can, you better drop a 1 in the chat.
+And I was full of crap back then.
+
+For years, I thought I just needed to work harder, be more disciplined or learn more.
+But eventually, I discovered something.
+
+:quote Tony Robbins|Identity is the force that controls your entire life, and when you enhance your identity, you enhance your entire life. All of my work is changing identity.
+
+Let me help you understand why.
+
+:model model-thermostat.png
+Imagine it's a hot summer day. Your thermostat is set to 70 degrees.
+
+You open all the windows. Before long, it's 90 degrees inside your house.
+
+What does the thermostat do?
+It turns on the air conditioner and brings the temperature back down to 70 degrees.
+
+Your identity is like an internal thermostat.
+
+You start making more money. You start performing at a higher level. You start putting yourself out there.
+
+Things start heating up in your life.
+And guess what?
+
+Your internal thermostat notices. It turns on your internal air conditioner.
+
+And it cools your ass right back down to that familiar temperature.
+Even though you know damn well you're capable of so much more.
+
+:model model-pendulum.png
+Here's what that looks like for a lot of high achievers.
+On one extreme, you're overfunctioning.
+
+You're burning the candle at both ends, taking massive action and making progress.
+I call this sprinting.
+
+It creates temporary breakthroughs, but often at the expense of what's sustainable.
+
+Eventually, the pressure builds. You become overwhelmed. You burn out.
+
+And you swing to the other extreme.
+Dysfunction.
+
+You start procrastinating. You fall back into bad habits. You lose momentum.
+
+I call this spiraling.
+Eventually, you get pissed off enough to start sprinting again.
+And the cycle repeats.
+
+High highs. Low lows. Good months. Bad months.
+
+Over a long enough period of time, you're wiping out the compound effect of all the progress you're making.
+So why does this happen?
+
+:model model-self-sabotage.png
+=To think, feel or behave in a way that is harmful to your own desires or development, especially when involuntary or unconscious.
+
+=Put simply, to get in your own way… but not on purpose and not even being sure why you do.
+
+When there's a gap between what you consciously want and who you believe yourself to be and see yourself as, you end up fighting yourself.
+
+You want one thing.
+But you keep showing up in ways that prevent you from getting it.
+Why?
+
+:model model-results-formula.png
+Your identity is your subconscious program. It consists of your beliefs and self-image.
+
+Your identity influences your state. That's your inward experience: your thoughts and feelings.
+
+Your state influences your behavior. That's your outward expression: your actions and habits.
+
+And your behavior influences your results. That's your materialized reality: your outcomes and circumstances.
+
+Those results then reinforce the way you see yourself.
+This is either a vicious cycle or a virtuous one.
+
+:photo carrie-call.png contain label=Real Example · Carrie
+Let me give you a real example.
+I spoke with a client named Carrie recently.
+
+She works hard. She's incredibly knowledgeable. She's busy all day.
+
+But she never seems to get the most important thing done.
+
+When we unpacked it, we identified a deep limiting belief.
+“I'm not good enough.”
+
+:model model-results-formula-carrie.png
+That's the identity.
+Whenever she's confronted with her most important work, she starts questioning herself.
+
+What if I fail? What if it works?
+
+She starts feeling overwhelmed and anxious. That's the state.
+
+Then she avoids the task. That's the behavior.
+
+And her business remains stuck. That's the result.
+
+Now, I asked her a simple question.
+What would be different if you genuinely believed you were enough?
+
+Her thoughts will change. Her feelings will change.
+That will change the way she shows up.
+
+Instead of constantly questioning herself, she can get to work and follow through.
+And consistent changes in her behavior will change her results.
+
+:none
+Do you see how this works?
+
+:quote Alex Hormozi|The doing and the outcomes will happen as a result of the main internal identity shift.
+
+:photo dylan.png label=Client Story · Dylan
+Dylan is a loan officer.
+Before we worked together, he'd experienced some great months. Hitting $10,000 or more.
+But he struggled to consistently perform and produce at that level.
+
+After we began working on his identity, things changed.
+He became incredibly productive, consistent and confident.
+He went on to experience consistent $30,000+ months.
+
+The interesting thing is that Dylan already knew how to do his job.
+He had the skills.
+He needed to address what was preventing him from consistently using them at a high level.
+
+That's the power of identity shifting.
+
+:dark
+You can't consistently outperform, outgrow or outearn your identity.
+
+:none
+You can work harder, consume more information or try more strategies.
+But if you keep operating from the same identity, you're going to keep encountering the same limitations.
+
+Everywhere you go, there you are.
+
+But that brings us to an important question.
+Can you actually change your identity?
+Absolutely. Let me show you.
+
+# ================= SECRET #2 =================
+:divider Secret #2|How To Become The Person *Your Next Level Requires*
+:pill Secret #2
+:photo riley-kid.png
+Remember that kid I showed you at the beginning of today's training?
+His name was Riley.
+And for a long time, I was Riley.
+
+:photo riley-stuck.png
+For years, I felt stuck.
+I knew I was capable of more, but I kept getting in my own way.
+
+And one of the most frustrating things was feeling like I'd never be able to escape those patterns.
+Maybe you can relate.
+
+:none
+It took me over 10 years…
+Over $100,000 invested in myself…
+Countless mistakes…
+And millions of dollars in missed opportunities…
+
+To discover something remarkably simple.
+
+:dark
+Who you've become *isn't who you have to be.*
+
+:photo family.png
+I was able to radically reinvent myself.
+I took it to the absolute extremes. I even changed my name.
+
+Now you don't have to do that.
+Because the most important thing I changed was my identity.
+And that's what I want to help you understand right now.
+
+:none
+There's a saying I love.
+
+:quote |Simplicity is the ultimate sophistication.
+
+I believe the sign of a great teacher is their ability to simplify what they're teaching.
+So let me make this really simple for you.
+
+:model model-identity-made-simple.png
+Your identity consists of two things.
+Your beliefs.
+And your self-image.
+
+Your beliefs are what you believe about yourself. Your self-image is how you see yourself.
+That's it.
+
+:none
+Now, here's what's interesting.
+You weren't born with most of those beliefs.
+
+They were developed throughout your life: through your upbringing, your experiences, the people you surrounded yourself with and the conclusions you drew about yourself.
+
+Over time, you became someone.
+And you began operating in accordance with that identity.
+
+But if your identity was developed over time…
+Then why couldn't you develop a new one?
+
+:quote Maxwell Maltz|The self-image can be changed.
+:quote Maxwell Maltz|The self-image can be changed. Numerous case histories have shown that one is never too young or too old to change his self-image and thereby start to live a new life. One of the reasons it has seemed so difficult for a person to change his habits, his personality, or his way of life has been that heretofore nearly all efforts at change have been directed to the circumference of the self, so to speak, rather than to the center.
+
+You're never too old to begin working on your identity.
+Now let me show you how.
+
+:model model-identity-shifting-made-simple.png
+On the left, we have your current identity.
+This is who you've become as a result of the self-image and beliefs programmed into you.
+
+On the right, we have your ideal identity.
+This is who you're becoming as a result of the new self-image and beliefs programmed by you.
+
+That's what identity shifting is.
+
+:none
+=*Identity shifting* is changing your beliefs and self-image to improve your thoughts, feelings, actions, habits and results.
+
+Think about the goals you have right now.
+The amount of money you want to make. The level at which you want to perform. The impact you want to have.
+
+Who would you need to become to create those results?
+What would that person believe about themselves?
+How would that person see themselves?
+
+How different is that from the way you currently see yourself?
+That's the gap we're working to close.
+
+:photo aaron-pizza.jpg label=Client Story · Aaron
+When I first met Aaron, he was working at a pizza joint.
+Throughout our time working together, his life began to change.
+
+:photo aaron-car-sales.png label=Client Story · Aaron
+He got into car sales.
+
+:photo aaron-text.png contain label=Client Story · Aaron
+He got to the point where he was making over $8,000 a month.
+
+:photo aaron-car-sales.png label=Client Story · Aaron
+He even transformed his physique.
+And he for sure radically changed the trajectory of his life.
+
+What excites me most about Aaron's story isn't just the money he made or the shape he got into.
+It's who he became.
+Because that's what allowed him to create those results.
+
+In fact, he's such a badass that I recently stole him from his car sales job just to come join the Identity Shift™ team because he represents the power of this so well.
+
+:none
+Your past explains a lot about who you've become.
+But it doesn't have to dictate who you become next.
+
+You are capable of shifting your identity, regardless of how long you've been experiencing the same patterns.
+And regardless of who you've been up until this point.
+
+# ================= SECRET #3 =================
+:divider Secret #3|How To Make The Shift *Without Overhauling Your Life*
+:pill Secret #3
+:none
+Now, you might be thinking…
+This sounds great, Chris, but you don't understand my situation.
+
+:objections
+
+Let's talk about that.
+
+One of the biggest mistakes I see people make is something I call the *When-Then Fallacy.*
+
+When I make more money, then I'll feel confident.
+When things settle down, then I'll work on myself.
+When I have more time, then I'll get my shit together.
+When my circumstances change, then I'll change.
+
+Do you see the problem?
+You've got it backwards.
+
+:model model-mirror.png
+Imagine you're standing in front of a mirror.
+You're waiting for your reflection to smile.
+
+How long are you going to be standing there?
+Pretty damn long.
+
+If you want your reflection to smile, you have to smile first.
+
+:model model-results-formula-mirror.png
+Stop waiting for your results to change before you change.
+Start on the other end of the equation.
+
+:none
+I hear this all the time.
+=“Chris, I've read the books. I've attended the seminars. I've tried everything.”
+
+Well, two things.
+First, there's a big difference between learning something and implementing it.
+You don't truly know how to do something until you've applied it.
+
+Second, much of what you've tried hasn't addressed the foundation.
+
+:photo skyscraper.png
+Imagine trying to build a skyscraper on a cracked foundation.
+What's going to happen?
+Eventually, it's going to crumble.
+
+Your identity is your internal foundation.
+
+How do you expect to become who you know you can become and achieve what you know you're capable of achieving in your personal, professional and financial life…
+On top of a foundation that's riddled with limiting beliefs and a poor self-image?
+
+You need to fix the foundation.
+
+:none
+After years of trying to figure this out, what I eventually discovered was remarkably simple.
+Let me explain.
+
+:photo bakers.png
+Quick question. Who's never baked a cake before? Drop a 1 in the chat.
+
+Let's say we're going to bake a cake tonight.
+Are we just going to walk into the kitchen and start mixing a bunch of random shit together?
+
+A little milk? Six eggs? Set the oven to whatever temperature we feel like?
+Of course not.
+
+:photo recipe.png contain
+We're going to find a recipe from someone who knows how to bake a cake.
+And we're going to follow their instructions.
+
+It doesn't matter if you've never baked anything.
+It doesn't even matter if you believe you're a baker.
+Follow the recipe correctly and you'll bake a cake.
+
+:none
+Identity shifting works on the same principle.
+
+Is it easy? Not always.
+Is it complicated? No.
+
+Once you understand the principles, you can stop guessing and start applying them.
+
+:quoteimg harrington-emerson.png|Harrington Emerson|As to methods, there may be a million and then some, but principles are few.
+
+That's what I spent years figuring out: the principles of identity shifting.
+Then I put them together into a process that's ridiculously simple to understand.
+
+:proto auto
+Three stages.
+Awareness.
+Alignment.
+Actualization.
+
+:proto Awareness
+The key word here is evaluate.
+We need to evaluate your current identity.
+
+Who have you become? What limiting beliefs have you developed? How do you currently see yourself?
+
+And how are those things causing you to get in your own way?
+You can't deliberately change something you're unaware of.
+
+:proto Alignment
+The key word here is design.
+We need to design your new identity.
+
+What results do you want? Who do you need to become to create those results?
+
+What would that person believe? How would that person see themselves?
+We design an identity that aligns with your vision.
+
+:proto Actualization
+Finally, we work on becoming that person.
+This consists of two things.
+
+:pill Stage 3: Actualization
+:model model-plant-water.png
+Planting seeds.
+And watering seeds.
+
+First, we plant seeds in your mind of the person you want to become.
+We reprogram your beliefs and self-image.
+
+Then we water those seeds.
+We practice being that person in the way we think, feel and act.
+
+We make sure the way we're showing up aligns with the person we're becoming.
+
+You're already thinking, feeling and acting every single day.
+We're just making that process intentional.
+
+:pill Secret #3
+:proto all
+That's how we raise the temperature of your internal thermostat.
+That's how we make the shift stick.
+
+:photo bj.png label=Client Story · BJ
+Let me give you a real example.
+One of my clients, BJ, works in sales.
+When I first connected with him, he was getting payday loans just to pay his bills.
+
+After applying some of the things I shared with him, he went on to make $17,000 in a single week.
+
+But it gets better.
+BJ eventually joined Identity Shift™.
+And after experiencing some success, he started plateauing again.
+Sound familiar?
+
+I hopped on a call with him. I simplified everything for him.
+
+Plant the seeds. Water the seeds. Focus on becoming that person.
+
+:photo bj-post.png contain label=Client Story · BJ
+And over the next 10 days or so, he went on to close over $1.5 million in sales.
+He already knew how to sell.
+He needed to shift his identity.
+
+:none
+That's what excites me about this process.
+You can continue applying it as you encounter new ceilings throughout your life.
+
+You don't need perfect circumstances.
+You don't need to overhaul your entire life.
+You don't need another 10 years of trial and error.
+And you certainly don't need to invest over $100,000 of your hard-earned money to figure this out like I did.
+
+You need to understand the principles and apply them.
+That's why I developed the Identity Shift™ Protocol.
+
+# ================= PART 3: RECAP & TRANSITION =================
+:pill Recap
+Let's quickly recap what we've discovered today.
+
+:recap
+
+:proto all
+That's the Identity Shift™ Protocol.
+
+:pill
+:none
+Now, let me ask you a question.
+Who here can see how shifting their identity would help them perform at a higher level, make more money or have a greater impact?
+Let me know in the chat.
+
+Now imagine actually applying what you've learned today.
+Imagine what could change over the next 30 days.
+The next 90 days.
+The next year.
+
+Remember what I told you at the beginning of today's training?
+That I'd share an opportunity to work with me and my team.
+
+Well, I've spent years developing a program to help people like you do exactly what we've talked about today.
+And I've put together a pretty incredible offer for those of you attending this masterclass.
+
+Would it be alright if I took a few minutes to share it with you?
+
+Awesome. Let me show you what I've put together.
+
+# ================= PART 4: THE STACK & CLOSE =================
+:logo
+
+:pill Identity Shift™
+I'd like to introduce you to Identity Shift™.
+I created this program with one goal.
+To help people who know they're capable of more finally get out of their own way.
+
+Our goal is to help you shift your identity in 30 days or less.
+Then help you reinforce that shift and make it stick.
+
+Inside Identity Shift™, we're going to walk you through the entire process you just learned.
+Step by step.
+We're going to give you the tools, guidance and support to put everything you've learned today into practice.
+
+:pill Core Component #1
+:photo accelerator-logo.png contain
+First, you'll get access to my 30-day Identity Shift™ Accelerator.
+
+:photo accelerator-video-still.png contain
+We're going to help you understand your current identity, identify the patterns that are holding you back and get clear on who you want to become.
+
+I've taken over a decade of experience and condensed it into a 30-day process.
+You don't need to spend years figuring this out. I've already done that for you.
+
+:pill Core Component #2
+:photo playbook.png
+Throughout the accelerator, you're going to develop your own personal playbook.
+This is your recipe.
+
+Instead of waking up every day and trying to figure out what you need to do to work on yourself…
+You'll have a clear process to follow.
+
+You'll know what you're working toward, who you're becoming and have the tools to work on becoming that person every single day.
+
+:pill Core Component #3
+:photo coaching-call.png contain
+You're also going to get access to live coaching.
+This is particularly important because sometimes you can't see what's holding you back.
+
+Remember BJ? He needed someone to help him see what he couldn't see himself.
+That's exactly why we include coaching.
+
+When you're struggling, when you have questions or when you start falling back into old patterns, you'll have somewhere to turn.
+
+:pill Core Component #4
+:none
+You'll also be surrounded by other people who are working on shifting their identities.
+People committed to performing at a higher level, making more money and having a greater impact.
+
+Imagine being surrounded by people who are intentionally working on becoming better versions of themselves, building a bad ass life and supporting you to do the same.
+
+Inside our community you'll be able to share your progress, ask questions and get support along the way.
+
+:pill Identity Shift™
+So, here's what you're getting so far.
+
+:stack core
+
+But for those of you attending today's masterclass, I wanted to make this even more compelling.
+
+:pill Bonus #1
+:months a
+Identity Shift™ is designed around an eight-week implementation period.
+The first 30 days are focused on shifting your identity. The remaining time is focused on reinforcing that shift.
+
+:months b
+But for those of you taking advantage of today's offer, I'm going to give you an additional 10 months of access for FREE.
+
+That's an entire year of access to Identity Shift™: an entire year of having our community and coaching available to you.
+
+As you continue growing and encounter new ceilings, we'll be there to help you work through them.
+
+:pill Bonus #2
+:photo kickoff-call.png size=4.9x5.2
+I also want to personally help you get off to a great start.
+So you'll receive a one-on-one kickoff call with me.
+
+We'll talk through your current situation.
+I'll tell you exactly what you need to do to break through.
+And we'll make sure you're moving in the right direction from day one.
+
+:pill Bonus #3
+:none
+Once you've completed the accelerator, we'll get together privately again.
+We'll review your progress, talk through your results and make sure you have a plan for what comes next.
+
+:pill VIP
+:card vip
+Now, for those of you who want even more of my support, there's an option for working more closely with me.
+
+With VIP, you'll receive four additional private coaching calls with me over the first eight weeks, in addition to your private kickoff and graduation calls.
+
+You'll get me “in your back pocket” with unlimited direct message coaching in between group and one-on-one sessions.
+
+And you'll get weekly accountability with me during those eight weeks so we can make sure you aren't stuck, confused or falling behind.
+
+:pill Bonus #4
+:card battle
+We're about to enter a brand-new year, and I want to help you make it an incredible one.
+So I'm also giving you access to my live 2027 Battle Plan Workshop.
+
+We're going to review how 2026 went, get crystal clear on your vision for the upcoming year, design your goals and action plan, and install the playbook to make them happen.
+
+Imagine entering 2027 with clarity on exactly what you want to accomplish and who you need to become to accomplish it.
+
+:pill Identity Shift™
+:none
+So let's recap. You're getting:
+
+:stack full
+
+Now, let me ask you a question.
+If this helped you finally get out of your own way, what would that be worth to you?
+
+Think about the opportunities you've missed. The money you've left on the table. The goals you've been setting for yourself year after year.
+
+What would it mean to finally start following through on those things?
+
+:pill The Investment
+Now, obviously, there is an investment involved in working with us.
+Depending on the level of personalized support you choose, the regular total investment ranges from $2,600 to $4,600.
+
+However, for those of you here today, we're offering the opportunity to save up to 20% off by paying in full.
+So your total investment when paying in full starts at just $2,000.
+
+But I wanted to do something else for those of you attending today.
+
+:pill Bonus #5: Easy Pay
+One thing I don't want getting in the way of us working together is the fact that you might not have the entire investment available upfront.
+That's why, exclusively for those of you attending this masterclass, we're offering personalized payment options.
+
+If you're in a position to invest in yourself but need some flexibility, my team will work with you to find a payment arrangement that makes sense.
+
+You can get started for as little as $650 through our Easy Pay option.
+We want to make it easy for you to say yes.
+
+:pill Masterclass Attendee Offer
+Now, there are two things you need to know.
+
+:stat
+
+First, we've opened up just eight enrollment spots for those of you attending today's masterclass.
+We want to make sure we can provide our clients with the support they deserve. And we have particularly limited availability for those who want additional private coaching with me.
+
+Second, you have seven days to take advantage of your Masterclass Attendee Offer, or until those spots are filled.
+Whichever comes first.
+
+:cta
+:footer
+:pill Your Next Step
+So, if you're interested in working with us, here's what I want you to do.
+I want you to apply for an Identity Audit™.
+
+During your Identity Audit™, we'll get clear on your situation, what you're looking to accomplish, what's been getting in your way and whether we're the right people to help you.
+
+If we're a good fit, we'll talk through the different levels of support and how you can get started.
+
+:guarantee
+
+:pill Money Where My Mouth Is Guarantee
+Now, I'm so confident in what we do at Identity Shift™ that I'm willing to put my money where my mouth is.
+
+If you qualify for an Identity Audit™, you show up and complete your call, and my team determines that we can't help you…
+I'll personally pay you $25 for your time.
+No purchase required.
+
+That's how confident I am in our ability to help the right people.
+
+:pill Your Next Step
+If you're ready to stop getting in your own way and want our help shifting your identity, click the link I just dropped in the chat.
+
+Fill out the short application. If you qualify, grab a time for your Identity Audit™.
+
+We'll figure out the best way to help you.
+And if we're a good fit, we'll talk about getting you started.
+
+:pill Identity Shift™
+Remember what you're getting when you take advantage of your Masterclass Attendee Offer.
+
+:stack final
+
+Eight spots. Seven days.
+Click the link in the chat to apply for your Identity Audit™.
+I'd love to have you working with us.
+
+# ================= PART 5: Q&A =================
+:pill Q&A
+Alright, who has questions for me?
+Whether it's about identity shifting, something we covered today or working with us, feel free to throw your questions in the chat.
+
+:stack final
+
+I'd also love to bring one or two of you on live and help you identify a pattern that's been holding you back, if you're comfortable sharing.
+Who would be up for that?
+
+:stack final
+
+For those of you who want our help going deeper and actually implementing everything we've talked about today, the link to apply for your Identity Audit™ is in the chat.
+
+I appreciate every single one of you for taking the time to be here today.
+I'm excited to see what's next for you guys.
+And hopefully, I'll see some of you inside Identity Shift™.
+
+:stack final
