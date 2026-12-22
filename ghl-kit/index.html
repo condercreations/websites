@@ -251,7 +251,7 @@ function renderPage(id){
   panel.innerHTML=`<div class="grid"><div class="card">${GUIDE[id]}
    <div class="sec-h">Copy the code</div><div class="copy">${P.files.map(([l,f])=>`<button class="btn" data-f="${f}">${esc(l)}</button>`).join('')}</div><div id="fb"></div></div>
    <div class="prev"><div class="prev-h"><b>Preview</b><div class="seg"><button id="vD" aria-pressed="${devW===1280}">Desktop</button><button id="vM" aria-pressed="${devW===390}">Phone</button></div></div>
-   <div class="stage"><iframe id="pf" src="${P.prev}" title="Page preview"></iframe></div>
+   <div class="stage"><iframe id="pf" src="${P.prev}?embed=1" title="Page preview"></iframe></div>
    <div class="prev-f">This is how the pasted code will look. <a href="${P.prev}" target="_blank" rel="noopener">Open full size</a> (opens in a new tab)</div></div></div>`;
   const f=document.getElementById('pf');
   const fit=()=>{const st=f.parentElement,W=st.clientWidth,H=st.clientHeight;if(!W)return;const k=Math.min(1,W/devW);f.style.width=devW+'px';f.style.height=(H/k)+'px';f.style.transform='translateX(-50%) scale('+k+')'};
