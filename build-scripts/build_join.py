@@ -1,7 +1,7 @@
 SP = '/tmp/claude-0/-home-user/6612cf9b-83e8-5d90-91d6-35c59c921b6a/scratchpad'
 ba = open(SP + '/build_audit.py').read()
 exec(ba[:ba.index('out = {}')])
-JOIN_URL = 'https://www.skool.com/REPLACE-WITH-YOUR-GROUP/about'
+JOIN_URL = 'https://www.skool.com/identityshift/about'
 JOIN_JS = """<script>
 /* Identity Shift /join: lets the AEvent Page Tracking script record the visit, then sends people to Skool.
    Waits for the page (and the AEvent script) to finish loading + 1.5 s. Never less than 3 s, never more than 6 s. */
