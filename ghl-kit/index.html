@@ -77,6 +77,7 @@ const PAGES={
   privacy:{prev:'blocks/p-legal-privacy.html',files:[['Copy privacy policy code','blocks/9-privacy.html']]},
   terms:{prev:'blocks/p-legal-terms.html',files:[['Copy terms code','blocks/10-terms.html']]},
   auditbook:{prev:'blocks/p-audit-book.html',files:[['Copy Part 1 (above the calendar)','blocks/20-audit-book-part1.html'],['Copy Part 2 (below the calendar)','blocks/21-audit-book-part2.html'],['Copy AEvent audience tracking','blocks/0c-aevent-audience-tracking.html'],['Bonus-card layout: Part 1','blocks/20-audit-book-part1-bonuscard.html'],['Bonus-card layout: Part 2','blocks/21-audit-book-part2-bonuscard.html'],['Original layout: Part 1','blocks/20-audit-book-part1-previous.html'],['Original layout: Part 2','blocks/21-audit-book-part2-previous.html']]},
+  join:{prev:'blocks/p-join.html',files:[['Copy join page code (body)','blocks/36-join.html'],['Copy AEvent Page Tracking (Header)','blocks/0c-aevent-audience-tracking.html']]},
   bshift:{prev:'blocks/p-shift.html',files:[['Copy Part 1 (above the form)','blocks/30-shift-part1.html'],['Copy Part 2 (below the form)','blocks/31-shift-part2.html']]},
   btraining:{prev:'blocks/p-training.html',files:[['Copy Part 1 (above the calendar)','blocks/32-training-part1.html'],['Copy Part 2 (below the calendar)','blocks/33-training-part2.html']]},
   bsuccess:{prev:'blocks/p-success.html',files:[['Copy success page code','blocks/34-success.html']]},
@@ -98,6 +99,7 @@ const TABS=[
  {id:'auditbook',label:'Audit booking (attendees)',path:'/offer'},
  {id:'auditconf',label:'Audit confirmed',path:'/confirmed'},
  {id:'auditnext',label:'Audit next steps',path:'/next-steps'},
+ {id:'join',label:'Join redirect',path:'/join'},
  {id:'bshift',label:'Short training',path:'/shift'},
  {id:'btraining',label:'Training',path:'/training'},
  {id:'bsuccess',label:'Booked',path:'/success'},
@@ -166,6 +168,10 @@ const GUIDE={
   <ol class="steps">${PASTE}
   <li><b>Code element:</b> paste the code below. Save.</li>
   <li>"Book A Quick Consult" opens a <b>pop-up with your Identity Shift&trade; Consult calendar</b> (already connected). This page is also your consult booking page.</li><li>"Start The Challenge" goes to skool.com/identity-shifting.</li></ol><div class="note">The webinar version has two options. The <b>general version</b> (third button) adds "Join The Next Live Masterclass" and is saved for the future general booking funnel.</div>`,
+ join:`<h2>Join redirect</h2><p class="lead">Page path: <span class="path">/join</span>. The link you share on the webinar pitch. AEvent records the visit, then people are sent to your Skool about page to check out.</p>
+  <ol class="steps">${PASTE}
+  <li><b>Header tracking code:</b> paste the AEvent Page Tracking script (second button). Save.</li>
+  <li><b>Code element:</b> paste the join page code. Save.</li></ol><div class="note"><b>Not ready yet:</b> the Skool link in the code is a placeholder. Send Claude your Skool about page link and the code will be updated.</div>`,
  bshift:`<h2>Short training</h2><p class="lead">Page path: <span class="path">/shift</span>. Short training video, what happens on the audit, then your form.</p>
   <ol class="steps">${PASTE}
   <li><b>Code element (Part 1):</b> paste Part 1. Save.</li>
