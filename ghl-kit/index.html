@@ -171,7 +171,7 @@ const GUIDE={
  join:`<h2>Join redirect</h2><p class="lead">Page path: <span class="path">/join</span>. The link you share on the webinar pitch. AEvent records the visit, then people are sent to your Skool about page to check out.</p>
   <ol class="steps">${PASTE}
   <li><b>Header tracking code:</b> paste the AEvent Page Tracking script (second button). Save.</li>
-  <li><b>Code element:</b> paste the join page code. Save.</li></ol><div class="note">Sends people to <b>skool.com/identityshift/about</b> after about 3 seconds. A "Click Here To Join" button appears in case the redirect doesn't fire.</div>`,
+  <li><b>Code element:</b> paste the join page code. Save.</li></ol><div class="note">Sends people to <b>skool.com/identityshift/about</b>. It waits for AEvent to record the visit (usually 1 to 2 seconds), never longer than 8 seconds. A "Click Here To Join" button appears in case the redirect doesn't fire.<br><br><b>Link to use in AEvent texts, emails and CTA pop-ups</b> (so AEvent knows who clicked):<br><span class="path">https://chrisconder.com/join?r={{!subscriber-uuid!}}</span><br>A plain chrisconder.com/join link (like in Zoom chat) still works, but AEvent can't tell who clicked it.</div>`,
  bshift:`<h2>Short training</h2><p class="lead">Page path: <span class="path">/shift</span>. Short training video, what happens on the audit, then your form.</p>
   <ol class="steps">${PASTE}
   <li><b>Code element (Part 1):</b> paste Part 1. Save.</li>

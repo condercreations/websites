@@ -3,19 +3,24 @@ ba = open(SP + '/build_audit.py').read()
 exec(ba[:ba.index('out = {}')])
 JOIN_URL = 'https://www.skool.com/identityshift/about'
 JOIN_JS = """<script>
-/* Identity Shift /join: lets the AEvent Page Tracking script record the visit, then sends people to Skool.
-   Waits for the page (and the AEvent script) to finish loading + 1.5 s. Never less than 3 s, never more than 6 s. */
+/* Identity Shift /join: waits until AEvent's Page Tracking has actually recorded the visit, then sends people to Skool.
+   - Link with ?r=<registrant ID>: redirects as soon as AEvent's tracking call finishes (normally about 1 to 2 s).
+   - Link without it: AEvent can't tell who the visitor is, so it simply redirects after 2 s.
+   - Safety net: never waits more than 8 s. A "Click Here To Join" button shows if the redirect hasn't happened. */
 (function(){
   var URL = '""" + JOIN_URL + """';   // <-- your Skool about page
-  var MIN = 3000, MAX = 6000, AFTER_LOAD = 1500, t0 = Date.now(), done = false;
+  var MIN = 2000, MAX = 8000, t0 = Date.now(), done = false;
+  var hasR = /[?&]r=[^&]+/.test(location.search);
   var link = document.querySelector('.is-page [data-jn-link]'), fb = document.querySelector('.is-page [data-jn-fb]'), bar = document.querySelector('.is-page [data-jn-bar]');
   if (link) link.href = URL;
-  if (bar) { bar.style.transition = 'width ' + (MIN/1000) + 's linear'; requestAnimationFrame(function(){ requestAnimationFrame(function(){ bar.style.width = '100%'; }); }); }
-  function go(){ if (done) return; done = true; if (fb) fb.classList.add('on'); location.replace(URL); }
-  function ready(){ setTimeout(go, Math.max(MIN - (Date.now() - t0), AFTER_LOAD)); }
-  if (document.readyState === 'complete') ready(); else addEventListener('load', ready);
+  if (bar) { bar.style.transition = 'width ' + (hasR ? 2.5 : 2) + 's ease-out'; requestAnimationFrame(function(){ requestAnimationFrame(function(){ bar.style.width = hasR ? '90%' : '100%'; }); }); }
+  function go(){ if (done) return; done = true; if (bar) { bar.style.transition = 'width .25s'; bar.style.width = '100%'; }
+    setTimeout(function(){ location.replace(URL); }, Math.max(250, MIN - (Date.now() - t0))); }
+  function tracked(){ try { return performance.getEntriesByType('resource').some(function(e){ return e.name.indexOf('aevent.com/pixel') > -1; }); } catch(e) { return false; } }
+  if (hasR) { var iv = setInterval(function(){ if (tracked()) { clearInterval(iv); setTimeout(go, 200); } }, 100); }
+  else setTimeout(go, MIN);
   setTimeout(go, MAX);
-  setTimeout(function(){ if (fb) fb.classList.add('on'); }, MIN + 500);
+  setTimeout(function(){ if (fb) fb.classList.add('on'); }, MIN + 2000);
 })();
 </script>
 """
