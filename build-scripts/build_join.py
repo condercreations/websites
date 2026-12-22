@@ -1,7 +1,7 @@
 SP = '/tmp/claude-0/-home-user/6612cf9b-83e8-5d90-91d6-35c59c921b6a/scratchpad'
 ba = open(SP + '/build_audit.py').read()
 exec(ba[:ba.index('out = {}')])
-JOIN_URL = 'https://www.skool.com/identityshift/about'
+JOIN_URL = 'https://skool.com/identityshift'
 JOIN_JS = """<script>
 /* Identity Shift /join: waits until AEvent's Page Tracking has actually recorded the visit, then sends people to Skool.
    - Link with ?r=<registrant ID>: redirects as soon as AEvent's tracking call finishes (normally about 1 to 2 s).
@@ -27,6 +27,9 @@ JOIN_JS = """<script>
 css, body = page_parts(SRC + '/join.html'); body = common(body)
 out = block(css, body, name='/join redirect page (body). Also paste the AEvent Page Tracking script (block 0c) into the page Header tracking code') + JOIN_JS + BANNER_CSS
 open(OUT + '/blocks/36-join.html', 'w').write(out)
-p = preview(out.replace(JOIN_URL, 'about:blank#skool'), '/join')
+# Preview: never leave the kit. Show where it would go instead of redirecting.
+pv = out.replace("location.replace(URL);", "if (fb) fb.classList.add('on'); var n=document.createElement('p'); n.style.cssText='margin-top:14px;font-size:13px;color:#635D5C'; n.textContent='Preview only: on the live page this now redirects to ' + URL; (fb||document.body).appendChild(n);")
+pv = pv.replace("if (link) link.href = URL;", "if (link) { link.href = URL; link.target = '_blank'; link.rel = 'noopener'; }")
+p = preview(pv, '/join')
 open(OUT + '/blocks/p-join.html', 'w').write(p)
 print(len(out)//1024, 'KB')
